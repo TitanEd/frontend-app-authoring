@@ -131,33 +131,6 @@ const MyCourses = ({ data }) => {
   );
 };
 
-// Same list layout as My courses — enrolled programs with progress.
-const MyPrograms = ({ data }) => {
-  const intl = useIntl();
-  if (!data.programs.length) { return <Empty>{intl.formatMessage(messages.noProgram)}</Empty>; }
-  return (
-    <>
-      <ul className="tb-rows">
-        {data.programs.map((program) => (
-          <li key={program.id} className="tb-course">
-            <a href={program.url} className="tb-course__title">{program.title}</a>
-            <span className="tb-course__chips">
-              <span className="tb-course__percent">{program.progress}%</span>
-            </span>
-            <Bar
-              percent={program.progress}
-              label={intl.formatMessage(messages.complete, { percent: program.progress })}
-            />
-          </li>
-        ))}
-      </ul>
-      {data.total > data.programs.length && (
-        <p className="tb-muted tb-more">{intl.formatMessage(messages.morePrograms, { count: data.total - data.programs.length })}</p>
-      )}
-    </>
-  );
-};
-
 const WeeklyGoal = ({ data }) => {
   const intl = useIntl();
   const radius = 52;
@@ -579,7 +552,6 @@ const TopLearners = ({ data }) => (
 export const WIDGETS = {
   continue_learning: ContinueLearning,
   my_courses: MyCourses,
-  my_programs: MyPrograms,
   weekly_goal: WeeklyGoal,
   activity_heatmap: ActivityHeatmap,
   grades: Grades,
