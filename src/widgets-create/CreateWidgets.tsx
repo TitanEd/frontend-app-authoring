@@ -7,6 +7,8 @@ import {
   Icon,
 } from '@openedx/paragon';
 import { Add as AddIcon, Delete as DeleteIcon } from '@openedx/paragon/icons';
+import { useIntl } from '@edx/frontend-platform/i18n';
+import messages from './messages';
 
 interface ChartData {
   id: string;
@@ -34,10 +36,6 @@ const DEFAULT_LABELS: ReferenceLabel[] = [
   { id: 'label-1', value: '' },
 ];
 
-function getLabelValues(labels: ReferenceLabel[]) {
-  return labels.map(l => l.value);
-}
-
 function getNewLabelId(labels: ReferenceLabel[]) {
   let max = 0;
   labels.forEach(l => {
@@ -61,6 +59,7 @@ function getNewSeriesId(series: ChartData[]) {
 }
 
 const CreateWidgets = () => {
+  const intl = useIntl();
   const [formData, setFormData] = useState<WidgetFormData>({
     id: '',
     type: 'chart',
@@ -76,19 +75,8 @@ const CreateWidgets = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Convert referenceLabels and data to array of strings for output
-    const output = {
-      ...formData,
-      content: {
-        ...formData.content,
-        referenceLabels: isTimeSeriesChart
-          ? getLabelValues(formData.content.referenceLabels || [])
-          : undefined,
-        data: formData.content.data.map(({ id, ...rest }) => rest),
-      },
-    };
-    console.log('Form Data:', output);
-    // Here you would typically send this data to your backend
+    // Create-widget API not wired yet. When connecting it, send formData with
+    // referenceLabels as values and data rows without local ids.
   };
 
   const handleChartTypeChange = (chartType: string) => {
@@ -234,12 +222,12 @@ const CreateWidgets = () => {
 
   return (
     <div className="p-4">
-      <h2 className="mb-4">Create Chart Widget</h2>
+      <h2 className="mb-4">{intl.formatMessage(messages.createChartTitle)}</h2>
       <Form onSubmit={handleSubmit}>
         <Form.Group controlId="widgetTitle">
           <Form.Control
             type="text"
-            floatingLabel="Widget Title"
+            floatingLabel={intl.formatMessage(messages.widgetTitle)}
             value={formData.title}
             onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
           />
@@ -248,22 +236,22 @@ const CreateWidgets = () => {
         <Form.Group controlId="chartType">
           <Form.Control
             as="select"
-            floatingLabel="Chart Type"
+            floatingLabel={intl.formatMessage(messages.chartType)}
             value={formData.content.chartType}
             onChange={(e) => handleChartTypeChange(e.target.value)}
           >
-            <option value="pie">Pie Chart</option>
-            <option value="doughnut">Doughnut Chart</option>
-            <option value="bar">Bar Chart</option>
-            <option value="line">Line Chart</option>
-            <option value="area">Area Chart</option>
+            <option value="pie">{intl.formatMessage(messages.chartTypePie)}</option>
+            <option value="doughnut">{intl.formatMessage(messages.chartTypeDoughnut)}</option>
+            <option value="bar">{intl.formatMessage(messages.chartTypeBar)}</option>
+            <option value="line">{intl.formatMessage(messages.chartTypeLine)}</option>
+            <option value="area">{intl.formatMessage(messages.chartTypeArea)}</option>
           </Form.Control>
         </Form.Group>
 
         {isTimeSeriesChart && (
           <Form.Group controlId="referenceLabels">
             <div className="mb-2">
-              <b>Reference Labels</b>
+              <b>{intl.formatMessage(messages.referenceLabels)}</b>
             </div>
             <Row className="g-2 align-items-center">
               {referenceLabels.map((labelObj, idx) => (
@@ -272,7 +260,7 @@ const CreateWidgets = () => {
                     <Form.Control
                       type="text"
                       value={labelObj.value}
-                      floatingLabel={`Label ${idx + 1}`}
+                      floatingLabel={intl.formatMessage(messages.labelNumber, { number: idx + 1 })}
                       onChange={e => handleReferenceLabelChange(labelObj.id, e.target.value)}
                     />
                     {referenceLabels.length > 1 && (
@@ -281,7 +269,7 @@ const CreateWidgets = () => {
                         size="sm"
                         className="ms-2"
                         onClick={() => removeReferenceLabel(labelObj.id)}
-                        aria-label="Remove label"
+                        aria-label={intl.formatMessage(messages.removeLabel)}
                       >
                         <Icon src={DeleteIcon} />
                       </Button>
@@ -291,7 +279,7 @@ const CreateWidgets = () => {
               ))}
               <Col xs={12} md={4} lg={3} className="mb-2">
                 <Button variant="outline-primary" onClick={addReferenceLabel}>
-                  <Icon src={AddIcon} className="me-2" /> Add Label
+                  <Icon src={AddIcon} className="me-2" /> {intl.formatMessage(messages.addLabel)}
                 </Button>
               </Col>
             </Row>
@@ -299,7 +287,7 @@ const CreateWidgets = () => {
         )}
 
         <div className="mb-4">
-          <h4>Data Series</h4>
+          <h4>{intl.formatMessage(messages.dataSeries)}</h4>
           {formData.content.data.map((series) => (
             <div key={series.id} className="mb-3 p-3 border rounded">
               <Row>
@@ -308,7 +296,7 @@ const CreateWidgets = () => {
                     <Form.Group className="flex-grow-1 mb-2">
                       <Form.Control
                         type="text"
-                        floatingLabel="Series Label"
+                        floatingLabel={intl.formatMessage(messages.seriesLabel)}
                         value={series.label}
                         onChange={(e) => updateDataSeries(series.id, 'label', e.target.value)}
                       />
@@ -319,7 +307,7 @@ const CreateWidgets = () => {
                       className="ms-2"
                       onClick={() => removeDataSeries(series.id)}
                       disabled={formData.content.data.length === 1}
-                      aria-label="Remove series"
+                      aria-label={intl.formatMessage(messages.removeSeries)}
                       style={{ marginTop: '-0.5rem' }}
                     >
                       <Icon src={DeleteIcon} />
@@ -335,7 +323,7 @@ const CreateWidgets = () => {
                         <Form.Group>
                           <Form.Control
                             type="number"
-                            floatingLabel={`Value ${valueIndex + 1}`}
+                            floatingLabel={intl.formatMessage(messages.valueNumber, { number: valueIndex + 1 })}
                             value={Array.isArray(series.value) ? series.value[valueIndex] : 0}
                             onChange={(e) => {
                               const newValues = Array.isArray(series.value)
@@ -356,7 +344,7 @@ const CreateWidgets = () => {
                       <Form.Group>
                         <Form.Control
                           type="number"
-                          floatingLabel="Value"
+                          floatingLabel={intl.formatMessage(messages.value)}
                           value={typeof series.value === 'number' ? series.value : 0}
                           onChange={(e) => updateDataSeries(series.id, 'value', Number(e.target.value))}
                         />
@@ -372,13 +360,13 @@ const CreateWidgets = () => {
             className="mt-2"
           >
             <Icon src={AddIcon} className="mr-2" />
-            Add Data Series
+            {intl.formatMessage(messages.addDataSeries)}
           </Button>
         </div>
 
         <div className="d-flex justify-content-end">
           <Button variant="primary" type="submit">
-            Create Widget
+            {intl.formatMessage(messages.createWidget)}
           </Button>
         </div>
       </Form>

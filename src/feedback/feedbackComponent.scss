@@ -47,13 +47,15 @@
         top: 50%;
         right: calc(100% + 10px);
         transform: translateY(-50%);
-        width: 340px;
+        width: min(21.25rem, calc(100vw - 3.5rem));
+        max-width: calc(100vw - 3.5rem);
         background: var(--bg-surface);
         border-radius: 8px;
         box-shadow: var(--pgn-elevation-box-shadow-down-1);
         z-index: 1003;
-        max-height: 508px;
+        max-height: min(31.75rem, 80vh);
         overflow-y: auto;
+        box-sizing: border-box;
         -webkit-overflow-scrolling: touch;
         -ms-overflow-style: none;
         scrollbar-width: none;

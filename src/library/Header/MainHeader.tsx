@@ -12,7 +12,6 @@ import {
   Dropdown,
 } from '@openedx/paragon';
 // import useIsMobileSize from '../../../hooks/useIsMobileSize';
-// import { MainHeaderProps } from '../../../interfaces/components';
 import { MainHeaderProps } from '../interfaces/components';
 // import useIsMobileSize from '../hooks/useIsMobileSize';
 // import UserMenu from '../UserMenu/UserMenu';
@@ -26,11 +25,13 @@ import {
   Search,
   MoreVert,
 } from '@openedx/paragon/icons';
+import { useIntl } from '@edx/frontend-platform/i18n';
 import { useSidebar } from '../hooks/useSidebar';
 // import './MainHeader.scss';
 import useIsMobileSize from '../hooks/useIsMobileSize';
 import UserMenu from '../UserMenu/UserMenu';
 import './MainHeader.scss';
+import messages from './messages';
 
 const MainHeader: React.FC<MainHeaderProps> = ({
   logoUrl,
@@ -41,6 +42,7 @@ const MainHeader: React.FC<MainHeaderProps> = ({
   userMenuItems,
   menuAlignment,
 }) => {
+  const intl = useIntl();
   const isMobile = useIsMobileSize();
   const { toggleSidebar, setSidebarCollapsed } = useSidebar();
   const [selectedLanguage, setSelectedLanguage] = useState(() => localStorage.getItem('selectedLanguage') || 'EN');
@@ -88,10 +90,18 @@ const MainHeader: React.FC<MainHeaderProps> = ({
     ? alignmentMap[menuAlignment.toLowerCase()] || 'justify-content-start'
     : 'justify-content-start';
 
-  const handleSearch = (value: string) => {
-    // Implement search functionality here
-    console.log('Search query:', value);
+  const handleSearch = () => {
+    // Search is handled by Meilisearch when configured; keep the handler for the SearchField.
   };
+
+  const syncLabel = intl.formatMessage(messages.sync);
+  const resyncLabel = intl.formatMessage(messages.resync);
+  const switchToUserModeLabel = intl.formatMessage(messages.switchToUserMode);
+  const helpLabel = intl.formatMessage(messages.help);
+  const notificationsLabel = intl.formatMessage(messages.notifications);
+  const searchLabel = intl.formatMessage(messages.search);
+  const languageEn = intl.formatMessage(messages.languageEn);
+  const languageAr = intl.formatMessage(messages.languageAr);
 
   return (
     <Navbar expand="lg" className="navbarContainer py-1" style={{ zIndex: 100 }}>
@@ -100,7 +110,7 @@ const MainHeader: React.FC<MainHeaderProps> = ({
           <IconButton
             src={MenuIcon}
             iconAs={Icon}
-            alt="Toggle Sidebar"
+            alt={intl.formatMessage(messages.toggleSidebar)}
             onClick={toggleSidebar}
             className="ms-2 ml-2"
             onMouseDown={(e) => e.stopPropagation()}
@@ -109,7 +119,7 @@ const MainHeader: React.FC<MainHeaderProps> = ({
         <Navbar.Brand href="/" className="navbar-brand">
           <img
             src={logoUrl}
-            alt="Logo"
+            alt={intl.formatMessage(messages.logoAlt)}
           />
         </Navbar.Brand>
       </div>
@@ -123,7 +133,7 @@ const MainHeader: React.FC<MainHeaderProps> = ({
                   <IconButton
                     src={Search}
                     iconAs={Icon}
-                    alt="Search"
+                    alt={searchLabel}
                     onClick={() => setShowSearchModal(true)}
                   />
                   <div className="ml-2 usermenu-dropdown-mobile">
@@ -138,7 +148,7 @@ const MainHeader: React.FC<MainHeaderProps> = ({
                   <IconButton
                     src={MoreVert}
                     iconAs={Icon}
-                    alt="More"
+                    alt={intl.formatMessage(messages.more)}
                     onMouseDown={e => e.stopPropagation()}
                     onClick={() => setShowMoreMenu(prev => !prev)}
                   />
@@ -149,36 +159,36 @@ const MainHeader: React.FC<MainHeaderProps> = ({
                           <IconButtonWithTooltip
                             src={Sync}
                             iconAs={Icon}
-                            alt="Sync"
+                            alt={syncLabel}
                             tooltipPlacement="bottom"
-                            tooltipContent="Re-Sync"
+                            tooltipContent={resyncLabel}
                           />
                         </div>
                         <div className="icon-curved-square">
                           <IconButtonWithTooltip
                             src={ExitToApp}
                             iconAs={Icon}
-                            alt="Sync"
+                            alt={syncLabel}
                             tooltipPlacement="bottom"
-                            tooltipContent="Switch to User Mode"
+                            tooltipContent={switchToUserModeLabel}
                           />
                         </div>
                         <div className="icon-curved-square">
                           <IconButtonWithTooltip
                             src={HelpCenter}
                             iconAs={Icon}
-                            alt="Help"
+                            alt={helpLabel}
                             tooltipPlacement="bottom"
-                            tooltipContent="Help"
+                            tooltipContent={helpLabel}
                           />
                         </div>
                         <div className="icon-curved-square">
                           <IconButtonWithTooltip
                             src={Notifications}
                             iconAs={Icon}
-                            alt="Notifications"
+                            alt={notificationsLabel}
                             tooltipPlacement="bottom"
-                            tooltipContent="Notifications"
+                            tooltipContent={notificationsLabel}
                           />
                         </div>
                       </div>
@@ -187,8 +197,8 @@ const MainHeader: React.FC<MainHeaderProps> = ({
                           {selectedLanguage}
                         </Dropdown.Toggle>
                         <Dropdown.Menu>
-                          <Dropdown.Item onClick={() => handleLanguageChange('EN')}>EN</Dropdown.Item>
-                          <Dropdown.Item onClick={() => handleLanguageChange('AR')}>AR</Dropdown.Item>
+                          <Dropdown.Item onClick={() => handleLanguageChange('EN')}>{languageEn}</Dropdown.Item>
+                          <Dropdown.Item onClick={() => handleLanguageChange('AR')}>{languageAr}</Dropdown.Item>
                         </Dropdown.Menu>
                       </Dropdown>
                     </div>
@@ -202,7 +212,7 @@ const MainHeader: React.FC<MainHeaderProps> = ({
                   <div style={{ width: '30rem' }}>
                     <SearchField
                       onSubmit={handleSearch}
-                      placeholder="Search"
+                      placeholder={searchLabel}
                       size="sm"
                       className="w-100 search-field-custom"
                     />
@@ -213,36 +223,36 @@ const MainHeader: React.FC<MainHeaderProps> = ({
                     <IconButtonWithTooltip
                       src={Sync}
                       iconAs={Icon}
-                      alt="Sync"
+                      alt={syncLabel}
                       tooltipPlacement="bottom"
-                      tooltipContent="Re-Sync"
+                      tooltipContent={resyncLabel}
                     />
                   </div>
                   <div className="icon-curved-square">
                     <IconButtonWithTooltip
                       src={ExitToApp}
                       iconAs={Icon}
-                      alt="Sync"
+                      alt={syncLabel}
                       tooltipPlacement="bottom"
-                      tooltipContent="Switch to User Mode"
+                      tooltipContent={switchToUserModeLabel}
                     />
                   </div>
                   <div className="icon-curved-square">
                     <IconButtonWithTooltip
                       src={HelpCenter}
                       iconAs={Icon}
-                      alt="Help"
+                      alt={helpLabel}
                       tooltipPlacement="bottom"
-                      tooltipContent="Help"
+                      tooltipContent={helpLabel}
                     />
                   </div>
                   <div className="icon-curved-square">
                     <IconButtonWithTooltip
                       src={Notifications}
                       iconAs={Icon}
-                      alt="Notifications"
+                      alt={notificationsLabel}
                       tooltipPlacement="bottom"
-                      tooltipContent="Notifications"
+                      tooltipContent={notificationsLabel}
                     />
                   </div>
                   <Dropdown className="language-dropdown">
@@ -250,8 +260,8 @@ const MainHeader: React.FC<MainHeaderProps> = ({
                       {selectedLanguage}
                     </Dropdown.Toggle>
                     <Dropdown.Menu>
-                      <Dropdown.Item onClick={() => handleLanguageChange('EN')}>EN</Dropdown.Item>
-                      <Dropdown.Item onClick={() => handleLanguageChange('AR')}>AR</Dropdown.Item>
+                      <Dropdown.Item onClick={() => handleLanguageChange('EN')}>{languageEn}</Dropdown.Item>
+                      <Dropdown.Item onClick={() => handleLanguageChange('AR')}>{languageAr}</Dropdown.Item>
                     </Dropdown.Menu>
                   </Dropdown>
                   <div className="usermenu-dropdown">
@@ -272,8 +282,8 @@ const MainHeader: React.FC<MainHeaderProps> = ({
       <div className="d-flex align-items-center gap-2 ms-auto order-lg-3">
         {authenticatedUser === null && loginSignupButtons && (
           <>
-            <Button variant="primary">Log In</Button>
-            <Button variant="outline-primary">Sign Up</Button>
+            <Button variant="primary">{intl.formatMessage(messages.logIn)}</Button>
+            <Button variant="outline-primary">{intl.formatMessage(messages.signUp)}</Button>
           </>
         )}
 
@@ -283,36 +293,36 @@ const MainHeader: React.FC<MainHeaderProps> = ({
               <IconButtonWithTooltip
                 src={Sync}
                 iconAs={Icon}
-                alt="Sync"
+                alt={syncLabel}
                 tooltipPlacement="bottom"
-                tooltipContent="Re-Sync"
+                tooltipContent={resyncLabel}
               />
             </div>
             <div className="icon-curved-square">
               <IconButtonWithTooltip
                 src={ExitToApp}
                 iconAs={Icon}
-                alt="Sync"
+                alt={syncLabel}
                 tooltipPlacement="bottom"
-                tooltipContent="Switch to User Mode"
+                tooltipContent={switchToUserModeLabel}
               />
             </div>
             <div className="icon-curved-square">
               <IconButtonWithTooltip
                 src={HelpCenter}
                 iconAs={Icon}
-                alt="Help"
+                alt={helpLabel}
                 tooltipPlacement="bottom"
-                tooltipContent="Help"
+                tooltipContent={helpLabel}
               />
             </div>
             <div className="icon-curved-square">
               <IconButtonWithTooltip
                 src={Notifications}
                 iconAs={Icon}
-                alt="Notifications"
+                alt={notificationsLabel}
                 tooltipPlacement="bottom"
-                tooltipContent="Notifications"
+                tooltipContent={notificationsLabel}
               />
             </div>
 
@@ -321,8 +331,8 @@ const MainHeader: React.FC<MainHeaderProps> = ({
                 {selectedLanguage}
               </Dropdown.Toggle>
               <Dropdown.Menu>
-                <Dropdown.Item onClick={() => handleLanguageChange('EN')}>EN</Dropdown.Item>
-                <Dropdown.Item onClick={() => handleLanguageChange('AR')}>AR</Dropdown.Item>
+                <Dropdown.Item onClick={() => handleLanguageChange('EN')}>{languageEn}</Dropdown.Item>
+                <Dropdown.Item onClick={() => handleLanguageChange('AR')}>{languageAr}</Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown>
 
@@ -350,7 +360,6 @@ const MainHeader: React.FC<MainHeaderProps> = ({
                   {menu.subMenu.map((sub, subIndex) => (
                     <NavDropdown.Item
                       key={subIndex}
-                      onClick={() => console.log('Selected submenu:', sub.label)}
                     >
                       {sub.label}
                     </NavDropdown.Item>
@@ -372,7 +381,7 @@ const MainHeader: React.FC<MainHeaderProps> = ({
           <div className="fixed-search-bar-inner">
             <SearchField
               onSubmit={handleSearch}
-              placeholder="Search"
+              placeholder={searchLabel}
               size="lg"
               className="w-100"
               autoFocus
@@ -381,7 +390,7 @@ const MainHeader: React.FC<MainHeaderProps> = ({
               className="close-search-bar"
               type="button"
               onClick={() => setShowSearchModal(false)}
-              aria-label="Close Search"
+              aria-label={intl.formatMessage(messages.closeSearch)}
             >
               &times;
             </button>

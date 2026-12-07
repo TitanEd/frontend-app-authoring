@@ -67,6 +67,7 @@ import { isValidIntroVideo } from './schedule-and-details/introducing-section/in
 import stockMessages from './schedule-and-details/messages';
 import messages from './schedule-and-details/customDetailsMessages';
 import { useSiteFeatures } from './useSiteFeatures';
+import { DEFAULT_EMPTY_WYSIWYG_VALUE } from './constants';
 import './CustomScheduleAndDetails.scss';
 
 const priceUrl = (courseId) => `${getConfig().LMS_BASE_URL}/titaned/api/v2/course-price/${courseId}/`;
@@ -76,6 +77,7 @@ const validPrice = (value) => /^\d+$/.test(String(value).trim()) && Number(value
 // dropdown clears its date that way), and Studio's course details API in Verawood parses every
 // date before saving and refuses '' ("Datetime has wrong format").
 const DATE_FIELDS = ['startDate', 'endDate', 'enrollmentStart', 'enrollmentEnd', 'certificateAvailableDate'];
+const HTML_FIELDS = new Set(['overview', 'aboutSidebarHtml']);
 const saveCourseDetails = (courseId, details) =>
   updateCourseDetailsQuery(courseId, {
     ...details,
@@ -99,6 +101,101 @@ const scrollColumnTo = (element, offset = 0, behavior = scrollBehavior()) => {
 
 // Space kept between the pinned section bar and a card it jumps to.
 const JUMP_GAP = 16;
+
+// Children (license useEffect, TinyMCE init, date pickers) can call onChange on mount with a
+// value that matches the loaded course after normalisation. Treat null/undefined/'' and
+// bool/string twins as equal; HTML via a per-field TinyMCE baseline (see below); dates as
+// the same instant — so the save alert is not shown until a real edit.
+const isEmptyFieldValue = (value) => value === null || value === undefined || value === '';
+
+// Parse through a <template> so entities (&reg; ↔ ®, &nbsp; ↔ U+00A0), attribute quoting,
+// and self-closing tags are canonical; then strip whitespace for comparison.
+const normalizeHtml = (value) => {
+  if (isEmptyFieldValue(value) || value === DEFAULT_EMPTY_WYSIWYG_VALUE) {
+    return '';
+  }
+  const tpl = document.createElement('template');
+  tpl.innerHTML = String(value);
+  return tpl.innerHTML.replace(/\s/g, '');
+};
+
+// TinyMCE's init echo also drops attributes (e.g. rel="noreferrer") and spaces before
+// closing tags — normalizeHtml alone still differs from the saved markup. Compare the
+// visible text (whitespace collapsed) to recognise that first echo as the same content.
+const htmlPlainText = (value) => {
+  if (isEmptyFieldValue(value) || value === DEFAULT_EMPTY_WYSIWYG_VALUE) {
+    return '';
+  }
+  const tpl = document.createElement('template');
+  tpl.innerHTML = String(value);
+  return (tpl.content.textContent || '').replace(/\s+/g, ' ').trim();
+};
+
+const isHtmlField = (fieldName, current, next) => (
+  HTML_FIELDS.has(fieldName)
+  || (typeof current === 'string' && typeof next === 'string' && /<\/?[a-z]/i.test(`${current}${next}`))
+);
+
+const datesEqual = (current, next) => {
+  if (isEmptyFieldValue(current) && isEmptyFieldValue(next)) {
+    return true;
+  }
+  if (isEmptyFieldValue(current) || isEmptyFieldValue(next)) {
+    return false;
+  }
+  const currentTime = new Date(current).getTime();
+  const nextTime = new Date(next).getTime();
+  if (Number.isNaN(currentTime) || Number.isNaN(nextTime)) {
+    return String(current) === String(next);
+  }
+  return currentTime === nextTime;
+};
+
+const fieldValuesEqual = (current, next, fieldName) => {
+  if (isEmptyFieldValue(current) && isEmptyFieldValue(next)) {
+    return true;
+  }
+  if (DATE_FIELDS.includes(fieldName)) {
+    return datesEqual(current, next);
+  }
+  if (isHtmlField(fieldName, current, next)) {
+    return normalizeHtml(current) === normalizeHtml(next);
+  }
+  if (typeof current === 'boolean' || typeof next === 'boolean') {
+    return String(current) === String(next);
+  }
+  if (Array.isArray(current) || Array.isArray(next)) {
+    return JSON.stringify(current || []) === JSON.stringify(next || []);
+  }
+  if ((current && typeof current === 'object') || (next && typeof next === 'object')) {
+    return JSON.stringify(current ?? null) === JSON.stringify(next ?? null);
+  }
+  return current === next;
+};
+
+/**
+ * True when editedValues differs from the saved course after a real user edit.
+ * HTML / TinyMCE fields compare against the editor baseline (init echo), not the
+ * server string — TinyMCE rewrites markup on load without changing the content.
+ */
+const courseDetailsDiffer = (saved, edited, htmlBaselines = {}) => {
+  if (!saved || !edited) {
+    return false;
+  }
+  const keys = new Set([...Object.keys(saved), ...Object.keys(edited)]);
+  return [...keys].some((key) => {
+    if (
+      isHtmlField(key, saved[key], edited[key])
+      || Object.prototype.hasOwnProperty.call(htmlBaselines, key)
+    ) {
+      const baseline = Object.prototype.hasOwnProperty.call(htmlBaselines, key)
+        ? htmlBaselines[key]
+        : saved[key];
+      return normalizeHtml(edited[key]) !== normalizeHtml(baseline);
+    }
+    return !fieldValuesEqual(saved[key], edited[key], key);
+  });
+};
 
 // The section named in the address (…/details#details-schedule) until the page has jumped to it.
 // Kept outside the component: the stock page drops the hash through the router, which mounts
@@ -266,7 +363,6 @@ const CustomScheduleAndDetails = ({ courseId }) => {
     errorFields,
     editedValues,
     isQueryPending,
-    showModifiedAlert,
     showSuccessfulAlert,
     showFailedAlert,
     handleResetValues,
@@ -280,6 +376,56 @@ const CustomScheduleAndDetails = ({ courseId }) => {
     canShowCertificateAvailableDateField,
     courseDetails,
   );
+
+  // Per HTML / TinyMCE field: the editor's canonical form of the saved value. The first
+  // onChange whose plain text matches the saved value is the init echo — adopt it as
+  // baseline + edited value without dirtying. After that, dirty = normalised current
+  // !== normalised baseline. Cancel restores edited to baseline; Save replaces baseline.
+  const htmlBaselinesRef = useRef({});
+
+  useEffect(() => {
+    htmlBaselinesRef.current = {};
+  }, [courseId]);
+
+  // Upstream useSaveValuesPrompt sets showModifiedAlert on any onChange (TinyMCE init, license
+  // useEffect). Ignore no-op / normalised-equal updates; the toast uses detailsDirty (a real
+  // diff vs the HTML baseline / courseDetails), not that flag.
+  const onFieldChange = useCallback((value, fieldName) => {
+    const hasEditedField = Object.prototype.hasOwnProperty.call(editedValues || {}, fieldName);
+    const current = hasEditedField ? editedValues[fieldName] : courseDetails?.[fieldName];
+    const saved = courseDetails?.[fieldName];
+
+    if (isHtmlField(fieldName, current, value)) {
+      const baselines = htmlBaselinesRef.current;
+      if (!Object.prototype.hasOwnProperty.call(baselines, fieldName)) {
+        // First emission for this editor: init echo if plain text matches the saved value.
+        if (htmlPlainText(value) === htmlPlainText(saved)) {
+          baselines[fieldName] = value;
+          if (current !== value) {
+            handleValuesChange(value, fieldName);
+          }
+          return;
+        }
+        // Real edit before we ever saw an init echo — baseline is the saved markup.
+        baselines[fieldName] = saved ?? '';
+      } else if (
+        normalizeHtml(value) === normalizeHtml(baselines[fieldName])
+        && normalizeHtml(current) === normalizeHtml(baselines[fieldName])
+      ) {
+        return;
+      }
+      if (fieldValuesEqual(current, value, fieldName)) {
+        return;
+      }
+      handleValuesChange(value, fieldName);
+      return;
+    }
+
+    if (fieldValuesEqual(current, value, fieldName)) {
+      return;
+    }
+    handleValuesChange(value, fieldName);
+  }, [editedValues, courseDetails, handleValuesChange]);
 
   // ---- price (Ecommerce feature only) ----
   const showPricing = Boolean(siteFeatures.ecommerce);
@@ -315,18 +461,30 @@ const CustomScheduleAndDetails = ({ courseId }) => {
     (isPaid !== Boolean(savedPrice) || wantedPrice !== savedPrice);
   const priceInvalid = priceDirty && isPaid && !validPrice(price);
 
+  const detailsDirty = useMemo(
+    () => courseDetailsDiffer(courseDetails, editedValues, htmlBaselinesRef.current),
+    [courseDetails, editedValues],
+  );
+
   const introVideoInvalid = !isValidIntroVideo(editedValues?.introVideo);
   const hasErrors = Object.keys(errorFields || {}).length > 0 || priceInvalid || introVideoInvalid;
   const canEdit = canEditSchedule || canEditDetails;
   const isSaving = isQueryPending || priceStatus === 'saving';
-  const isDirty = showModifiedAlert || priceDirty;
+  const isDirty = detailsDirty || priceDirty;
 
   // One click, one request per thing that changed. (The page used to wait for a component to
   // mount before it sent anything, sent it twice, and showed no result.)
   const handleSave = useCallback(() => {
     setTriedToSave(true);
     if (hasErrors) { return; }
-    if (showModifiedAlert) {
+    if (detailsDirty) {
+      // Saved HTML is now the current editor value — that becomes the new baseline.
+      const baselines = htmlBaselinesRef.current;
+      new Set([...Object.keys(baselines), ...HTML_FIELDS]).forEach((field) => {
+        if (Object.prototype.hasOwnProperty.call(editedValues, field)) {
+          baselines[field] = editedValues[field];
+        }
+      });
       handleUpdateValues();
       handleQueryProcessing();
     }
@@ -342,15 +500,28 @@ const CustomScheduleAndDetails = ({ courseId }) => {
         })
         .catch(() => setPriceStatus('failed'));
     }
-  }, [hasErrors, showModifiedAlert, priceDirty, wantedPrice, courseId, handleUpdateValues, handleQueryProcessing]);
+  }, [
+    hasErrors,
+    detailsDirty,
+    priceDirty,
+    wantedPrice,
+    courseId,
+    editedValues,
+    handleUpdateValues,
+    handleQueryProcessing,
+  ]);
 
   const handleCancel = useCallback(() => {
     handleResetValues();
+    // Restore HTML fields to the editor baseline (not the raw server string).
+    Object.entries(htmlBaselinesRef.current).forEach(([field, baseline]) => {
+      handleValuesChange(baseline, field);
+    });
     setIsPaid(Boolean(savedPrice));
     setPrice(savedPrice);
     setPriceStatus('idle');
     setTriedToSave(false);
-  }, [handleResetValues, savedPrice]);
+  }, [handleResetValues, handleValuesChange, savedPrice]);
 
   // The result is shown at the top of the page: bring it into view.
   useEffect(() => {
@@ -613,7 +784,7 @@ const CustomScheduleAndDetails = ({ courseId }) => {
               selfPaced={selfPaced}
               startDate={startDate}
               isEditable={canEditDetails}
-              onChange={handleValuesChange}
+              onChange={onFieldChange}
             />
           </DetailsCard>
           <DetailsCard id="details-schedule">
@@ -630,7 +801,7 @@ const CustomScheduleAndDetails = ({ courseId }) => {
               certificatesDisplayBehavior={certificatesDisplayBehavior}
               canShowCertificateAvailableDateField={canShowCertificateAvailableDateField}
               isEditable={canEditSchedule}
-              onChange={handleValuesChange}
+              onChange={onFieldChange}
             />
           </DetailsCard>
           {aboutPageEditable && (
@@ -639,7 +810,7 @@ const CustomScheduleAndDetails = ({ courseId }) => {
                 language={language}
                 languageOptions={languageOptions}
                 isEditable={canEditDetails}
-                onChange={handleValuesChange}
+                onChange={onFieldChange}
               />
             </DetailsCard>
           )}
@@ -662,7 +833,7 @@ const CustomScheduleAndDetails = ({ courseId }) => {
               enableExtendedCourseDetails={enableExtendedCourseDetails}
               videoThumbnailImageAssetPath={videoThumbnailImageAssetPath}
               isEditable={canEditDetails}
-              onChange={handleValuesChange}
+              onChange={onFieldChange}
             />
           </DetailsCard>
           {enableExtendedCourseDetails && (
@@ -671,14 +842,14 @@ const CustomScheduleAndDetails = ({ courseId }) => {
                 <LearningOutcomesSection
                   learningInfo={learningInfo}
                   isEditable={canEditDetails}
-                  onChange={handleValuesChange}
+                  onChange={onFieldChange}
                 />
               </DetailsCard>
               <DetailsCard id="details-instructors">
                 <InstructorsSection
                   instructors={instructorInfo?.instructors}
                   isEditable={canEditDetails}
-                  onChange={handleValuesChange}
+                  onChange={onFieldChange}
                 />
               </DetailsCard>
             </>
@@ -696,7 +867,7 @@ const CustomScheduleAndDetails = ({ courseId }) => {
                 entranceExamMinimumScorePct={entranceExamMinimumScorePct}
                 isPrerequisiteCoursesEnabled={isPrerequisiteCoursesEnabled}
                 isEditable={canEditDetails}
-                onChange={handleValuesChange}
+                onChange={onFieldChange}
               />
             </DetailsCard>
           )}
@@ -718,7 +889,7 @@ const CustomScheduleAndDetails = ({ courseId }) => {
               <LicenseSection
                 license={license}
                 isEditable={canEditDetails}
-                onChange={handleValuesChange}
+                onChange={onFieldChange}
               />
             </DetailsCard>
           )}

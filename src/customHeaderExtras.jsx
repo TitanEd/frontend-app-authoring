@@ -3,7 +3,7 @@
  * TitanEd MFE fork: keep this file identical in all of them.
  *
  *  - headerUser(): the name and picture the header shows (full name and profile picture from
- *    the user-dropdown-menu API of control-hub).
+ *    the user-dropdown-menu API of control-hub), shortened to 20 characters + ….
  *  - <HeaderExtras />: the notification bell and the light / dark mode switch, placed next to
  *    the user menu, the styles that put the profile picture before the name, and the logo link
  *    to the site's home page (LMS).
@@ -145,9 +145,15 @@ const HEADER_EXTRAS_STYLE = `
     background: var(--pgn-color-info-100, #e6f2fb);
     border-inline-start: 4px solid var(--pgn-color-info-500, #0b6fbf);
   }
-  .tels-announcement--success { background: var(--pgn-color-success-100, #e4f5ec); border-color: var(--pgn-color-success-500, #18794e); }
-  .tels-announcement--warning { background: var(--pgn-color-warning-100, #fdf2dc); border-color: var(--pgn-color-warning-500, #a15c07); }
-  .tels-announcement--critical { background: var(--pgn-color-danger-100, #fdebe6); border-color: var(--pgn-color-danger-500, #c4320a); }
+  .tels-announcement--success {
+    background: var(--pgn-color-success-100, #e4f5ec); border-color: var(--pgn-color-success-500, #18794e);
+  }
+  .tels-announcement--warning {
+    background: var(--pgn-color-warning-100, #fdf2dc); border-color: var(--pgn-color-warning-500, #a15c07);
+  }
+  .tels-announcement--critical {
+    background: var(--pgn-color-danger-100, #fdebe6); border-color: var(--pgn-color-danger-500, #c4320a);
+  }
   .tels-announcement__text { min-width: 0; overflow-wrap: anywhere; }
   .tels-announcement__text p { display: inline; margin: 0; }
   .tels-announcement__text a { color: inherit; text-decoration: underline; }
@@ -162,7 +168,9 @@ const HEADER_EXTRAS_STYLE = `
   .header-container .usermenu-dropdown-mobile .dropdown-menu { right: 0; left: auto; }
   html[data-paragon-theme-variant="dark"] .header-container .usermenu-dropdown .dropdown-menu,
   html[data-paragon-theme-variant="dark"] .header-container .usermenu-dropdown-mobile .dropdown-menu {
-    background-color: #1f2937 !important; border-color: rgba(255, 255, 255, .16) !important; box-shadow: 0 8px 24px rgba(0, 0, 0, .5) !important;
+    background-color: var(--pgn-color-popover-bg) !important;
+    border-color: color-mix(in srgb, var(--pgn-color-white) 16%, transparent) !important;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--pgn-color-black) 50%, transparent) !important;
   }
 `;
 
@@ -217,7 +225,9 @@ const Announcements = () => {
     setItems((current) => current.filter((other) => other.id !== item.id));
   };
 
-  if (!host || !items.length) { return null; }
+  if (!host || !items.length) {
+    return null;
+  }
   return createPortal(
     items.map((item) => (
       <div key={item.id} className={`tels-announcement tels-announcement--${item.severity}`} role="status">
@@ -285,7 +295,9 @@ export const loadSiteIntegrations = () => {
   try {
     const lmsBaseUrl = getConfig().LMS_BASE_URL;
     // Once per page, and never inside a frame (the page around it does the work).
-    if (!lmsBaseUrl || window.telsSiteIntegrationsRequested || window.top !== window.self) { return; }
+    if (!lmsBaseUrl || window.telsSiteIntegrationsRequested || window.top !== window.self) {
+      return;
+    }
     window.telsSiteIntegrationsRequested = true;
     const script = document.createElement('script');
     script.async = true;
@@ -306,9 +318,17 @@ export const currentThemeVariant = () => {
  * The user as the header shows it: full name (the username when no name is set) and the
  * profile picture. `menu` is the response of /titaned/api/v1/user-dropdown-menu/.
  */
+// The header shows at most this many characters of the name, then "…" (as the LMS header).
+const HEADER_NAME_MAX = 20;
+const shortName = (name) => (
+  name && name.length > HEADER_NAME_MAX ? `${name.slice(0, HEADER_NAME_MAX).trimEnd()}…` : name
+);
+
 export const headerUser = (authenticatedUser, menu) => ({
   ...authenticatedUser,
-  username: menu?.full_name || menu?.username || authenticatedUser?.name || authenticatedUser?.username,
+  username: shortName(
+    menu?.full_name || menu?.username || authenticatedUser?.name || authenticatedUser?.username,
+  ),
   avatar: menu?.profile_image?.image_url_small || authenticatedUser?.avatar,
 });
 
@@ -395,7 +415,9 @@ const HeaderExtras = () => {
           logo.style.cursor = 'pointer';
           logo.addEventListener('click', goHome);
           logo.addEventListener('keydown', (event) => {
-            if (event.key === 'Enter') { goHome(); }
+            if (event.key === 'Enter') {
+              goHome();
+            }
           });
         }
       }

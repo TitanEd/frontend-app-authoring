@@ -1,6 +1,7 @@
 .warning-message-card {
-  background-color: var(--pgn-color-warning-100, var(--pgn-color-light-200)) !important;
-  border: solid 1px var(--pgn-color-warning-base) !important;
+  background-color: var(--pgn-color-warning-100, var(--pgn-color-light-200));
+  border: solid 1px var(--pgn-color-warning-base);
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   border-radius: 8px !important;
 }
 

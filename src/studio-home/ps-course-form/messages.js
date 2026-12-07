@@ -472,6 +472,16 @@ const messages = defineMessages({
     defaultMessage: 'Upload Image',
     description: 'Course creation / course details form (PSCourseForm)',
   },
+  courseNumberInvalidChars: {
+    id: 'tels.authoring.courseForm.courseNumberInvalidChars',
+    defaultMessage: 'Course Number can only contain letters, numbers, underscores (_), and hyphens (-).',
+    description: 'Validation error when course number has invalid characters',
+  },
+  courseRunInvalidChars: {
+    id: 'tels.authoring.courseForm.courseRunInvalidChars',
+    defaultMessage: 'Course Run can only contain letters, numbers, underscores (_), and hyphens (-).',
+    description: 'Validation error when course run has invalid characters',
+  },
 });
 
 export default messages;

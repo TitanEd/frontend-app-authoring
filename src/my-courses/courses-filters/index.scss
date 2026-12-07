@@ -1,4 +1,6 @@
 .search-field-loading {
-  margin-left: -25%;
-  margin-top: .5rem;
+  // Was margin-left: -25% (pushed layout past the viewport on narrow screens).
+  margin-inline-start: 0;
+  margin-top: var(--pgn-spacing-spacer-2, .5rem);
+  max-width: 100%;
 }

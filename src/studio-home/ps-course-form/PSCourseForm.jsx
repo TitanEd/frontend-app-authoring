@@ -4,7 +4,6 @@
 /* eslint-disable react/jsx-no-useless-fragment */
 /* eslint-disable max-len */
 /* eslint-disable @typescript-eslint/no-use-before-define */
-/* eslint-disable no-console */
 import { useState, useEffect, useMemo } from 'react';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import { useDispatch } from 'react-redux';
@@ -38,6 +37,7 @@ import {
   Face3,
 } from '@openedx/paragon/icons';
 import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
+import { logError } from '@edx/frontend-platform/logging';
 import { getConfig } from '@edx/frontend-platform';
 import { DatepickerControl, DATEPICKER_TYPES } from '../../generic/datepicker-control';
 import './PSCourseForm.scss';
@@ -163,7 +163,6 @@ const PSCourseForm = ({
 
   useEffect(() => {
     if (cardImage && cardImage !== editedValues.courseImageAssetPath) {
-      console.log('Updating courseImageAssetPath with:', cardImage);
       handleInputChange('courseImageAssetPath', cardImage);
       // Simulate image upload to ensure preview updates
       if (isValidImageUrl(cardImage)) {
@@ -175,7 +174,6 @@ const PSCourseForm = ({
 
   useEffect(() => {
     if (bannerImage && bannerImage !== editedValues.bannerImageAssetPath) {
-      console.log('Updating bannerImageAssetPath with:', bannerImage);
       handleInputChange('bannerImageAssetPath', bannerImage);
       if (isValidImageUrl(bannerImage)) {
         handleValuesChange?.(bannerImage, 'bannerImageAssetPath');
@@ -185,7 +183,6 @@ const PSCourseForm = ({
   }, [bannerImage, editedValues.bannerImageAssetPath]);
   useEffect(() => {
     if (introVideo && introVideo !== editedValues.introVideo) {
-      console.log('Updating introVideo with:', introVideo);
       handleInputChange('introVideo', introVideo);
       handleValuesChange?.(introVideo, 'introVideo');
       onFieldChange?.(introVideo, 'introVideo');
@@ -283,18 +280,15 @@ const PSCourseForm = ({
         const response = await getAuthenticatedHttpClient().get(
           `${getConfig().STUDIO_BASE_URL}/titaned/api/v1/menu-config/`,
         );
-        console.log('allowedOrganizations response', response);
         // Transform the response to match the expected format
         const organizations = response.data || [];
         setAllowedOrganizations(organizations?.allowed_organizations_for_courses);
         setCanCreateNewOrganization(organizations?.can_create_organizations);
       } catch (error) {
-        console.error('Error fetching organizations:', error);
+        logError(error);
         setAllowedOrganizations([]);
         setCanCreateNewOrganization(false);
       }
-      console.log('allowedOrganizations', allowedOrganizations);
-      console.log('canCreateNewOrganization', canCreateNewOrganization);
     };
 
     fetchOrganizations();
@@ -358,7 +352,7 @@ const PSCourseForm = ({
       try {
         await dispatch(fetchStudioHomeData());
       } catch (error) {
-        console.error('Error loading studio home data:', error);
+        logError(error);
       }
     };
 
@@ -381,11 +375,7 @@ const PSCourseForm = ({
     }
   }, [showSuccessAlert]);
 
-  const {
-    organizations: createOrRerunOrganizations,
-  } = useCreateOrRerunCourse(initialValues);
-
-  console.log('createOrRerunOrganizations', createOrRerunOrganizations);
+  useCreateOrRerunCourse(initialValues);
 
   useEffect(() => {
     if (typeof onImageValidationErrorChange === 'function') {
@@ -677,7 +667,6 @@ const PSCourseForm = ({
       setIsSubmitting(true); // Show loader and disable button
       setShowErrorModal(false); // Hide any previous error modals
       const apiPayload = transformFormDataToApiPayload(editedValues);
-      console.log('API Payload:', apiPayload);
       const response = await getAuthenticatedHttpClient().post(
         `${getConfig().STUDIO_BASE_URL}/titaned/api/v1/create-course`,
         apiPayload,
@@ -717,7 +706,7 @@ const PSCourseForm = ({
         onSubmit(editedValues);
       }
     } catch (error) {
-      console.error('Error submitting form:', error);
+      logError(error);
 
       // Set error message based on the type of error
       let errorMsg = intl.formatMessage(messages.failedToCreateCoursePleaseTryAgain);
@@ -814,13 +803,7 @@ const PSCourseForm = ({
               <div className="aibutton">
                 {aiLoading[isCardImage ? 'cardImage' : 'bannerImage'] ?
                   (
-                    <span
-                      style={{
-                        fontSize: '0.875rem',
-                        color: 'var(--primary)',
-                        animation: 'pulse 1.5s infinite',
-                      }}
-                    >
+                    <span className="ps-form-ai-loading">
                       {intl.formatMessage(messages.loading)}
                     </span>
                   ) :
@@ -867,8 +850,7 @@ const PSCourseForm = ({
                 <div className="d-flex flex-column align-items-center">
                   <Icon
                     src={Photo}
-                    className="mb-2"
-                    style={{ fontSize: '2rem' }}
+                    className="mb-2 ps-form-upload-photo-icon"
                   />
                   <Button
                     variant="outline-primary"
@@ -949,13 +931,13 @@ const PSCourseForm = ({
     if (!editedValues.courseNumber || !editedValues.courseNumber.trim()) {
       newErrors.courseNumber = intl.formatMessage(messages.courseNumberIsRequired);
     } else if (!/^[a-zA-Z0-9_-]+$/.test(editedValues.courseNumber.trim())) {
-      newErrors.courseNumber = 'Course Number can only contain letters, numbers, underscores (_), and hyphens (-).';
+      newErrors.courseNumber = intl.formatMessage(messages.courseNumberInvalidChars);
     }
     // Validate Course Run field
     if (!editedValues.courseRun || !editedValues.courseRun.trim()) {
       newErrors.courseRun = intl.formatMessage(messages.courseRunIsRequired);
     } else if (!/^[a-zA-Z0-9_-]+$/.test(editedValues.courseRun.trim())) {
-      newErrors.courseRun = 'Course Run can only contain letters, numbers, underscores (_), and hyphens (-).';
+      newErrors.courseRun = intl.formatMessage(messages.courseRunInvalidChars);
     }
     // Validate Course start date field
     if (!editedValues.startDate) {
@@ -1108,13 +1090,7 @@ const PSCourseForm = ({
                                 <div className="aibutton">
                                   {aiLoading.title ?
                                     (
-                                      <span
-                                        style={{
-                                          fontSize: '0.875rem',
-                                          color: 'var(--primary)',
-                                          animation: 'pulse 1.5s infinite',
-                                        }}
-                                      >
+                                      <span className="ps-form-ai-loading">
                                         {intl.formatMessage(messages.loading)}
                                       </span>
                                     ) :
@@ -1156,13 +1132,7 @@ const PSCourseForm = ({
                               <div className="aibutton">
                                 {aiLoading.shortDescription ?
                                   (
-                                    <span
-                                      style={{
-                                        fontSize: '0.875rem',
-                                        color: 'var(--primary)',
-                                        animation: 'pulse 1.5s infinite',
-                                      }}
-                                    >
+                                    <span className="ps-form-ai-loading">
                                       {intl.formatMessage(messages.loading)}
                                     </span>
                                   ) :
@@ -1205,13 +1175,7 @@ const PSCourseForm = ({
                               <div className="aibutton">
                                 {aiLoading.description ?
                                   (
-                                    <span
-                                      style={{
-                                        fontSize: '0.875rem',
-                                        color: 'var(--primary)',
-                                        animation: 'pulse 1.5s infinite',
-                                      }}
-                                    >
+                                    <span className="ps-form-ai-loading">
                                       {intl.formatMessage(messages.loading)}
                                     </span>
                                   ) :
@@ -1267,7 +1231,6 @@ const PSCourseForm = ({
                                 <Nav.Link
                                   className={activeTab === tab.key ? 'active' : ''}
                                   onClick={() => {
-                                    console.log('Edited Values:', editedValues);
                                     setActiveTab(tab.key);
                                   }}
                                 >

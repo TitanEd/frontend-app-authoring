@@ -57,9 +57,11 @@
 
   .metrics-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(184px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(184px, 100%), 1fr));
     gap: 1rem;
     margin-bottom: 1rem;
+    max-width: 100%;
+    min-width: 0;
   }
 
   .metric-card {
@@ -161,10 +163,12 @@
   }
 
   .dashboard-sidebar {
-    width: 280px;
+    width: min(17.5rem, 100%);
+    max-width: 100%;
+    min-width: 0;
     z-index: auto;
     background-color: var(--bg-body);
-    margin-top: 37px;
+    margin-top: 2.3125rem;
 
     .sidebar-card {
       margin-bottom: 1rem;
@@ -269,11 +273,14 @@
 
 .widget-selection-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
   gap: 1rem;
   padding: 1rem;
   max-height: 60vh;
+  max-width: 100%;
+  min-width: 0;
   overflow-y: auto;
+  box-sizing: border-box;
 
   .widget-selection-card {
     cursor: pointer;
@@ -287,7 +294,7 @@
 
     &.selected {
       border-color: var(--primary);
-      background-color: rgb(var(--primary-rgb) .05);
+      background-color: color-mix(in srgb, var(--pgn-color-primary-base) 5%, transparent);
       box-shadow: 0 0 0 2px var(--pgn-color-primary-light);
     }
 
@@ -305,6 +312,51 @@
       }
     }
   }
+}
+
+// Widget selection layout (modal + grid); was static inline styles
+.widget-selection-content--row {
+  display: flex;
+  align-items: center;
+}
+
+.widget-selection-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.widget-selection-title {
+  flex: 1;
+  margin: 0;
+
+  &--muted {
+    color: var(--pgn-color-text-muted);
+  }
+}
+
+.widget-selection-body {
+  width: 100%;
+}
+
+.widget-selection-desc {
+  margin: 0;
+  color: var(--pgn-color-text-muted);
+}
+
+.widget-selection-desc-plain {
+  margin: 0;
+}
+
+.widget-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  margin-left: .5rem; // 8px
+}
+
+.widget-drag-icon {
+  cursor: grab;
+  color: var(--pgn-color-gray-500);
 }
 
 // Modal styles
@@ -407,8 +459,9 @@
 }
 
 .ai-suggestion-item {
+  position: relative;
   background: var(--pgn-color-danger-100, var(--pgn-color-light-200));
-  border-radius: 8px;
+  border-radius: .5rem;
   border: 1px solid var(--pgn-color-light-400);
   padding: .25rem .75rem;
   margin-bottom: 0;
@@ -417,7 +470,29 @@
   color: var(--pgn-color-text-base);
   display: flex;
   align-items: center;
-  min-height: 48px;
+  min-height: 3rem;
+}
+
+.card-header--with-icon {
+  display: flex;
+  align-items: center;
+  gap: .5rem; // 8px
+}
+
+.ai-suggestion-header-icon {
+  width: 1.25rem; // 20px
+  height: 1.25rem;
+}
+
+.dashboard-modal-cancel {
+  margin-right: .625rem; // 10px
+}
+
+.todo-item-icon {
+  margin-right: .75rem;
+  color: var(--pgn-color-text-base);
+  min-width: 1.375rem; // 22px
+  min-height: 1.375rem;
 }
 
 .todo-list {

@@ -1,7 +1,7 @@
-/* eslint-disable no-console */
 import * as Sentry from '@sentry/react';
 import { getConfig } from '@edx/frontend-platform';
 import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
+import { logError } from '@edx/frontend-platform/logging';
 
 let initialized = false;
 
@@ -32,7 +32,7 @@ const initCustomSentry = async () => {
       replaysOnErrorSampleRate: 1.0,
     });
   } catch (error) {
-    console.error('Sentry configuration could not be loaded:', error);
+    logError(error);
   }
 };
 

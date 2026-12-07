@@ -1,9 +1,45 @@
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .4;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.intro-video-ai-loading {
+  font-size: .875rem;
+  color: var(--primary);
+  animation: pulse 1.5s infinite;
+}
+
 // Custom introduction video field: keep YouTube and direct video players 16:9.
 .embed-video-container .introduction-video {
   iframe,
   video {
-    height: 100%;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
     aspect-ratio: 16 / 9;
     display: block;
+  }
+
+  .introduction-video-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 12rem;
+    padding: 1rem;
+    box-sizing: border-box;
+    background-color: var(--pgn-color-light-200);
+    color: var(--pgn-color-text-muted);
+    text-align: center;
   }
 }

@@ -184,34 +184,23 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        const isLocal = process.env.NODE_ENV !== 'prod' && process.env.NODE_ENV !== 'production';
-        let data;
-        if (isLocal) {
-          // Local mock API. Fall back to db.json when it is down or empty.
-          const response = await fetch('http://localhost:3001/dashboard');
-          if (!response.ok) {
-            throw new Error('Failed to fetch local dashboard data');
-          }
-          data = await response.json();
-        } else {
-          // Real API endpoints
-          const baseUrl = `${getConfig().LMS_BASE_URL}/titaned/api/v1/instructor-dashboard`;
-          const client = getAuthenticatedHttpClient();
-          // Fetch all in parallel, but handle errors for each
-          const [metricsRes, widgetsRes, aiRes, todoRes] = await Promise.allSettled([
-            client.get(`${baseUrl}/metrics`),
-            client.get(`${baseUrl}/widgets`),
-            client.get(`${baseUrl}/ai-suggestions`),
-            client.get(`${baseUrl}/todo-list`),
-          ]);
+        // Real API endpoints
+        const baseUrl = `${getConfig().LMS_BASE_URL}/titaned/api/v1/instructor-dashboard`;
+        const client = getAuthenticatedHttpClient();
+        // Fetch all in parallel, but handle errors for each
+        const [metricsRes, widgetsRes, aiRes, todoRes] = await Promise.allSettled([
+          client.get(`${baseUrl}/metrics`),
+          client.get(`${baseUrl}/widgets`),
+          client.get(`${baseUrl}/ai-suggestions`),
+          client.get(`${baseUrl}/todo-list`),
+        ]);
 
-          data = {
-            metrics: metricsRes.status === 'fulfilled' ? metricsRes.value.data : [],
-            widgets: widgetsRes.status === 'fulfilled' ? widgetsRes.value.data : [],
-            titanAISuggestions: aiRes.status === 'fulfilled' ? aiRes.value.data : [],
-            todoList: todoRes.status === 'fulfilled' ? todoRes.value.data : [],
-          };
-        }
+        const data = {
+          metrics: metricsRes.status === 'fulfilled' ? metricsRes.value.data : [],
+          widgets: widgetsRes.status === 'fulfilled' ? widgetsRes.value.data : [],
+          titanAISuggestions: aiRes.status === 'fulfilled' ? aiRes.value.data : [],
+          todoList: todoRes.status === 'fulfilled' ? todoRes.value.data : [],
+        };
 
         applyDashboardData(hasDashboardContent(data) ? data : localDashboardData);
       } catch (error) {
@@ -380,40 +369,18 @@ const Dashboard = () => {
     try {
       // Update local state
       setSelectedWidgets(tempSelectedWidgets);
-      const isLocal = process.env.NODE_ENV !== 'prod' && process.env.NODE_ENV !== 'production';
-      console.log(isLocal, 'TEST');
-      if (isLocal) {
-        // Local mock API
-        const response = await fetch('http://localhost:3001/dashboard', {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            ...dashboardData,
-            widgets: savedWidgets,
-          }),
-        });
-        if (!response.ok) {
-          throw new Error('Failed to update dashboard data');
-        }
-        const updatedData = await response.json();
-        setDashboardData(updatedData);
-        setIsModalOpen(false);
-      } else {
-        // Real API endpoint
-        const baseUrl = `${getConfig().LMS_BASE_URL}/titaned/api/v1/instructor-dashboard`;
-        const client = getAuthenticatedHttpClient();
-        const response = await client.post(`${baseUrl}/widgets/filter`, savedWidgets);
-        if (response.status !== 200 && response.status !== 201) {
-          throw new Error('Failed to update dashboard widgets');
-        }
-        // Refetch widgets after update
-        const widgetsRes = await client.get(`${baseUrl}/widgets`);
-        const sortedWidgets = [...widgetsRes.data].sort((a, b) => a.order - b.order);
-        setDashboardData(prev => ({ ...prev, widgets: sortedWidgets }));
-        setIsModalOpen(false);
+      // Real API endpoint
+      const baseUrl = `${getConfig().LMS_BASE_URL}/titaned/api/v1/instructor-dashboard`;
+      const client = getAuthenticatedHttpClient();
+      const response = await client.post(`${baseUrl}/widgets/filter`, savedWidgets);
+      if (response.status !== 200 && response.status !== 201) {
+        throw new Error('Failed to update dashboard widgets');
       }
+      // Refetch widgets after update
+      const widgetsRes = await client.get(`${baseUrl}/widgets`);
+      const sortedWidgets = [...widgetsRes.data].sort((a, b) => a.order - b.order);
+      setDashboardData(prev => ({ ...prev, widgets: sortedWidgets }));
+      setIsModalOpen(false);
     } catch (error) {
       console.error('Error updating dashboard data, keeping the local change:', error);
       setDashboardData(prev => ({

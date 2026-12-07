@@ -4,6 +4,7 @@
 
 .tb-board {
   --tb-brand: var(--pgn-color-primary-base, #2B2399);
+  --tb-brand-text: var(--pgn-color-primary-900);
   --tb-surface: var(--pgn-color-bg-base, #FFFFFF);
   --tb-soft: color-mix(in srgb, var(--tb-brand) 10%, var(--tb-surface));
   --tb-line: var(--pgn-color-light-400, #E3E8F0);
@@ -15,10 +16,20 @@
   --tb-info: var(--pgn-color-info-base, #0284C7);
   --tb-radius: 16px;
   --tb-tone: var(--tb-brand);
+  --tb-on-brand: var(--pgn-color-white);
+  --tb-on-medal: var(--pgn-color-black);
 
   display: grid;
   gap: 1.25rem;
   color: var(--tb-text);
+}
+
+[data-paragon-theme-variant="dark"] .tb-board,
+[data-theme="dark"] .tb-board {
+  --tb-brand-text: var(--pgn-color-primary-300);
+  // dark theme swaps the black/white tokens; this keeps text light on the brand colour
+  --tb-on-brand: var(--pgn-color-black);
+  --tb-on-medal: var(--pgn-color-white);
 }
 
 .tb-tone-success { --tb-tone: var(--tb-good); }
@@ -56,8 +67,10 @@
 
 .tb-metrics {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
   gap: 1rem;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .tb-metric {
@@ -210,7 +223,7 @@
   padding: .1rem .6rem;
   border-radius: 999px;
   background: var(--tb-soft);
-  color: var(--tb-brand);
+  color: var(--tb-brand-text);
   font-weight: 600;
 
   &.is-good {
@@ -515,20 +528,9 @@
     background: var(--tb-soft);
     font-weight: 700;
 
-    &--1 {
-      background: #F5C542;
-      color: #3B2F00;
-    }
-
-    &--2 {
-      background: #C9D1DC;
-      color: #1F2937;
-    }
-
-    &--3 {
-      background: #E0A878;
-      color: #3B1F00;
-    }
+    &--1 { background: var(--pgn-color-warning-500); color: var(--tb-on-medal); }
+    &--2 { background: var(--pgn-color-light-500); color: var(--pgn-color-gray-900); }
+    &--3 { background: var(--pgn-color-primary-300); color: var(--tb-on-medal); }
   }
 
   &__name {
@@ -596,7 +598,7 @@
     aspect-ratio: 16 / 9;
     border-radius: 12px;
     overflow: hidden;
-    background: #000000;
+    background: var(--tb-on-medal);
 
     iframe {
       position: absolute;
@@ -810,7 +812,7 @@
   border: 1px solid color-mix(in srgb, var(--tb-brand) 35%, var(--tb-line));
   border-radius: var(--tb-radius);
   background: var(--tb-soft);
-  box-shadow: 0 8px 24px rgb(0 0 0 / .12);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--pgn-color-black) 12%, transparent);
 
   .tb-bar-top__hint { color: var(--tb-text); }
 }
@@ -894,12 +896,12 @@
   border-color: color-mix(in srgb, var(--tb-brand) 45%, var(--tb-line));
   transition: opacity .15s, box-shadow .15s;
 
-  &:hover { box-shadow: 0 8px 24px rgb(0 0 0 / .1); }
+  &:hover { box-shadow: 0 8px 24px color-mix(in srgb, var(--pgn-color-black) 10%, transparent); }
 }
 
 .tb-board--editing .tb-metrics {
   // Room for the tools under each tile.
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
 }
 
 .tb-slot.is-editing {

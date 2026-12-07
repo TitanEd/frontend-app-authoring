@@ -1,8 +1,9 @@
 import { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { useIntl } from '@edx/frontend-platform/i18n';
-import messages from './messages';
 import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
 import { getConfig } from '@edx/frontend-platform';
+import { logError } from '@edx/frontend-platform/logging';
+import messages from './messages';
 
 const CopilotContext = createContext(null);
 export const useCopilot = () => useContext(CopilotContext);
@@ -27,7 +28,7 @@ export const CopilotProvider = ({ children, initialConfig = { width: 400, height
   const { formatMessage } = useIntl();
   const t = (msg, values) => {
     if (!msg || !msg.id) {
-      console.warn('Missing message id in CopilotContext:', msg);
+      logError(msg);
       return ''; // or return msg?.defaultMessage || ''
     }
     return formatMessage(msg, values);
@@ -99,7 +100,7 @@ export const CopilotProvider = ({ children, initialConfig = { width: 400, height
       setLastFailedAction(() => () => safeApiCall(apiCall, actionName));
       return await apiCall();
     } catch (err) {
-      console.error(`API Error [${actionName}]:`, err);
+      logError(err);
       addErrorToChat(() => safeApiCall(apiCall, actionName));
       return null;
     }
@@ -598,7 +599,7 @@ export const CopilotProvider = ({ children, initialConfig = { width: 400, height
         setEnabledCopilot(!!data.enable_copilot);
         setShowCopilotIcon(!!data.show_copilot_icon);
       } catch (err) {
-        console.log('Failed to load menu-config for Copilot:', err);
+        logError(err);
       }
       setEnabledCopilot(false);
       setShowCopilotIcon(false);

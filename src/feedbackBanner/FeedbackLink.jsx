@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Icon } from '@openedx/paragon';
 import { Close } from '@openedx/paragon/icons';
+import { useIntl } from '@edx/frontend-platform/i18n';
 import './feedbackLink.scss';
+import messages from './messages';
 
 const FeedbackLink = ({ isOpen, setIsOpen }) => {
+  const intl = useIntl();
   const [bannerShow, setBannerShow] = useState(() => {
     const lastClosed = localStorage.getItem('bannerClosedTimestamp');
     if (lastClosed) {
@@ -50,7 +53,9 @@ const FeedbackLink = ({ isOpen, setIsOpen }) => {
       <div className="message_wrape">
         <div className="message_wrape_firstline">
           <span>
-            You're using the new Studio (Beta). <span className="desktopview">We're refining the experience.</span> Your
+            {intl.formatMessage(messages.intro)}{' '}
+            <span className="desktopview">{intl.formatMessage(messages.refining)}</span>{' '}
+            {intl.formatMessage(messages.your)}
           </span>
         </div>
         <div className="message_wrape_firstline">
@@ -61,12 +66,14 @@ const FeedbackLink = ({ isOpen, setIsOpen }) => {
               e.preventDefault();
               setIsOpen(!isOpen);
             }}
-            aria-label={isOpen ? 'Close feedback form' : 'Open feedback form'}
+            aria-label={isOpen
+              ? intl.formatMessage(messages.ariaCloseForm)
+              : intl.formatMessage(messages.ariaOpenForm)}
           >
-            feedback
+            {intl.formatMessage(messages.link)}
           </a>
 
-          <span>helps us get it right.</span>
+          <span>{intl.formatMessage(messages.outro)}</span>
         </div>
       </div>
 
@@ -74,7 +81,7 @@ const FeedbackLink = ({ isOpen, setIsOpen }) => {
         src={Close}
         className="close_icon"
         onClick={handleClose}
-        aria-label="Close feedback banner"
+        aria-label={intl.formatMessage(messages.ariaCloseBanner)}
       />
     </div>
   );

@@ -11,6 +11,7 @@
   --tcal-text: var(--pgn-color-text-base, #1F2937);
   --tcal-muted: var(--pgn-color-text-muted, var(--pgn-color-gray-500, #64748B));
   --tcal-radius: 16px;
+  --tcal-on-brand: var(--pgn-color-white);
 
   // One colour per type of event (legend, chips, rows, dialog).
   --tcal-course: var(--pgn-color-primary-base, #2B2399);
@@ -32,7 +33,9 @@
 [data-theme="dark"] .tcal-page {
   --tcal-line: color-mix(in srgb, var(--tcal-text) 18%, transparent);
   --tcal-soft: color-mix(in srgb, var(--tcal-brand) 16%, var(--tcal-surface));
-  --tcal-course-event: color-mix(in srgb, #8EA2FF 70%, #FF8A93);
+  --tcal-course-event: color-mix(in srgb, var(--pgn-color-primary-300) 70%, var(--pgn-color-danger-300));
+  // dark theme swaps the black/white tokens; this keeps text light on filled chips
+  --tcal-on-brand: var(--pgn-color-black);
 }
 
 .tcal-type--course { --tcal-color: var(--tcal-course); }
@@ -164,7 +167,7 @@
 
     &.is-on {
       background: var(--tcal-brand);
-      color: var(--pgn-color-primary-inverse, #FFFFFF);
+      color: var(--tcal-on-brand, var(--pgn-color-primary-inverse));
     }
   }
 }
@@ -187,9 +190,11 @@
 
 .tcal-layout {
   display: grid;
-  grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
+  grid-template-columns: minmax(min(250px, 100%), 18.75rem) minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .tcal-side {
@@ -216,7 +221,7 @@
 
   .tcal-side {
     display: none;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
 
     &.is-open { display: grid; }
   }
@@ -301,7 +306,7 @@
 
   &.is-selected {
     background: var(--tcal-brand);
-    color: var(--pgn-color-primary-inverse, #FFFFFF);
+    color: var(--tcal-on-brand, var(--pgn-color-primary-inverse));
   }
 }
 
@@ -496,7 +501,7 @@
 
   &--live {
     background: var(--pgn-color-success-base, #178253);
-    color: #FFFFFF;
+    color: var(--tcal-on-brand);
     font-weight: 700;
   }
 }
@@ -556,7 +561,7 @@
 
   .is-today & {
     background: var(--tcal-brand);
-    color: var(--pgn-color-primary-inverse, #FFFFFF);
+    color: var(--tcal-on-brand, var(--pgn-color-primary-inverse));
   }
 }
 
@@ -722,7 +727,7 @@
 
   &.is-today .tcal-agenda__num {
     background: var(--tcal-brand);
-    color: var(--pgn-color-primary-inverse, #FFFFFF);
+    color: var(--tcal-on-brand, var(--pgn-color-primary-inverse));
   }
 }
 
@@ -834,6 +839,7 @@
   --tcal-line: var(--pgn-color-light-400, #E3E8F0);
   --tcal-text: var(--pgn-color-text-base, #1F2937);
   --tcal-muted: var(--pgn-color-text-muted, var(--pgn-color-gray-500, #64748B));
+  --tcal-on-brand: var(--pgn-color-white);
   --tcal-course: var(--pgn-color-primary-base, #2B2399);
   --tcal-assignment: var(--pgn-color-info-base, #006DAA);
   --tcal-exam: var(--pgn-color-danger-base, #C32D3A);
@@ -842,6 +848,11 @@
   --tcal-course-event: color-mix(in srgb, var(--pgn-color-blue, #23419F) 60%, var(--pgn-color-danger-base, #C32D3A));
   --tcal-update: var(--pgn-color-gray-base, #707070);
   --tcal-color: var(--tcal-brand);
+
+  [data-paragon-theme-variant="dark"] &,
+  [data-theme="dark"] & {
+    --tcal-on-brand: var(--pgn-color-black);
+  }
 
   font-size: 1rem;
 

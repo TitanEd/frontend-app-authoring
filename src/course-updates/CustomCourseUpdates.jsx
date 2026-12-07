@@ -155,8 +155,8 @@ const CustomCourseUpdates = ({ courseId }) => {
                       subtitle={intl.formatMessage(messages.headingSubtitle)}
                       instruction={intl.formatMessage(messages.sectionInfo)}
                     />
-                    <div className="d-flex align-items-center mb-3" style={{ gap: '1rem' }}>
-                      <div style={{ flex: '1 1 auto' }}>
+                    <div className="d-flex align-items-center mb-3 course-updates-tabs-row">
+                      <div className="course-updates-tabs-grow">
                         <Tabs
                           id="course-updates-tabs"
                           activeKey={activeTab}
@@ -174,7 +174,7 @@ const CustomCourseUpdates = ({ courseId }) => {
                           size="sm"
                           onClick={() => handleOpenUpdateForm(REQUEST_TYPES.add_new_update)}
                           disabled={isUpdateFormOpen || errors.loadingUpdates}
-                          style={{ borderRadius: '0.5rem', color: 'var(--pgn-color-white)' }}
+                          className="course-updates-new-update-btn"
                         >
                           {intl.formatMessage(messages.newUpdateButton)}
                         </Button>

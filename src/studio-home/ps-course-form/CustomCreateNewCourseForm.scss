@@ -182,6 +182,7 @@
 
     .pgn__form-group {
       margin: 0;
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
       padding: 0 !important;
     }
 

@@ -135,7 +135,6 @@ class CustomTypeaheadDropdown extends React.Component {
       isFocused: false,
     }));
     // }
-    console.log('clicked outside');
   };
 
   handleExpandLess() {

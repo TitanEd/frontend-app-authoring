@@ -28,12 +28,6 @@ const CustomPagesAndResources = ({ courseId, intl }) => {
   const { courseDetails } = useCourseAuthoringContext();
   document.title = getPageHeadTitle(courseDetails?.name, intl.formatMessage(messages.heading));
 
-  // const dispatch = useDispatch();
-  // useEffect(() => {
-  //   dispatch(fetchCourseApps(courseId));
-  //   console.log(courseId, "IDDDD");
-  // }, [courseId]);
-
   const courseAppIds = useSelector(state => state.pagesAndResources.courseAppIds);
   const loadingStatus = useSelector(getLoadingStatus);
   const courseAppsApiStatus = useSelector(getCourseAppsApiStatus);
