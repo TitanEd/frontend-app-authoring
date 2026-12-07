@@ -192,12 +192,14 @@
                     }
 
                     img {
-                        width: 84px;
+                        width: min(5.25rem, 100%);
+                        max-width: 100%;
                         object-fit: cover;
                     }
 
                     video {
-                        width: 240px;
+                        width: min(15rem, 100%);
+                        max-width: 100%;
                         object-fit: cover;
                     }
 

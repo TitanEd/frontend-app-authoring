@@ -6,6 +6,7 @@ import { useIntl } from '@edx/frontend-platform/i18n';
 import messages from './messages';
 import customMessages from './customMessages';
 import { youTubeVideoId } from './youtube';
+import './CustomIntroductionVideo.scss';
 
 // The field takes a YouTube link or a video ID and hands the ID on (Studio stores the ID only).
 // Text that is neither is handed on as typed, so the page can refuse to save it.
@@ -49,14 +50,22 @@ const IntroductionVideo = ({ introVideo, isEditable = true, onChange }) => {
       <Card>
         <Card.Body className="embed-video-container">
           <div className="introduction-video">
-            <iframe
-              title={intl.formatMessage(messages.courseIntroductionVideoLabel)}
-              width="618"
-              height="350"
-              src={embedVideoUrl}
-              frameBorder="0"
-              allowFullScreen
-            />
+            {embedVideoUrl ?
+              (
+                <iframe
+                  title={intl.formatMessage(messages.courseIntroductionVideoLabel)}
+                  width="618"
+                  height="350"
+                  src={embedVideoUrl}
+                  frameBorder="0"
+                  allowFullScreen
+                />
+              ) :
+              (
+                <div className="introduction-video-placeholder" role="status">
+                  {intl.formatMessage(customMessages.noVideoPlaceholder)}
+                </div>
+              )}
           </div>
         </Card.Body>
         <Card.Divider />
@@ -69,16 +78,18 @@ const IntroductionVideo = ({ introVideo, isEditable = true, onChange }) => {
             inputMode="url"
             spellCheck={false}
           />
-          <Button
-            variant="outline-primary"
-            onClick={() => {
-              setText('');
-              onChange('', 'introVideo');
-            }}
-            disabled={!text || !isEditable}
-          >
-            {intl.formatMessage(messages.courseIntroductionVideoDelete)}
-          </Button>
+          {Boolean(text) && (
+            <Button
+              variant="outline-primary"
+              onClick={() => {
+                setText('');
+                onChange('', 'introVideo');
+              }}
+              disabled={!isEditable}
+            >
+              {intl.formatMessage(messages.courseIntroductionVideoDelete)}
+            </Button>
+          )}
         </Card.Footer>
       </Card>
       <Form.Control.Feedback type={isInvalid ? 'invalid' : 'default'} hasIcon={false}>

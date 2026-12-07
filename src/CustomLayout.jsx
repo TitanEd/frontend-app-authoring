@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import React, { useContext, useEffect, useState } from 'react';
 import { AppContext } from '@edx/frontend-platform/react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
@@ -20,10 +19,11 @@ import { MainHeader, Sidebar, SidebarProvider } from 'titaned-frontend-library';
 import customGetUserMenuItems from '@src/library/utils/customGetUserMenuItems';
 // import MainHeader from 'library/Header/MainHeader';
 // import { SidebarProvider } from 'library/providers/SidebarProvider';
-// import { FooterProps } './studio-home/interfaces/components';
+// import { FooterProps } from './studio-home/interfaces/components';
 import { getConfig } from '@edx/frontend-platform';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
+import { logError } from '@edx/frontend-platform/logging';
 import customMessages from './customMessages';
 import { useContentSearchConnection } from './search-manager/data/apiHooks';
 import { SearchContextProvider } from './search-manager';
@@ -74,7 +74,7 @@ const fetchNavigationItems = async () => {
 
     return response.data;
   } catch (error) {
-    console.warn('Failed to fetch navigation items, using defaults:', error);
+    logError(error);
     // Return default values when API fails
     return {
       allow_to_create_new_course: false,
@@ -128,7 +128,7 @@ const CustomLayout = () => {
           setUserMenuItemsFromAPI({});
         }
       } catch (error) {
-        console.error('Error fetching user menu items:', error);
+        logError(error);
         setUserMenuItemsFromAPI({});
       }
     };
@@ -566,9 +566,6 @@ const CustomLayout = () => {
             headerButtons={headerButtons}
             meiliSearchConfig={isSearchEnabled ? meiliSearchConfig : null}
             languageSelectorList={languageSelectorList}
-            // onSearchResults={(results) => {
-            //   console.log('Search results:', results);
-            // }}
           />
           <HeaderExtras />
         </div>
@@ -602,7 +599,7 @@ const CustomLayout = () => {
               contactInfo={contactInfo}
               quickLinks={quickLinks}
               exploreLinks={exploreLinks}
-              logoUrl="https://titaned.com/wp-content/uploads/2023/07/TitanEdLogoHigherEdOrange.png"
+              logoUrl={config.LOGO_URL}
               copyrights="Copyright © 2025 All Rights Reserved by TitanEd"
             />
           </div>

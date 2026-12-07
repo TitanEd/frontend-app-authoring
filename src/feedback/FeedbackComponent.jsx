@@ -1,14 +1,18 @@
-import React, { useState, useEffect } from 'react'; // Add useEffect import
+import React, { useState, useEffect, useMemo } from 'react';
 import { Check } from '@openedx/paragon/icons';
 import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
 import { getConfig } from '@edx/frontend-platform';
+import { logError } from '@edx/frontend-platform/logging';
+import { useIntl } from '@edx/frontend-platform/i18n';
 import './feedbackComponent.scss';
 import emoji1 from './emoji/emoji-1.png';
 import emoji2 from './emoji/emoji-2.png';
 import emoji3 from './emoji/emoji-3.png';
 import emoji4 from './emoji/emoji-4.png';
+import messages from './messages';
 
 const FeedbackComponent = ({ isOpen, setIsOpen }) => {
+  const intl = useIntl();
   const [formData, setFormData] = useState({
     mood: '',
     feedbackType: '',
@@ -17,36 +21,41 @@ const FeedbackComponent = ({ isOpen, setIsOpen }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
-  const moods = [
+  const moods = useMemo(() => [
     {
       value: 'not_good',
-      label: 'Not good',
-      emoji: <img src={emoji1} alt="Not good" />,
+      label: intl.formatMessage(messages.moodNotGood),
+      emoji: <img src={emoji1} alt={intl.formatMessage(messages.moodNotGood)} />,
       rating: 1,
-      question: 'What didn’t work for you?',
+      question: intl.formatMessage(messages.moodNotGoodQuestion),
     },
     {
       value: 'okay',
-      label: 'Okay',
-      emoji: <img src={emoji2} alt="Okay" />,
+      label: intl.formatMessage(messages.moodOkay),
+      emoji: <img src={emoji2} alt={intl.formatMessage(messages.moodOkay)} />,
       rating: 2,
-      question: 'What can we improve?',
+      question: intl.formatMessage(messages.moodOkayQuestion),
     },
     {
       value: 'good',
-      label: 'Good',
-      emoji: <img src={emoji3} alt="Good" />,
+      label: intl.formatMessage(messages.moodGood),
+      emoji: <img src={emoji3} alt={intl.formatMessage(messages.moodGood)} />,
       rating: 3,
-      question: 'What excited you most?',
+      question: intl.formatMessage(messages.moodGoodQuestion),
     },
     {
       value: 'love_it',
-      label: 'Love it',
-      emoji: <img src={emoji4} alt="Love it" />,
+      label: intl.formatMessage(messages.moodLoveIt),
+      emoji: <img src={emoji4} alt={intl.formatMessage(messages.moodLoveIt)} />,
       rating: 4,
-      question: 'What excited you most?',
+      question: intl.formatMessage(messages.moodGoodQuestion),
     },
-  ];
+  ], [intl]);
+
+  const feedbackTypeOptions = useMemo(() => [
+    intl.formatMessage(messages.typeThisPage),
+    intl.formatMessage(messages.typeStudioExperience),
+  ], [intl]);
 
   useEffect(() => {
     if (!isOpen) {
@@ -97,7 +106,7 @@ const FeedbackComponent = ({ isOpen, setIsOpen }) => {
         setIsOpen(false); // useEffect will handle reset
       }, 3000);
     } catch (error) {
-      console.error('Error submitting feedback:', error);
+      logError(error);
       setSubmitStatus('error');
       setIsSubmitting(false);
       setFormData({ mood: '', feedbackType: '', description: '' });
@@ -112,9 +121,15 @@ const FeedbackComponent = ({ isOpen, setIsOpen }) => {
       <button
         className={`feedback-button vertical ${isOpen ? 'open' : ''}`}
         onClick={() => setIsOpen(!isOpen)}
-        aria-label={isOpen ? 'Close feedback form' : 'Open feedback form'}
+        aria-label={isOpen
+          ? intl.formatMessage(messages.ariaCloseForm)
+          : intl.formatMessage(messages.ariaOpenForm)}
       >
-        <span className="text">{isOpen ? 'Close' : 'Feedback'}</span>
+        <span className="text">
+          {isOpen
+            ? intl.formatMessage(messages.toggleClose)
+            : intl.formatMessage(messages.toggleFeedback)}
+        </span>
       </button>
 
       {isOpen && (
@@ -124,18 +139,20 @@ const FeedbackComponent = ({ isOpen, setIsOpen }) => {
               (
                 <div className="success-message">
                   <Check className="check-icon" />
-                  <p>Thank you! Your feedback helps us make your experience even better.</p>
+                  <p>{intl.formatMessage(messages.successMessage)}</p>
                 </div>
               ) :
               submitStatus === 'error' ?
               (
                 <div className="error-message">
-                  <p>Something went wrong. Please try again.</p>
+                  <p>{intl.formatMessage(messages.errorMessage)}</p>
                 </div>
               ) :
               (
                 <>
-                  <div className="feedback-question">How's your experience with the new Studio?</div>
+                  <div className="feedback-question">
+                    {intl.formatMessage(messages.mainQuestion)}
+                  </div>
                   <form onSubmit={handleSubmit}>
                     <div className="form-group">
                       <div className="mood-rating">
@@ -163,9 +180,7 @@ const FeedbackComponent = ({ isOpen, setIsOpen }) => {
 
                     <div className="form-group">
                       <div className="radio-group">
-                        {['Feedback is about this page', 'Feedback is about the new Studio experience'].map((
-                          option,
-                        ) => (
+                        {feedbackTypeOptions.map((option) => (
                           <label key={option} className="radio-label">
                             <input
                               type="radio"
@@ -175,9 +190,7 @@ const FeedbackComponent = ({ isOpen, setIsOpen }) => {
                               onChange={handleInputChange}
                               className="radio-input"
                             />
-                            {option === 'Feedback is about this page'
-                              ? 'Feedback is about this page'
-                              : 'Feedback is about the new Studio experience'}
+                            {option}
                           </label>
                         ))}
                       </div>
@@ -194,7 +207,7 @@ const FeedbackComponent = ({ isOpen, setIsOpen }) => {
                             value={formData.description}
                             onChange={handleInputChange}
                             className="form-textarea"
-                            placeholder="Please share your thoughts"
+                            placeholder={intl.formatMessage(messages.descriptionPlaceholder)}
                           />
                         </div>
 
@@ -207,11 +220,11 @@ const FeedbackComponent = ({ isOpen, setIsOpen }) => {
                             (
                               <>
                                 <span className="spinner"></span>
-                                Submitting...
+                                {intl.formatMessage(messages.submitting)}
                               </>
                             ) :
                             (
-                              'Submit'
+                              intl.formatMessage(messages.submit)
                             )}
                         </button>
                       </>

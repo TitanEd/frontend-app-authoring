@@ -44,6 +44,11 @@ const messages = defineMessages({
     defaultMessage: 'Loading...',
     description: 'Shown while the AI assistant generates the introduction video',
   },
+  noVideoPlaceholder: {
+    id: 'course-authoring.schedule-section.introducing.introduction-video.custom.no-video',
+    defaultMessage: 'No introduction video yet. Paste a YouTube link below.',
+    description: 'Placeholder shown in the introduction video preview when the course has no video',
+  },
 });
 
 export default messages;

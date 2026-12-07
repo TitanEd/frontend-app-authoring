@@ -195,11 +195,11 @@ const CustomPages = () => {
                     id={page.id}
                     key={page.id}
                     componentStyle={{
-                      background: 'white',
+                      background: 'var(--pgn-color-bg-base)',
                       borderRadius: '6px',
                       padding: '24px',
                       marginBottom: '16px',
-                      boxShadow: '0px 1px 5px #ADADAD',
+                      boxShadow: '0px 1px 5px var(--pgn-color-light-500)',
                     }}
                     actions={
                       <CustomPageCard

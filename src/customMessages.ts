@@ -182,6 +182,21 @@ const messages = defineMessages({
     defaultMessage: 'Course cover',
     description: 'Alt text of the course card image',
   },
+  courseNotFoundTitle: {
+    id: 'course-authoring.custom.course-not-found.title',
+    defaultMessage: 'Page not found',
+    description: 'Heading of the course catch-all not-found page',
+  },
+  courseNotFoundBody: {
+    id: 'course-authoring.custom.course-not-found.body',
+    defaultMessage: 'This course page is not available yet.',
+    description: 'Short explanation on the course catch-all not-found page',
+  },
+  courseNotFoundBackToOutline: {
+    id: 'course-authoring.custom.course-not-found.back-to-outline',
+    defaultMessage: 'Back to course outline',
+    description: 'Button on the course catch-all not-found page that opens the course outline',
+  },
 });
 
 export default messages;

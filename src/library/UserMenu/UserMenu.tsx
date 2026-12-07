@@ -7,7 +7,9 @@ import React from 'react';
 import {
   Avatar,
 } from '@openedx/paragon';
+import { useIntl } from '@edx/frontend-platform/i18n';
 import NavDropdownMenu from '../NavDropdownMenu/NavDropdownMenu';
+import messages from './messages';
 
 interface UserMenuProps {
   username: string;
@@ -31,6 +33,7 @@ const UserMenu: React.FC<UserMenuProps> = ({
   // isAdmin,
   menuItems,
 }) => {
+  const intl = useIntl();
   const avatar = authenticatedUserAvatar ?
     (
       <img
@@ -44,7 +47,7 @@ const UserMenu: React.FC<UserMenuProps> = ({
       <Avatar
         size="sm"
         className="mr-2"
-        alt={'avatar'}
+        alt={intl.formatMessage(messages.avatarAlt)}
         data-testid="avatar-icon"
       />
     );

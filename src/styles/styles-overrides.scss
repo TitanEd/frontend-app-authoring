@@ -3,7 +3,7 @@
 // @import "./global-overrides";
 
 body {
-  overflow: hidden !important;
+  overflow: hidden;
 }
 
 // Mixins
@@ -20,34 +20,37 @@ body {
 }
 
 @mixin card-style3 {
-  border-radius: 8px;
+  border-radius: var(--pgn-size-border-radius-lg);
   border: 1px solid var(--border-color);
   background-color: var(--bg-surface);
 }
 
 @mixin sub-header-title-style1 {
-  font-size: 20px !important;
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+  font-size: 1.25rem !important;
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   font-weight: 600 !important;
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   line-height: 1.2 !important;
-  letter-spacing: normal !important;
+  letter-spacing: normal;
 }
 
 @mixin section-title-style1 {
-  font-size: 18px !important;
-  font-weight: 500 !important;
-  line-height: 1.2 !important;
-  letter-spacing: normal !important;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: normal;
 }
 
 @mixin section-title-style2 {
-  font-size: 16px !important;
+  font-size: 1rem !important;
   font-weight: 500 !important;
   line-height: 1.2 !important;
   letter-spacing: normal !important;
 }
 
 @mixin section-title-style3 {
-  font-size: 16px !important;
+  font-size: 1rem !important;
   font-weight: 400 !important;
   line-height: 1.2 !important;
   letter-spacing: normal !important;
@@ -60,19 +63,25 @@ body {
   }
 
   .help-sidebar {
-    display: none !important;
+    display: none;
   }
 
   .ca-main-content {
-    .col-9 {
-      flex: none !important;
-      max-width: none !important;
+    // Keep full width when the help col is hidden (do not leave a 75% col-9).
+    .col-9,
+    .col-3,
+    .col-8,
+    .col-4 {
+      flex: 0 0 100%;
+      max-width: 100%;
+      width: 100%;
       word-wrap: break-word;
     }
 
     .course-updates-new-wrapper {
       .align-items-center {
         flex-direction: column;
+        align-items: flex-start;
       }
     }
   }
@@ -84,6 +93,7 @@ body {
   // background-color: white;
   padding: 1rem;
   // border-radius: 1rem;
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   margin-top: 0 !important;
   // border: 1px solid #ced4da;
 
@@ -92,11 +102,12 @@ body {
     padding: 7px;
     border: 1px solid var(--pgn-color-light-400);
     border-radius: 10px;
-    margin-bottom: .5rem !important;
+    margin-bottom: .5rem;
   }
 
   .help-sidebar-about-title,
   .help-sidebar-other-title {
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
     margin-bottom: .5rem !important;
   }
 
@@ -125,6 +136,7 @@ body {
 
 //Grading Horizontal bar (below sub-header) styles
 .border-bottom {
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   border: transparent !important;
 }
 
@@ -133,8 +145,8 @@ body {
   height: 1px;
   background-color: var(--pgn-color-light-400);
   margin: 10px 0;
-  margin-left: -1rem !important;
-  margin-right: -1rem !important;
+  margin-left: -1rem;
+  margin-right: -1rem;
 }
 
 // Grading Section sub-header styles
@@ -171,10 +183,11 @@ body {
 
   .grading-scale-segments-and-ticks {
     border: none;
-    border-radius: 1rem !important;
+    border-radius: 1rem;
 
     // overflow: hidden;
     .grading-scale-tick {
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
       margin-top: 3rem !important;
     }
   }
@@ -190,6 +203,23 @@ body {
   border: none;
   border-radius: 10px;
 
+  // Row fields (weight / total number / droppable) sit side by side; keep
+  // their labels and inputs on one top line (total-number was ~5px lower).
+  .course-grading-assignment-items {
+    align-items: flex-start;
+
+    > li .form-group-custom,
+    > li .pgn__form-group {
+      margin-top: 0;
+    }
+
+    > li .grading-label,
+    > li .pgn__form-label {
+      margin-top: 0;
+      margin-bottom: .5rem;
+    }
+  }
+
   @media (width <= 414px) {
     padding: 2px;
 
@@ -203,7 +233,7 @@ body {
 
   // Margin for Alert container
   .mt-5 {
-    margin-top: 0 !important;
+    margin-top: 0;
   }
 
   // Grading Main container styles
@@ -236,7 +266,7 @@ body {
     background-color: var(--bg-surface);
     padding: 1rem;
     border-radius: 1rem;
-    border: solid 1px var(--border-color) !important;
+    border: solid 1px var(--border-color);
   }
 }
 
@@ -248,33 +278,34 @@ body {
 }
 
 .sub-header-instructions {
-  color: var(--text-secondary) !important;
-  font-size: 18px;
+  color: var(--text-secondary);
+  font-size: 1.125rem;
   position: relative;
 }
 
 .sub-header-instructions::after {
-  color: var(--pgn-color-text-muted) !important;
-  font-size: 18px;
+  color: var(--pgn-color-text-muted);
+  font-size: 1.125rem;
   content: "";
   display: block;
   height: 1px;
   background-color: var(--pgn-color-light-400);
-  margin-top: 8px;
-  margin-left: -1rem !important;
-  margin-right: -1rem !important;
+  margin-top: var(--pgn-spacing-spacer-2);
+  margin-left: -1rem;
+  margin-right: -1rem;
 }
 
 // Custom styles for CustomCourseUpdates tabs
 .course-updates-new-wrapper .nav-tabs {
-  border-bottom: none !important;
+  border-bottom: none;
   // margin-bottom: 1.5rem;
-  box-shadow: none !important;
+  box-shadow: none;
 }
 
 .course-updates-new-wrapper .nav-tabs .nav-link {
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   border: none !important;
-  border-radius: 2rem !important;
+  border-radius: 2rem;
   margin-right: .5rem;
   color: var(--pgn-color-text-base);
   background: var(--bg-surface);
@@ -290,11 +321,12 @@ body {
   font-weight: 600;
   outline: none !important;
   box-shadow: none !important;
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   border-color: transparent !important;
 }
 
 .updates-handouts-container {
-  padding: 16px;
+  padding: var(--pgn-spacing-spacer-3);
   border-radius: 12px;
   border: solid 1px var(--border-color);
   background-color: var(--pgn-color-primary-light);
@@ -302,8 +334,9 @@ body {
 
 .updates-container {
   grid-template-columns: none;
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   border-radius: 12px !important;
-  border: solid 1px var(--border-color) !important;
+  border: solid 1px var(--border-color);
   box-shadow: none;
 
   .pgn__action-row-spacer {
@@ -311,11 +344,13 @@ body {
   }
 
   .p-4\.5 {
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
     padding: 1rem !important;
   }
 
   .update-card,
   .update-form {
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
     background-color: var(--pgn-color-primary-light) !important;
     // border: none !important;
   }
@@ -340,7 +375,7 @@ body {
 
     .tox {
       border: solid 1px var(--border-color) !important;
-      border-radius: 8px !important;
+      border-radius: var(--pgn-size-border-radius-lg) !important;
     }
   }
 
@@ -369,7 +404,7 @@ body {
 
   .tox {
     border: solid 1px var(--border-color) !important;
-    border-radius: 8px !important;
+    border-radius: var(--pgn-size-border-radius-lg) !important;
   }
 }
 
@@ -456,8 +491,8 @@ body {
   }
 
   .export-warning {
-    padding: 12px 16px;
-    border-radius: 8px;
+    padding: var(--pgn-spacing-spacer-2-5) var(--pgn-spacing-spacer-3);
+    border-radius: var(--pgn-size-border-radius-lg);
     border: solid 1px var(--pgn-color-warning-base);
     background-color: var(--pgn-color-warning-100, var(--pgn-color-light-200));
   }
@@ -475,18 +510,23 @@ body {
     .collapsible-card,
     .collapsible-card-lg {
       background-color: var(--bg-body);
-      margin-top: -1rem !important;
+      margin-top: -1rem;
     }
 
     .course-card-header {
-      margin-top: -1rem !important;
+      margin-top: -1rem;
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
       margin-bottom: 1rem !important;
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
       padding-left: 0 !important;
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
       padding-right: 0 !important;
     }
 
     .course-card-section {
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
       padding-left: 0 !important;
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
       padding-right: 0 !important;
     }
 
@@ -520,7 +560,7 @@ body {
           width: 100%;
           background: var(--primary) !important;
           margin-left: 3rem;
-          margin-right: 8px;
+          margin-right: var(--pgn-spacing-spacer-2);
           border-radius: 2px;
         }
 
@@ -553,7 +593,7 @@ body {
 
     @media (width <= 414px) {
       .row {
-        flex-direction: column !important;
+        flex-direction: column;
 
         .col-5 {
           max-width: none;
@@ -591,7 +631,7 @@ body {
           height: 2rem !important;
           width: 2px !important;
           margin-left: 0 !important;
-          margin-right: 8px;
+          margin-right: var(--pgn-spacing-spacer-2);
           position: relative;
           top: 1rem;
           left: 2rem;
@@ -639,10 +679,10 @@ body {
 
   .files-card-section {
     .btn-icon {
-      width: 2rem !important;
-      height: 2rem !important;
+      width: 2rem;
+      height: 2rem;
       border-radius: 50%;
-      margin-right: 2px !important;
+      margin-right: 2px;
       // padding: 0 !important;
       // display: inline-flex;
       // justify-content: center;
@@ -658,7 +698,7 @@ body {
 
     .header-truncate {
       word-break: break-word;
-      margin-left: 8px;
+      margin-left: var(--pgn-spacing-spacer-2);
     }
 
     .files-action {
@@ -668,10 +708,11 @@ body {
 
 
   .pgn__data-table-wrapper .pgn__data-table-card-view {
-    margin-left: 0 !important;
+    margin-left: 0;
   }
 
   .bg-light-200 {
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
     background-color: var(--bg-surface) !important;
   }
 
@@ -688,7 +729,7 @@ body {
 
     .pgn__data-table-wrapper {
       .pgn__data-table-card-view .pgn__card-grid__card-item {
-        padding: 6px !important;
+        padding: var(--pgn-spacing-spacer-1-5);
 
         .pgn__data-table__controlled-select {
           padding: 1rem 0;
@@ -704,7 +745,7 @@ body {
 
         .pgn__data-table-actions-right {
           .mx-2 {
-            margin-left: 0 !important;
+            margin-left: 0;
           }
 
           .pgn__bulk-actions,
@@ -731,8 +772,11 @@ body {
       }
     }
 
+    // Checkbox sits absolute top-left on the card (phone follow-up); do not
+    // stack it on its own line above the card.
     .pgn__data-table__selectable-card.selection-left {
-      flex-direction: column-reverse;
+      flex-direction: row;
+      position: relative;
     }
 
   }
@@ -767,11 +811,12 @@ body {
 }
 
 .files-card-section {
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   padding: .5rem !important;
 
   @media (width <= 414px) {
     .justify-content-center {
-      justify-content: flex-start !important;
+      justify-content: flex-start;
     }
   }
 }
@@ -780,7 +825,7 @@ body {
 // Pages & Resources
 
 .resources {
-  display: block !important;
+  display: block;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -803,12 +848,12 @@ body {
 
   .card {
     border: 1px solid var(--pgn-color-light-400);
-    display: block !important;
+    display: block;
   }
 
   .pgn__card .pgn__card-header .pgn__card-header-content {
-    margin-top: 1rem !important;
-    flex-direction: row !important;
+    margin-top: 1rem;
+    flex-direction: row;
   }
 
   .pgn__card .pgn__card-header .pgn__card-header-title-sm {
@@ -840,6 +885,7 @@ body {
     }
   }
 
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   padding: 0 !important;
 
   [data-testid="textbook-card"] {
@@ -899,13 +945,13 @@ body {
     .button-style {
       border: 1px solid var(--pgn-color-light-400);
       margin-bottom: .5rem;
-      border-radius: 8px;
-      margin-right: 6px;
+      border-radius: var(--pgn-size-border-radius-lg);
+      margin-right: var(--pgn-spacing-spacer-1-5);
     }
 
     .cancel-button {
       border: 1px solid var(--primary);
-      border-radius: 8px;
+      border-radius: var(--pgn-size-border-radius-lg);
     }
   }
 
@@ -1018,7 +1064,7 @@ body {
 // Import page
 
 .import {
-  margin-top: 0 !important;
+  margin-top: 0;
 
   article {
     height: 100%;
@@ -1030,7 +1076,7 @@ body {
 
   .pgn__dropzone {
     height: auto;
-    border-radius: 8px;
+    border-radius: var(--pgn-size-border-radius-lg);
     border: 1px dashed var(--primary);
   }
 
@@ -1059,7 +1105,7 @@ body {
       background: var(--primary) !important;
       border-radius: 2px;
       margin-left: 3rem;
-      margin-right: 8px;
+      margin-right: var(--pgn-spacing-spacer-2);
     }
 
     .course-stepper__step {
@@ -1082,20 +1128,20 @@ body {
 
   .import-stepper-area {
     .pgn__card .pgn__card-header .pgn__card-header-content {
-      margin-top: 1rem !important;
+      margin-top: 1rem;
     }
 
     margin-top: 1rem;
     // padding: 16px 16px 24px 15px !important;
-    border-radius: 12px !important;
-    background-color: var(--bg-body) !important;
+    border-radius: 12px;
+    background-color: var(--bg-body);
 
     .card {
-      background-color: var(--bg-body) !important;
+      background-color: var(--bg-body);
     }
 
     .import-stepper {
-      padding: 0 2rem 1rem 1rem !important;
+      padding: 0 2rem 1rem 1rem;
 
       .btn {
         margin-left: 0 !important;
@@ -1131,19 +1177,19 @@ body {
   }
 
   .course-team-container {
-    margin-top: 0 !important;
+    margin-top: 0;
   }
 
   .course-team-custom-sub-header {
     display: flex;
     justify-content: space-between;
     // align-items: center;
-    margin-top: 0 !important;
+    margin-top: 0;
     height: 3rem;
     margin-bottom: .5rem;
 
     span {
-      font-size: 20px;
+      font-size: 1.25rem;
       font-weight: bold;
       line-height: 1.2;
       letter-spacing: normal;
@@ -1153,8 +1199,8 @@ body {
 
   .course-team-custom-header {
     hr {
-      margin-left: -1rem !important;
-      margin-right: -1rem !important;
+      margin-left: -1rem;
+      margin-right: -1rem;
     }
 
   }
@@ -1165,7 +1211,7 @@ body {
 
   .course-team-member {
     background-color: var(--bg-body) !important;
-    border-radius: 8px !important;
+    border-radius: var(--pgn-size-border-radius-lg) !important;
 
     .member-hint {
       margin-right: 0 !important;
@@ -1191,7 +1237,7 @@ body {
 
     .form-title {
       margin-bottom: 1rem !important;
-      font-size: 20px !important;
+      font-size: 1.25rem !important;
     }
 
     .form-helper-text {
@@ -1200,20 +1246,20 @@ body {
   }
 
   .pgn__action-row {
-    padding-top: 0 !important;
-    border-top: none !important;
-    padding-left: 1.25rem !important;
+    padding-top: 0;
+    border-top: none;
+    padding-left: 1.25rem;
 
     button {
-      padding-left: 1rem !important;
-      padding-right: 1rem !important;
+      padding-left: 1rem;
+      padding-right: 1rem;
     }
   }
 }
 
 .advanced-settings {
   .setting-header {
-    margin-top: 0 !important;
+    margin-top: 0;
   }
 
   .setting-items {
@@ -1224,8 +1270,8 @@ body {
 
       .advanced-settings-custom-header {
         hr {
-          margin-left: -1rem !important;
-          margin-right: -1rem !important;
+          margin-left: -1rem;
+          margin-right: -1rem;
         }
 
         .warning-message-container {
@@ -1243,20 +1289,26 @@ body {
         }
 
         .border-bottom {
-          display: block !important;
+          display: block;
 
           .sub-header-title {
-            font-size: 20px !important;
+            // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+            font-size: 1.25rem !important;
+            // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
             font-weight: 600 !important;
+            // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
             line-height: 1.2 !important;
-            letter-spacing: normal !important;
+            letter-spacing: normal;
           }
 
           .sub-header-content-title {
-            font-size: 16px !important;
+            // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+            font-size: 1rem !important;
+            // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
             font-weight: 400 !important;
+            // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
             line-height: 1.2 !important;
-            letter-spacing: normal !important;
+            letter-spacing: normal;
           }
         }
       }
@@ -1265,30 +1317,31 @@ body {
 
       .setting-items-list {
         .setting-card {
-          background-color: var(--bg-body) !important;
-          border-radius: 8px !important;
-          margin-bottom: 1rem !important;
+          background-color: var(--bg-body);
+          border-radius: var(--pgn-size-border-radius-lg);
+          margin-bottom: 1rem;
 
           .pgn__card-header .pgn__card-header-title-md {
-            font-size: 16px !important;
-            line-height: 1.2 !important;
-            font-weight: 400 !important;
+            font-size: 1rem;
+            line-height: 1.2;
+            font-weight: 400;
 
             button {
+              // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
               color: var(--text-secondary) !important;
               // margin-left: 0rem !important;
 
               span {
-                height: 1.25rem !important;
-                width: 1.25rem !important;
+                height: 1.25rem;
+                width: 1.25rem;
               }
             }
           }
         }
 
         .pgn__card-header-content {
-          margin-top: 1.438rem !important;
-          margin-bottom: 1.438rem !important;
+          margin-top: 1.438rem;
+          margin-bottom: 1.438rem;
         }
 
         .custom-setting-card.show-deprecated-style .setting-card {
@@ -1313,7 +1366,7 @@ body {
             /* just above the card's bottom padding */
             color: var(--pgn-color-danger-base);
             background: none;
-            font-size: 13px;
+            font-size: .8125rem;
             font-weight: 400;
             z-index: 2;
             pointer-events: none;
@@ -1333,10 +1386,18 @@ body {
 }
 
 // Save prompts at the bottom of the settings pages (Grading, Advanced settings, Schedule & Details…):
-// level with the page content.
+// level with the page content. Fixed but often inside a transformed ancestor, so it
+// still takes layout width — cap it to the content box; hide when empty.
 .alert-toast {
   width: 71% !important;
+  max-width: calc(100% - 2rem);
+  box-sizing: border-box;
   padding-left: 0 !important;
+  margin-inline: auto;
+
+  &:empty {
+    display: none;
+  }
 }
 
 .certificates {
@@ -1347,6 +1408,7 @@ body {
 
     .certificates-custom-sub-header-title {
       .border-bottom {
+        // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
         margin-bottom: 0 !important;
       }
 
@@ -1374,8 +1436,8 @@ body {
       margin-bottom: 1rem;
 
       hr {
-        margin-left: -1rem !important;
-        margin-right: -1rem !important;
+        margin-left: -1rem;
+        margin-right: -1rem;
       }
     }
 
@@ -1386,7 +1448,7 @@ body {
     .card {
       @include card-style3;
 
-      background-color: var(--bg-body) !important;
+      background-color: var(--bg-body);
 
       .pgn__action-row {
         button {
@@ -1413,7 +1475,7 @@ body {
         margin-top: 0 !important;
 
         span {
-          font-size: 12px !important;
+          font-size: .75rem !important;
         }
       }
 
@@ -1509,7 +1571,7 @@ body {
   }
 
   .help-sidebar-about {
-    margin-bottom: 1rem !important;
+    margin-bottom: 1rem;
   }
 }
 
@@ -1517,31 +1579,37 @@ body {
 // the same weight plus this class keeps the card's 1rem.
 .custom-checklist-container,
 .tels-custom-authoring .page-content .custom-checklist-container.container-fluid:not(#main) {
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   padding: 1rem !important;
 }
 
 .custom-checklist-container {
   @include card-style1;
 
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   margin-left: 1rem !important;
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   width: 98% !important;
 
   .sub-header-title {
     @include sub-header-title-style1;
 
-    margin-bottom: 0 !important;
+    margin-bottom: 0;
   }
 
   .custom-checklist-divider {
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
     margin-left: -1rem !important;
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
     margin-right: -1rem !important;
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
     margin-bottom: 1rem !important;
   }
 
   .custom-checklist-sections {
     .container-fluid {
-      padding-left: 0 !important;
-      padding-right: 0 !important;
+      padding-left: 0;
+      padding-right: 0;
     }
 
     .lead {
@@ -1554,7 +1622,7 @@ body {
       align-items: center;
 
       .lead {
-        margin-bottom: 0 !important;
+        margin-bottom: 0;
       }
     }
   }
@@ -1563,27 +1631,29 @@ body {
     margin-top: .5rem;
     height: 1rem;
     border-radius: 24px;
-    background-color: var(--pgn-color-light-300) !important;
-    border: none !important;
+    background-color: var(--pgn-color-light-300);
+    border: none;
     margin-bottom: 2rem;
 
     .progress-bar {
-      background-color: var(--primary) !important;
-      border: none !important;
-      border-radius: 24px !important;
+      background-color: var(--primary);
+      border: none;
+      border-radius: 24px;
     }
   }
 
   .checklist-item-complete {
     @include card-style3;
 
-    border: 1px solid var(--border-color) !important;
+    border: 1px solid var(--border-color);
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
     background-color: var(--bg-body) !important;
   }
 
   .checklist-item-card {
     @include card-style3;
 
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
     border: 1px solid var(--border-color) !important;
     background-color: var(--bg-surface);
     // margin-bottom: 1rem !important;
@@ -1633,7 +1703,7 @@ body {
 .custom-libraries-container {
   padding: 1.5rem;
   // padding-right: 0.5rem !important;
-  padding-top: 1rem !important;
+  padding-top: 1rem;
 
   .sub-header-title {
     @include sub-header-title-style1;
@@ -1645,15 +1715,15 @@ body {
 
   .libraries-header-filters-container {
     .dropdown {
-      border: 1px solid var(--primary) !important;
-      border-radius: 8px !important;
-      font-weight: 500 !important;
-      font-size: 14px !important;
-      margin-right: 1rem !important;
+      border: 1px solid var(--primary);
+      border-radius: var(--pgn-size-border-radius-lg);
+      font-weight: 500;
+      font-size: .875rem;
+      margin-right: 1rem;
 
 
       button {
-        color: var(--primary) !important;
+        color: var(--primary);
       }
 
       button:hover {
@@ -1663,50 +1733,50 @@ body {
     }
 
     .pgn__searchfield {
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
       border: none !important;
-      border-radius: 8px !important;
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+      border-radius: var(--pgn-size-border-radius-lg) !important;
     }
 
     .pgn__searchfield-form {
-      border: 1px solid var(--border-color) !important;
-      border-radius: 8px !important;
+      border: 1px solid var(--border-color);
+      border-radius: var(--pgn-size-border-radius-lg);
 
       .form-control {
+        // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
         border: none !important;
-        border-radius: 8px !important;
+        // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+        border-radius: var(--pgn-size-border-radius-lg) !important;
       }
     }
 
     .pgn__searchfield:hover,
     .pgn__searchfield:active {
-      border-radius: 8px !important;
+      border-radius: var(--pgn-size-border-radius-lg) !important;
       border: 1px solid var(--primary) !important;
     }
   }
 
+  // R3: left-aligned responsive grid (no margin:auto / auto-fit centering).
   .library-cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: var(--pgn-spacing-spacer-3, 1rem);
+    justify-content: start;
     padding: 0;
-    max-width: 1800px;
-    margin: 0 auto;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 
-    @media (width >= 768px) {
-      grid-template-columns: repeat(2, minmax(280px, 1fr));
-    }
-
-    @media (width >= 992px) {
-      grid-template-columns: repeat(3, minmax(280px, 1fr));
-    }
-
-    @media (width >= 1200px) {
-      grid-template-columns: repeat(4, minmax(280px, 1fr));
-    }
-
-    @media (width >= 1600px) {
-      grid-template-columns: repeat(5, minmax(260px, 1fr));
-      gap: 1.5rem;
+    > a {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      margin-left: 0;
+      margin-right: 0;
     }
   }
 
@@ -1715,9 +1785,14 @@ body {
     border-radius: 12px;
     // box-shadow: var(--pgn-elevation-box-shadow-down-1);
     border: solid 1px var(--pgn-color-light-400);
-    padding: 24px;
-    width: 300px;
-    height: 11rem;
+    padding: var(--pgn-spacing-spacer-4, 1.5rem);
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    margin-right: 0;
+    height: auto;
+    min-height: 11rem;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -1884,29 +1959,29 @@ body {
 
     .sub-header-container {
       .pgn__searchfield {
-        border-radius: 8px !important;
+        border-radius: var(--pgn-size-border-radius-lg) !important;
         border: 1px solid var(--border-color) !important;
       }
 
       .pgn__searchfield-form {
         border: 1px solid var(--border-color) !important;
-        border-radius: 8px !important;
+        border-radius: var(--pgn-size-border-radius-lg) !important;
 
         .form-control {
           border: none !important;
-          border-radius: 8px !important;
+          border-radius: var(--pgn-size-border-radius-lg) !important;
         }
       }
 
       .pgn__searchfield:hover,
       .pgn__searchfield:active {
-        border-radius: 8px !important;
+        border-radius: var(--pgn-size-border-radius-lg) !important;
         border: 1px solid var(--primary) !important;
       }
 
       .btn-outline-primary,
       .btn-primary {
-        border-radius: 8px !important;
+        border-radius: var(--pgn-size-border-radius-lg) !important;
       }
     }
   }
@@ -1914,7 +1989,7 @@ body {
 
 .custom-taxonomy-list-page-container {
   // L/R padding comes from the page column (tels-content-width).
-  padding: 1rem 0 1.5rem !important;
+  padding: 1rem 0 1.5rem;
 
   .custom-taxonomy-list-page-header {
     display: flex;
@@ -1935,68 +2010,68 @@ body {
     background-color: transparent;
 
     .custom-taxonomy-list-page-content-container {
-      padding: 0 !important;
+      padding: 0;
     }
 
     .pgn__data-table-wrapper {
-      background-color: transparent !important;
+      background-color: transparent;
     }
 
     .taxonomy-card {
-      height: 10rem !important;
+      height: 10rem;
       // width: 100% !important;
-      padding: 1rem !important;
-      border-radius: 8px !important;
+      padding: 1rem;
+      border-radius: var(--pgn-size-border-radius-lg);
       // border: solid 1px var(--border-color) !important;
-      background-color: var(--bg-surface) !important;
+      background-color: var(--bg-surface);
       // box-shadow: var(--pgn-elevation-box-shadow-down-1) !important;
 
 
 
       .pgn__card-header {
-        padding: 0 !important;
-        margin-bottom: 1rem !important;
+        padding: 0;
+        margin-bottom: 1rem;
 
         .pgn__card-header-title-md {
-          font-size: 18px !important;
+          font-size: 1.125rem;
         }
 
         .pgn__card-header-subtitle-md {
-          font-size: 14px !important;
+          font-size: .875rem;
         }
 
         .system-defined-badge {
-          border-radius: 12px !important;
+          border-radius: 12px;
         }
 
         .pgn__card-header-content {
-          margin-top: 0 !important;
+          margin-top: 0;
         }
 
         .pgn__card-header-actions {
-          margin-top: 0 !important;
+          margin-top: 0;
 
           .btn-icon-primary {
-            height: 2rem !important;
-            width: 2rem !important;
+            height: 2rem;
+            width: 2rem;
           }
         }
       }
 
       .pgn__card-section {
-        padding: 0 !important;
+        padding: 0;
       }
 
       .taxonomy-card-body {
-        font-size: 14px !important;
-        line-height: 1.2 !important;
-        letter-spacing: normal !important;
-        color: var(--text-secondary) !important;
-        -webkit-line-clamp: 3 !important;
+        font-size: .875rem;
+        line-height: 1.2;
+        letter-spacing: normal;
+        color: var(--text-secondary);
+        -webkit-line-clamp: 3;
         line-clamp: 3 !important;
-        -webkit-box-orient: vertical !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
     }
 
@@ -2091,10 +2166,10 @@ body {
           tr {
             background-color: var(--bg-body) !important;
             border: solid 1px var(--border-color) !important;
-            border-radius: 8px !important;
+            border-radius: var(--pgn-size-border-radius-lg) !important;
 
             td {
-              font-size: 16px !important;
+              font-size: 1rem !important;
             }
           }
 
@@ -2140,7 +2215,7 @@ body {
         .pgn__card-section {
           .pgn__card-section-title {
             color: var(--text-secondary) !important;
-            font-size: 14px !important;
+            font-size: .875rem !important;
             font-weight: 200 !important;
             line-height: 1.2 !important;
             letter-spacing: normal !important;
@@ -2321,29 +2396,66 @@ select.form-control {
 
 // N Styles Start
 .group-configurations {
+  // UI-62: contain layout so width cannot oscillate against .main-content scrollbars.
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+  box-sizing: border-box;
+
   .row:first-child {
     margin-left: 0;
     margin-right: 0;
+    max-width: 100%;
+    min-width: 0;
   }
 
-  .configuration-card .configuration-card-header .configuration-card-header__button:hover {
-    padding: 10px;
+  // UI-62: never change box size on hover (old padding: 10px). Stable padding alone
+  // is not enough — Truncate.Deprecated + flex-wrap on .configuration-card-header
+  // also looped at ~302–340px; grid fix lives under .tels-custom-authoring below.
+  .configuration-card .configuration-card-header .configuration-card-header__button,
+  .configuration-card .configuration-card-header .configuration-card-header__button:hover,
+  .configuration-card .configuration-card-header .configuration-card-header__button:focus,
+  .configuration-card .configuration-card-header .configuration-card-header__button:active {
+    padding: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
   }
 
-  .row>div:first-child {
+  .row > div:first-child {
     background-color: var(--pgn-color-bg-base);
     padding: 1rem;
     border-radius: 1rem;
     border: solid 1px var(--border-color);
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
 
-  .row>div:first-child>hr {
-    margin-left: -1rem;
-    margin-right: -1rem;
+  .row > div:first-child > hr {
+    margin-left: calc(var(--pgn-spacing-spacer-4, 1rem) * -1);
+    margin-right: calc(var(--pgn-spacing-spacer-4, 1rem) * -1);
+    max-width: none;
+  }
+
+  @media (width <= 575.98px) {
+    // Keep 1rem inner card padding; outer edges align via page-container phone rule.
+    .row > div:first-child {
+      padding: 1rem;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .row > div:first-child > hr {
+      margin-left: 0;
+      margin-right: 0;
+    }
   }
 
   .group-configurations-empty-placeholder {
-    border-radius: 8px;
+    border-radius: var(--pgn-size-border-radius-lg);
     background-color: var(--bg-body) !important;
     box-shadow: none !important;
     justify-content: space-between;
@@ -2351,6 +2463,7 @@ select.form-control {
 
   .configuration-card .configuration-card-header .configuration-card-header__badge {
     border-radius: 12px;
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
     background-color: var(--pgn-color-primary-light) !important;
   }
 
@@ -2359,18 +2472,21 @@ select.form-control {
   }
 
   .configuration-card {
-    border-radius: 8px;
+    border-radius: var(--pgn-size-border-radius-lg);
     box-shadow: var(--pgn-elevation-box-shadow-down-1);
     background-color: var(--bg-body);
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
 
   .configuration-card-header__title div {
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: bold;
   }
 
   .configuration-section-name {
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 500;
   }
 
@@ -2387,13 +2503,13 @@ select.form-control {
   }
 
   .configuration-card-header h3 {
-    font-size: 14px;
+    font-size: .875rem;
     font-weight: normal;
     color: var(--pgn-color-text-base);
   }
 
   .configuration-card .pgn__action-row .btn-tertiary {
-    border-radius: 6px;
+    border-radius: var(--pgn-size-border-radius-base);
     // border: solid 1px #616061 !important;
     color: var(--primary) !important;
   }
@@ -2443,9 +2559,9 @@ select.form-control {
 
     .outline-sidebar-section {
       // border: 1px solid var(--border-color);
-      border-radius: 8px;
+      border-radius: var(--pgn-size-border-radius-lg);
       // padding: 8px;
-      margin-bottom: 12px;
+      margin-bottom: var(--pgn-spacing-spacer-2-5);
 
       hr {
         display: none;
@@ -2454,11 +2570,11 @@ select.form-control {
   }
 
   .sub-header .btn-primary {
-    border-radius: 8px;
+    border-radius: var(--pgn-size-border-radius-lg);
   }
 
   .course-outline-section .btn-outline-primary {
-    border-radius: 8px;
+    border-radius: var(--pgn-size-border-radius-lg);
     // border: solid 1px #616061;
     // color: var(--text-muted);
   }
@@ -2471,8 +2587,8 @@ select.form-control {
 
   .sub-header .sub-header-actions {
     border-top: 1px solid var(--border-color);
-    margin-left: -1rem !important;
-    margin-right: -1rem !important;
+    margin-left: -1rem;
+    margin-right: -1rem;
     padding: 1rem 1rem .75rem;
   }
 
@@ -2485,10 +2601,11 @@ select.form-control {
   }
 
   .section-card .section-card__subsections .subsection-card__units .extend-margin .btn-icon-primary {
-    color: var(--text-primary) !important;
+    color: var(--text-primary);
   }
 
   .row .btn-icon-secondary {
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
     color: var(--text-primary) !important;
   }
 
@@ -2497,10 +2614,12 @@ select.form-control {
   }
 
   .item-card-header .btn-icon-primary {
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
     color: var(--text-primary) !important;
   }
 
   .pt-4 .mx-0 {
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
     background-color: var(--pgn-color-primary-light) !important;
   }
 }
@@ -2653,7 +2772,7 @@ select.form-control {
 
   .section-container ul li h4 {
     color: var(--text-secondary);
-    font-size: 14px;
+    font-size: .875rem;
     text-transform: uppercase;
     font-weight: 500;
   }
@@ -2736,7 +2855,7 @@ select.form-control {
 }
 
 .alert {
-  margin-bottom: 6px;
+  margin-bottom: var(--pgn-spacing-spacer-1-5);
 }
 
 .instructors-list {
@@ -2774,18 +2893,19 @@ select.form-control {
 }
 
 .text-success-500 {
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   color: var(--primary) !important;
 }
 
 .pgn__modal-body-content {
   .pgn__form-group .pgn__form-label {
-    font-size: 18px !important;
+    font-size: 1.125rem !important;
     font-weight: 500 !important;
     color: var(--text-primary) !important;
   }
 
   .helper-text {
-    font-size: 18px !important;
+    font-size: 1.125rem !important;
   }
 }
 
@@ -2874,7 +2994,7 @@ body.tels-custom-authoring {
   .ca-main-content > .container,
   .ca-main-content > .container-fluid {
     width: 100%;
-    max-width: 100% !important;
+    max-width: 100%;
     margin-left: 0;
     margin-right: 0;
   }
@@ -2893,9 +3013,10 @@ body.tels-custom-authoring {
     // Bootstrap `.flex-fill` is `flex: 1 1 auto !important`, so the outline
     // column refuses to shrink and pushes the info sidebar off screen.
     .d-flex.align-items-start > .flex-fill {
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
       flex: 1 1 24rem !important;
       width: auto;
-      min-width: 0 !important;
+      min-width: 0;
       max-width: 100%;
     }
 
@@ -2918,20 +3039,23 @@ body.tels-custom-authoring {
       top: 32px;
       // The app nav stylesheet paints every `.sidebar` white, square, and with a
       // right border. That border sits outside this card and squares off the corners.
-      background-color: transparent !important;
-      background-image: none !important;
-      border: 0 !important;
-      box-shadow: none !important;
+      background-color: transparent;
+      background-image: none;
+      border: 0;
+      box-shadow: none;
       border-radius: 1rem;
 
       // One rounded card around the info panel and the icon rail.
       // The resize handle lives on the left edge of `.resizable`.
       .pgn__hstack.overflow-hidden {
-        overflow: hidden !important;
+        overflow: hidden;
+        // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
         flex: 0 1 auto !important;
+        // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
         width: max-content !important;
-        max-width: 100% !important;
+        max-width: 100%;
         min-width: 0;
+        // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
         align-items: stretch !important;
         background-color: var(--pgn-color-bg-base);
         border: 1px solid var(--border-color, var(--pgn-color-light-400));
@@ -2957,7 +3081,7 @@ body.tels-custom-authoring {
         max-width: min(480px, calc(100% - 5rem));
         min-width: 0;
         height: auto;
-        align-self: stretch !important;
+        align-self: stretch;
         flex: 0 1 auto;
         position: relative;
 
@@ -2969,7 +3093,7 @@ body.tels-custom-authoring {
           width: 12px;
           left: 0;
           z-index: 2;
-          background: transparent !important;
+          background: transparent;
           cursor: ew-resize;
 
           &::after {
@@ -2980,7 +3104,7 @@ body.tels-custom-authoring {
 
       .sidebar-content {
         width: 100%;
-        min-width: 0 !important;
+        min-width: 0;
         max-width: 100%;
         height: auto;
         max-height: calc(100vh - 8rem);
@@ -2990,7 +3114,7 @@ body.tels-custom-authoring {
         border-radius: 0;
 
         .dropdown-toggle {
-          padding: .375rem .75rem !important;
+          padding: .375rem .75rem;
         }
 
         // Course content summary chips: wrap with even padding and gaps.
@@ -3002,6 +3126,7 @@ body.tels-custom-authoring {
 
           > .d-inline-flex {
             margin-right: 0;
+            // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
             padding: .3rem .55rem !important;
           }
         }
@@ -3028,10 +3153,10 @@ body.tels-custom-authoring {
     }
 
     .sub-header-actions {
-      flex-shrink: 1 !important;
-      min-width: 0 !important;
+      flex-shrink: 1;
+      min-width: 0;
       max-width: 100%;
-      flex-wrap: wrap !important;
+      flex-wrap: wrap;
     }
   }
 
@@ -3044,7 +3169,7 @@ body.tels-custom-authoring {
 
   .course-outline-container .sub-header-actions .pgn__hstack,
   .course-unit-container .sub-header-actions .pgn__hstack {
-    flex-wrap: wrap !important;
+    flex-wrap: wrap;
     row-gap: .75rem;
     max-width: 100%;
     min-width: 0;
@@ -3066,41 +3191,105 @@ body.tels-custom-authoring {
     max-height: calc(100vh - 6.5rem);
   }
 
-  // Keep language and account on one line. The search field uses the
-  // space between the logo and those controls, up to 30rem.
+  // UI-10: header right group (language, bell, theme, user) must stay on-screen
+  // from ~300px to 1400px. Allow wrap/shrink; hide labels and tighten gaps mid-width.
   .header-container .navbarContainer {
-    flex-wrap: nowrap !important;
+    flex-wrap: wrap;
     height: auto;
     min-height: 4.5rem;
+    max-width: 100%;
+    padding-right: var(--pgn-spacing-spacer-3, 1rem);
 
-    > .d-flex:first-child,
-    > .order-lg-3 {
+    > .d-flex:first-child {
       flex: 0 0 auto;
-      flex-wrap: nowrap;
+    }
+
+    > .order-lg-3 {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 100%;
+      justify-content: flex-end;
     }
 
     > .flex-grow-1 {
-      flex: 1 1 auto !important;
+      flex: 1 1 6rem;
       min-width: 0;
-      margin-left: 1rem !important;
-      margin-right: 1.5rem !important;
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+      margin-left: .75rem !important;
+      margin-right: .75rem;
 
       > div {
-        width: 100% !important;
-        max-width: 30rem;
+        width: 100%;
+        max-width: min(30rem, 100%);
         min-width: 0;
       }
     }
 
     .language-dropdown,
+    .usermenu-dropdown,
+    .tels-header-extras {
+      flex-shrink: 1;
+      min-width: 0;
+    }
+
     .usermenu-dropdown {
-      flex-shrink: 0;
+      margin-left: .5rem;
+    }
+  }
+
+  @media (width <= 1100px) {
+    .header-container {
+      .navbarContainer {
+        padding-right: var(--pgn-spacing-spacer-2, .5rem);
+        column-gap: .25rem;
+        row-gap: .25rem;
+      }
+
+      .usermenu-dropdown {
+        margin-left: .25rem;
+      }
+
+      // Username is a bare text node beside the avatar — hide it visually
+      // (keep it for screen readers) without clipping into a 44px box.
+      #user-dropdown-menu {
+        font-size: 0;
+        overflow: visible;
+        max-width: none;
+        padding-inline: .35rem;
+        margin: 0;
+
+        > img,
+        > .pgn__avatar {
+          font-size: 1rem;
+          width: 2rem;
+          height: 2rem;
+          max-width: 2rem;
+          max-height: 2rem;
+          margin: 0;
+        }
+      }
+
+      .language-dropdown .dropdown-toggle {
+        max-width: 5.5rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        padding-inline: .5rem;
+      }
+
+      .icon-curved-square .btn-icon.btn-icon-primary {
+        margin-right: 0 !important;
+      }
+
+      .tels-header-extras {
+        gap: .25rem;
+      }
     }
   }
 
   @media (width <= 767px) {
     .header-container .navbarContainer {
-      flex-wrap: wrap !important;
+      padding-right: .25rem;
     }
   }
 }
@@ -3111,23 +3300,54 @@ body.tels-custom-authoring {
 .bg-light-400:has(.custom-taxonomy-list-page-container),
 .bg-light-400:has(.custom-taxonomy-detail-page-container) {
   // .bg-light-400 is a Bootstrap utility (!important).
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   background: none !important;
 }
 
 // Card grid sits in its own box, distinct from the page background.
 .custom-taxonomy-list-page-container .custom-taxonomy-list-page-content .pgn__data-table-layout-main {
-  background-color: var(--bg-surface, var(--pgn-color-white)) !important;
+  background-color: var(--bg-surface, var(--pgn-color-white));
   border: 1px solid var(--border-color, var(--pgn-color-light-400));
-  border-radius: 8px;
+  border-radius: var(--pgn-size-border-radius-lg);
 }
 
 // Paragon gives the card grid no top/bottom padding, so the cards touched the
-// top edge of the panel.
+// top edge of the panel. R3: same left-aligned auto-fill grid as libraries
+// (Bootstrap cols were free to look centered when few cards remain).
 .custom-taxonomy-list-page-container .custom-taxonomy-list-page-card-view {
-  padding: var(--pgn-spacing-spacer-3) !important;
+  padding: var(--pgn-spacing-spacer-3);
 
-  .row {
-    row-gap: var(--pgn-spacing-spacer-3);
+  .pgn__card-grid > .row,
+  > .row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+    gap: var(--pgn-spacing-spacer-3, 1rem);
+    justify-content: start;
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+    max-width: 100%;
+
+    > .pgn__card-grid__card-item,
+    > [class*="col-"] {
+      flex: none !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      box-sizing: border-box;
+    }
+  }
+
+  .taxonomy-card {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    box-sizing: border-box;
   }
 }
 
@@ -3239,6 +3459,7 @@ body.tels-custom-authoring {
   .main-content,
   .pgn__modal-layer {
     .btn:not(.btn-icon) {
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
       border-radius: var(--pgn-size-btn-border-radius-base) !important;
     }
 
@@ -3303,6 +3524,7 @@ body.tels-custom-authoring {
 body.tels-custom-authoring .ca-main-content {
   > *,
   > * > :first-child {
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
     margin-top: 0 !important;
   }
 }
@@ -3319,17 +3541,18 @@ body.tels-custom-authoring .ca-main-content .alert-container:empty {
 body.tels-custom-authoring {
   // Course menu flush with the content column (library adds 16px left/top).
   .ca-sidebar {
-    margin-left: 0 !important;
-    margin-top: 0 !important;
+    margin-left: 0;
+    margin-top: 0;
   }
 
   // Menu ↔ page ↔ info rail: one gap (half grid gutter = 12px).
   .ca-main-layout {
-    column-gap: calc(var(--pgn-spacing-grid-gutter-width) * .5) !important;
+    column-gap: calc(var(--pgn-spacing-grid-gutter-width) * .5);
   }
 
   // Outline info sidebar icon rail: p-3 (spacer-3) instead of p-1.
   .sidebar .sidebar-toggle {
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
     padding: var(--pgn-spacing-spacer-3) !important;
   }
 
@@ -3341,7 +3564,8 @@ body.tels-custom-authoring {
       margin-bottom: var(--pgn-spacing-spacer-3);
       padding-right: 12rem; // room for the button
       display: flex;
-      align-items: center;
+      // flex-start: center + min-height 2.75rem dropped the text ~8px below the sidebar first item
+      align-items: flex-start;
       min-height: 2.75rem; // as tall as the absolute "Collapse all" button (44px), so the status row starts spacer-3 below it
     }
 
@@ -3351,32 +3575,93 @@ body.tels-custom-authoring {
       top: var(--pgn-spacing-spacer-3);
       // Same right inset as the card padding.
       right: var(--pgn-spacing-spacer-3);
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
       margin-top: 0 !important;
     }
   }
 
   // Header action buttons: no extra space below (stock 1.75rem).
   .sub-header .sub-header-actions {
-    margin-bottom: 0 !important;
+    margin-bottom: 0;
   }
 }
 
-// Course pages: menu, page card and info rail start on the same top line,
-// each with the same spacer-3 inner inset.
+// Course not-found: py-4 is 24px top; 1rem lines up with the sidebar first item.
+// Keep px-3 side padding; override only top (!important matches Bootstrap utilities).
+.tels-course-not-found {
+  padding-top: 1rem !important;
+}
+
+// Course pages: menu and main column share the same box top. The sidebar nav
+// has 16px padding-top and its first item text sits ~32px below that top; the
+// main heading text sits ~17–18px below the main box top. Add 14px only when
+// the sidebar is beside the content (library stacks / hides it ≤768px) so the
+// first text lines line up within 2px. Do not move the sidebar.
 body.tels-custom-authoring {
   .ca-main-content {
-    padding-top: 0 !important;
+    padding-top: 0;
+  }
+
+  @media (min-width: 769px) {
+    .ca-main-layout:has(> .ca-sidebar) > .ca-main-content {
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+      padding-top: 14px !important;
+    }
   }
 
   // Course Outline: tighter space under the header action buttons.
   .course-outline-container {
     .border-bottom:has(> .sub-header) {
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
       margin-bottom: 0 !important;
     }
 
     .border-bottom:has(> .sub-header) + .pt-4 {
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
       padding-top: var(--pgn-spacing-spacer-3) !important;
     }
+  }
+
+  // --- Page-scoped extras that push the main heading below the sidebar's
+  // first item (~192px). Correct H2.sub-header-title pages stay untouched.
+
+  // Certificates: title carries an extra .5rem padding-top (8px).
+  .certificates .certificates-custom-sub-header-title .sub-header-title {
+    padding-top: 0;
+  }
+
+  // Course Outline: courseOutlineh2 was flex-centered in min-height 2.75rem
+  // (~8px below the sidebar first item at ~192px). Top-align the text.
+  .course-outline-container article > .courseOutlineh2 {
+    align-items: flex-start;
+    padding-top: 0;
+  }
+
+  // Videos: stock Container is `p-4 pt-4.5`; spacer-4.5 is 2rem while other
+  // course cards inset the title by spacer-3 (1rem) — 16px too low. Files uses
+  // CustomFilesPage (`px-4`), so only Videos keeps `.pt-4.5` here.
+  .ca-main-content .container.pt-4\.5,
+  .ca-main-content .container-fluid.pt-4\.5 {
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+    padding-top: var(--pgn-spacing-spacer-3) !important;
+  }
+
+  // Textbooks: `.sub-header { align-items: center }` centers the title with the
+  // taller "New textbook" button (~4px). Top-align like other course headers.
+  .textbook-card .sub-header {
+    align-items: flex-start;
+  }
+
+  // Custom Pages: ActionRow defaults to align-items:center, so div.h2 sits a
+  // few px below the sidebar item when buttons are taller (~3px).
+  .custom-pages .setting-items article > .pgn__action-row {
+    align-items: flex-start;
+  }
+
+  // Unit page: first text was ~11px above the course menu first item (181 vs 192).
+  // Shared ca-main-content pad is already applied; nudge only the unit section.
+  .course-unit-container {
+    padding-top: 11px;
   }
 }
 
@@ -3670,7 +3955,7 @@ body.tels-custom-authoring {
 // selectors repeat that weight plus the dialog's container.
 .pgn__modal-close-container button.pgn__modal-close-button.btn-icon {
   background-color: transparent !important;
-  color: var(--text-secondary, #454545) !important;
+  color: var(--pgn-color-text-muted) !important;
 
   &.btn-icon-primary:is(:hover, :focus, :focus-visible, :active):not(:disabled) {
     background-color: color-mix(in srgb, var(--pgn-color-primary-base) 10%, transparent) !important;
@@ -3739,18 +4024,19 @@ body.tels-custom-authoring {
   .btn-info {
     border-color: var(--pgn-color-primary-base) !important;
     background-color: var(--pgn-color-primary-base) !important;
-    color: #FFFFFF !important;
+    color: var(--pgn-color-white) !important;
 
     &:hover:not(:disabled),
     &:focus-visible {
-      border-color: color-mix(in srgb, var(--pgn-color-primary-base) 82%, #000000) !important;
-      background-color: color-mix(in srgb, var(--pgn-color-primary-base) 82%, #000000) !important;
+      border-color: color-mix(in srgb, var(--pgn-color-primary-base) 82%, var(--pgn-color-black)) !important;
+      background-color: color-mix(in srgb, var(--pgn-color-primary-base) 82%, var(--pgn-color-black)) !important;
     }
   }
 }
 
 // Library list cards: "Organization" / "ID" labels were 12.8px (nothing below 1rem in the shell).
 .library-card-info-label {
+  // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
   font-size: 1rem !important;
   letter-spacing: .02em;
 }
@@ -3791,9 +4077,9 @@ body.tels-custom-authoring {
 
   &[data-testid="chapter-delete-button"]:hover,
   &[data-testid="chapter-delete-button"]:focus-visible {
-    border-color: var(--pgn-color-danger-base, #C4320A) !important;
-    background-color: color-mix(in srgb, var(--pgn-color-danger-base, #C4320A) 12%, transparent) !important;
-    color: var(--pgn-color-danger-base, #C4320A) !important;
+    border-color: var(--pgn-color-danger-base) !important;
+    background-color: color-mix(in srgb, var(--pgn-color-danger-base) 12%, transparent) !important;
+    color: var(--pgn-color-danger-base) !important;
   }
 }
 
@@ -3868,5 +4154,3046 @@ body.tels-custom-authoring {
   a {
     color: var(--pgn-color-primary-base);
     font-weight: 600;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Verawood UI audit fixes (authoring): UI-10, UI-12..UI-15, UI-02, UI-03, UI-58
+// ---------------------------------------------------------------------------
+
+// UI-12: Grading scale segments used fixed hex greens/yellows; range text used
+// --pgn-color-black which flips light in dark mode and vanished on the pastels.
+// Mix success/warning into light surfaces so --pgn-color-text-base stays readable.
+.tels-custom-authoring .grading-scale {
+  .grading-scale-segment.segment-0 {
+    background-color: color-mix(in srgb, var(--pgn-color-success-500) 40%, var(--pgn-color-light-200));
+  }
+
+  .grading-scale-segment.segment-1 {
+    background-color: color-mix(in srgb, var(--pgn-color-warning-500) 40%, var(--pgn-color-light-200));
+  }
+
+  .grading-scale-segment.segment-2 {
+    background-color: color-mix(in srgb, var(--pgn-color-warning-500) 55%, var(--pgn-color-light-200)) !important;
+  }
+
+  .grading-scale-segment.segment-3 {
+    background-color: color-mix(in srgb, var(--pgn-color-danger-500) 40%, var(--pgn-color-light-200)) !important;
+  }
+
+  .grading-scale-segment.segment-4 {
+    background-color: color-mix(in srgb, var(--pgn-color-danger-500) 55%, var(--pgn-color-light-200)) !important;
+  }
+
+  .grading-scale-segment-content-number,
+  .grading-scale-segment-content-title,
+  .grading-scale-segment-content-title:disabled,
+  .grading-scale-segment-btn-resize:disabled {
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+    color: var(--pgn-color-text-base) !important;
+  }
+
+  .grading-scale-segments-and-ticks {
+    border-color: var(--pgn-color-light-400);
+    // Core uses overflow:hidden; end ticks ("0" / "100") sit at the edges and clip.
+    overflow: visible;
+    padding-inline: 1rem;
+    box-sizing: border-box;
+  }
+}
+
+// UI-13: unit page breadcrumb + Info / Item Menu dropdowns stay in the viewport.
+.tels-custom-authoring {
+  .course-unit-container,
+  .course-unit {
+    .sub-header-breadcrumbs .dropdown-menu,
+    .sidebar .dropdown-menu,
+    .sidebar-content .dropdown-menu {
+      max-width: calc(100vw - 2rem);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+  }
+
+  // Info rail and Item Menu sit on the right: keep the menu inside the window.
+  .course-unit-container .sidebar .dropdown-menu,
+  .course-unit .sidebar .dropdown-menu {
+    right: 0;
+    left: auto;
+  }
+
+  @media (width <= 605px) {
+    .course-unit-container .sub-header-breadcrumbs .dropdown-menu,
+    .course-unit .sub-header-breadcrumbs .dropdown-menu {
+      max-width: calc(100vw - 2rem);
+    }
+  }
+}
+
+// UI-14: Course updates — floated images overlapped the welcome text; tabs
+// touched the screen edge below ~630px; "New update" row must wrap on narrow screens.
+.tels-custom-authoring {
+  .course-update .card-content,
+  .course-update [data-testid="course-update-content"],
+  .updates-container .update-card,
+  .updates-section .course-update {
+    img {
+      max-width: 100% !important;
+      height: auto !important;
+      float: none !important;
+      display: block;
+    }
+  }
+
+  .course-updates-tabs-row {
+    gap: var(--pgn-spacing-spacer-3, 1rem);
+  }
+
+  .course-updates-tabs-grow {
+    flex: 1 1 auto;
+  }
+
+  .course-updates-new-update-btn {
+    border-radius: .5rem;
+    color: var(--pgn-color-white);
+  }
+
+  .course-updates-new-wrapper .d-flex.align-items-center.mb-3,
+  .course-updates-new-wrapper .course-updates-tabs-row {
+    flex-wrap: wrap;
+    gap: var(--pgn-spacing-spacer-3, 1rem);
+  }
+
+  // Phones: keep tabs / "More..." / New update on the same left edge as the
+  // description (do not center when the row stacks to a column).
+  @media (width <= 575.98px) {
+    .course-updates-new-wrapper .d-flex.align-items-center.mb-3,
+    .course-updates-new-wrapper .course-updates-tabs-row {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: var(--pgn-spacing-spacer-2, .5rem);
+      padding-inline: 0;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .course-updates-tabs-grow {
+      flex: 0 0 auto;
+      width: 100%;
+      max-width: 100%;
+      align-self: stretch;
+      text-align: left;
+      justify-content: flex-start;
+    }
+
+    .course-updates-new-wrapper .nav-tabs,
+    .course-updates-tabs.nav-tabs {
+      padding-inline: 0;
+      justify-content: flex-start;
+      width: 100%;
+    }
+
+    .course-updates-new-update-btn {
+      width: 100%;
+      max-width: 100%;
+      align-self: stretch;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+// QA-18: EditFileErrors list items (no dedicated SCSS)
+.tels-custom-authoring .edit-file-error-item {
+  list-style: none;
+}
+
+// QA-18: CreateLibrary archive dropzone / loading / meta icons
+.tels-custom-authoring {
+  .create-library-archive-dropzone,
+  .create-library-archive-loading {
+    height: 18.75rem; // 300px
+  }
+
+  .create-library-archive-loading {
+    border-radius: .5rem; // 8px
+    background-color: var(--pgn-color-light-200); // was #f8f9fa
+  }
+
+  .create-library-archive-meta-icon {
+    width: 1.25rem; // 20px
+    height: 1.25rem;
+  }
+}
+
+// UI-58: Schedule & details intro video iframe; unit page min-width 900px;
+// alert-toast overflow past .main-content (details / unit / updates).
+.tels-custom-authoring {
+  .introduction-video iframe {
+    max-width: 100% !important;
+    width: 100%;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+  }
+
+  // Core CourseUnit.scss sets min-width: 900px on .course-unit (incl. container-fluid).
+  .course-unit.container-fluid,
+  .course-unit {
+    min-width: 0;
+  }
+
+  .main-content .alert-toast,
+  .alert-toast {
+    width: min(71%, calc(100% - 2rem)) !important;
+    max-width: calc(100% - 2rem);
+    box-sizing: border-box;
+    left: 1rem;
+    right: 1rem;
+    margin-inline: auto;
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+// UI-15: Schedule & details pacing labels used fixed #3E3E3C ($text-color-weak).
+.tels-custom-authoring .pacing-section label.pgn__form-label,
+.tels-custom-authoring .custom-schedule-details .pacing-section label.pgn__form-label {
+  color: var(--pgn-color-text-base);
+}
+
+// UI-03: dark mode .text-primary-700 (#BC472E) is too dark on dark surfaces
+// (same pattern as frontend-app-learning styles-overrides).
+[data-paragon-theme-variant="dark"] .text-primary-700,
+[data-theme="dark"] .text-primary-700 {
+  color: var(--pgn-color-primary-300) !important;
+}
+
+// UI-02: disabled buttons (Files "Previous", etc.) were grey #ADADAD with white
+// text. Readable muted pair in both themes (light-* flips with the gray scale).
+.tels-custom-authoring {
+  .btn:disabled,
+  .btn.disabled,
+  .btn-primary:disabled,
+  .btn-primary.disabled {
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+    color: var(--pgn-color-text-muted) !important;
+    background-color: var(--pgn-color-light-300) !important;
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+    border-color: var(--pgn-color-light-400) !important;
+  }
+}
+
+// Beat Paragon-layer !important utilities (.d-flex, .gap-2, .text-nowrap).
+@layer paragon {
+  // Header icons: keep one row down to 340px; wrap only below that.
+  body.tels-custom-authoring .header-container .navbarContainer > .order-lg-3.d-flex {
+    flex-wrap: nowrap;
+    gap: .25rem;
+  }
+
+  @media (width <= 339.98px) {
+    body.tels-custom-authoring .header-container .navbarContainer > .order-lg-3.d-flex {
+      flex-wrap: wrap;
+    }
+  }
+
+  body.tels-custom-authoring {
+    .course-unit-container .dropdown-menu .dropdown-item,
+    .course-unit .sub-header-breadcrumbs .dropdown-menu .dropdown-item,
+    .course-unit-container .sidebar .dropdown-menu .dropdown-item {
+      white-space: normal !important;
+    }
+  }
+
+  // UI-61: help-sidebar links / buttons must wrap (Paragon / btn utilities).
+  body.tels-custom-authoring {
+    .help-sidebar a.pgn__hyperlink.standalone-link,
+    .help-sidebar a.standalone-link,
+    .help-sidebar .btn-link,
+    .help-sidebar-about a,
+    .help-sidebar-about .btn-link,
+    .help-sidebar-other-links a,
+    .course-team-sidebar a.pgn__hyperlink.standalone-link,
+    .course-team-sidebar .btn-link {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+  }
+
+  // UI-61 A: below 1200px stack page-level main+sidebar Layout rows
+  // (Paragon Layout col-9/col-3 or col-8/col-4 — includes group configurations
+  // and any course page using that pair). Only direct child rows of the page
+  // container / main layout — not nested form grids.
+  @media (width <= 1199.98px) {
+    body.tels-custom-authoring {
+      .ca-main-content > .row:has(> .col-9, > .col-sm-9, > .col-md-9, > .col-lg-9, > .col-xl-9):has(> .col-3, > .col-sm-3, > .col-md-3, > .col-lg-3, > .col-xl-3),
+      .ca-main-content > .container > .row:has(> .col-9, > .col-sm-9, > .col-md-9, > .col-lg-9, > .col-xl-9):has(> .col-3, > .col-sm-3, > .col-md-3, > .col-lg-3, > .col-xl-3),
+      .ca-main-content > .container-fluid > .row:has(> .col-9, > .col-sm-9, > .col-md-9, > .col-lg-9, > .col-xl-9):has(> .col-3, > .col-sm-3, > .col-md-3, > .col-lg-3, > .col-xl-3),
+      .main-content > .page-content > .row:has(> .col-9, > .col-sm-9, > .col-md-9, > .col-lg-9, > .col-xl-9):has(> .col-3, > .col-sm-3, > .col-md-3, > .col-lg-3, > .col-xl-3),
+      .main-content > .page-content > .container > .row:has(> .col-9, > .col-sm-9, > .col-md-9, > .col-lg-9, > .col-xl-9):has(> .col-3, > .col-sm-3, > .col-md-3, > .col-lg-3, > .col-xl-3),
+      .main-content > .page-content > .container-fluid > .row:has(> .col-9, > .col-sm-9, > .col-md-9, > .col-lg-9, > .col-xl-9):has(> .col-3, > .col-sm-3, > .col-md-3, > .col-lg-3, > .col-xl-3),
+      .ca-main-content > .row:has(> .col-8, > .col-sm-8, > .col-md-8, > .col-lg-8, > .col-xl-8):has(> .col-4, > .col-sm-4, > .col-md-4, > .col-lg-4, > .col-xl-4),
+      .ca-main-content > .container > .row:has(> .col-8, > .col-sm-8, > .col-md-8, > .col-lg-8, > .col-xl-8):has(> .col-4, > .col-sm-4, > .col-md-4, > .col-lg-4, > .col-xl-4),
+      .ca-main-content > .container-fluid > .row:has(> .col-8, > .col-sm-8, > .col-md-8, > .col-lg-8, > .col-xl-8):has(> .col-4, > .col-sm-4, > .col-md-4, > .col-lg-4, > .col-xl-4),
+      .main-content > .page-content > .row:has(> .col-8, > .col-sm-8, > .col-md-8, > .col-lg-8, > .col-xl-8):has(> .col-4, > .col-sm-4, > .col-md-4, > .col-lg-4, > .col-xl-4),
+      .main-content > .page-content > .container > .row:has(> .col-8, > .col-sm-8, > .col-md-8, > .col-lg-8, > .col-xl-8):has(> .col-4, > .col-sm-4, > .col-md-4, > .col-lg-4, > .col-xl-4),
+      .main-content > .page-content > .container-fluid > .row:has(> .col-8, > .col-sm-8, > .col-md-8, > .col-lg-8, > .col-xl-8):has(> .col-4, > .col-sm-4, > .col-md-4, > .col-lg-4, > .col-xl-4),
+      // Fallback: rows that still use the named help / course-team sidebars.
+      .ca-main-content .row:has(.help-sidebar),
+      .ca-main-content .row:has(.course-team-sidebar),
+      .main-content .row:has(.help-sidebar),
+      .main-content .row:has(.course-team-sidebar) {
+        flex-wrap: wrap;
+
+        > [class*="col-"] {
+          flex: 0 0 100% !important;
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+      }
+
+      .course-unit-container .d-flex.align-items-start,
+      .course-outline-container .d-flex.align-items-start {
+        flex-wrap: wrap;
+      }
+
+      .course-unit-container .d-flex.align-items-start > .flex-fill,
+      .course-outline-container .d-flex.align-items-start > .flex-fill {
+        // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+        flex: 0 0 100% !important;
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .course-unit-container .d-flex.align-items-start > .sidebar,
+      .course-outline-container .d-flex.align-items-start > .sidebar {
+        // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+        flex: 0 0 100% !important;
+        // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+        max-width: 100% !important;
+        width: 100%;
+        // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+        margin-left: 0 !important;
+      }
+    }
+  }
+
+  // UI-61 B: sequence tabs strip scrolls in-box (d-flex / flex-grow-1).
+  body.tels-custom-authoring {
+    .sequence-navigation.d-flex,
+    .sequence-navigation-tabs-wrapper,
+    .sequence-navigation-tabs-container.d-flex {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .sequence-navigation-tabs-container {
+      overflow-x: auto;
+      position: relative; // contain absolute / .sr-only children (else page scrolls sideways)
+    }
+
+    .sequence-navigation-tabs.d-flex.flex-grow-1 {
+      min-width: 0;
+    }
+  }
+
+  // UI-61 E: libraries / taxonomies toolbars wrap (d-flex / flex-row / nowrap).
+  body.tels-custom-authoring {
+    .custom-libraries-container .libraries-tab-container > .d-flex,
+    .custom-libraries-container .libraries-header-filters-container.d-flex,
+    .custom-libraries-container .libraries-header-filters-container .d-flex {
+      flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .custom-taxonomy-list-page-header,
+    .custom-taxonomy-list-page-header-actions {
+      flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+
+  // UI-61 (1–2): Files card grid shrink; Sort/filter actions wrap.
+  // Phones (≤576px): one full-width card per row — see phone follow-up below.
+  body.tels-custom-authoring {
+    .files_and_uploads .pgn__data-table-card-view .pgn__card-grid > .row,
+    .files-table .pgn__data-table-card-view .pgn__card-grid > .row {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+      gap: var(--pgn-spacing-spacer-3, 1rem);
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      width: 100%;
+      max-width: 100%;
+
+      > [class*="col-"] {
+        flex: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+    }
+
+    @media (width <= 575.98px) {
+      .files_and_uploads .pgn__data-table-card-view .pgn__card-grid > .row,
+      .files-table .pgn__data-table-card-view .pgn__card-grid > .row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        grid-template-columns: none;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+
+        > .pgn__card-grid__card-item,
+        > [class*="col-"] {
+          flex: 0 0 100% !important;
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+      }
+    }
+
+    .files_and_uploads .pgn__data-table-actions-right,
+    .files_and_uploads .pgn__data-table-actions-right.d-flex,
+    .files-table .pgn__data-table-actions-right,
+    .files-table .pgn__data-table-actions-right.d-flex {
+      flex-wrap: wrap;
+      gap: var(--pgn-spacing-spacer-2, .5rem);
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .files_and_uploads .pgn__data-table-actions,
+    .files-table .pgn__data-table-actions {
+      flex-wrap: wrap;
+      gap: var(--pgn-spacing-spacer-2, .5rem);
+      max-width: 100%;
+    }
+  }
+
+  // UI-61 (3): Schedule form labels wrap (d-flex / justify-content-between).
+  body.tels-custom-authoring {
+    .schedule-and-details .pgn__form-label.d-flex.justify-content-between,
+    .custom-schedule-details .pgn__form-label.d-flex.justify-content-between,
+    .datepicker-custom .pgn__form-label.d-flex.justify-content-between {
+      flex-wrap: wrap;
+      gap: var(--pgn-spacing-spacer-1, .25rem);
+      max-width: 100%;
+      min-width: 0;
+    }
+  }
+
+  // UI-61 (4): Course team / any page sub-header actions (flex-shrink-0 / ml-auto).
+  body.tels-custom-authoring {
+    .sub-header {
+      flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .sub-header-actions,
+    .sub-header-actions.ml-auto,
+    .sub-header-actions.flex-shrink-0,
+    .pgn__action-row.sub-header-actions {
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+      flex-shrink: 1 !important;
+      flex-wrap: wrap;
+      max-width: 100%;
+      min-width: 0;
+    }
+  }
+
+  // UI-62: Group configuration card headers — CSS grid (stable title width).
+  // Do NOT use flex-wrap here: Truncate.Deprecated re-measures on every layout
+  // change; wrap ↔ unwrap oscillates title width and hangs the renderer (~302–340px).
+  body.tels-custom-authoring {
+    .group-configurations,
+    .group-configurations .row,
+    .group-configurations .configuration-card {
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .configuration-card-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--pgn-spacing-spacer-2, .5rem);
+      min-width: 0;
+      max-width: 100%;
+      align-items: center;
+      place-content: unset !important;
+      flex-wrap: nowrap;
+    }
+
+    .configuration-card-header__button {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      padding: 0;
+      text-align: left;
+    }
+
+    .configuration-card-header .pgn__action-row.ml-auto,
+    .configuration-card-header .ml-auto.d-flex.pgn__action-row {
+      flex: 0 0 auto;
+      flex-wrap: nowrap;
+      max-width: 100%;
+      min-width: 0;
+      margin-left: 0;
+      justify-content: flex-start;
+      gap: var(--pgn-spacing-spacer-1, .25rem);
+    }
+
+    @media (width <= 575.98px) {
+      .configuration-card-header {
+        // Icon column + title column so edit/delete share the title left edge.
+        --gc-icon-col: 1.5rem;
+        --gc-title-indent: calc(var(--gc-icon-col) + var(--pgn-spacing-spacer-1, .25rem));
+        grid-template-columns: minmax(0, 1fr);
+        align-items: flex-start;
+        row-gap: var(--pgn-spacing-spacer-2, .5rem);
+      }
+
+      // Phone: arrow stays inline with title (do NOT flex-wrap the button —
+      // that put the icon alone on a centered row and broke Truncate width).
+      // Grid keeps title column width stable for UI-62.
+      .configuration-card-header__button {
+        display: grid;
+        grid-template-columns: var(--gc-icon-col) minmax(0, 1fr);
+        align-items: start;
+        justify-items: start;
+        column-gap: var(--pgn-spacing-spacer-1, .25rem);
+        row-gap: var(--pgn-spacing-spacer-1, .25rem);
+        flex-wrap: nowrap;
+        width: 100%;
+        min-width: 0;
+        text-align: left;
+
+        > .btn-icon-before,
+        > .pgn__icon,
+        > svg {
+          grid-column: 1;
+          grid-row: 1;
+          margin: 0;
+          width: var(--gc-icon-col);
+          height: var(--gc-icon-col);
+          align-self: start;
+        }
+
+        .configuration-card-header__title {
+          grid-column: 2;
+          grid-row: 1;
+          flex: none;
+          width: auto;
+          min-width: 0;
+          max-width: 100%;
+          text-align: left;
+        }
+
+        // Badge under title text (same column as ID), not under the arrow.
+        .pgn__hstack,
+        [data-testid="configuration-card-header-button-usage"] {
+          grid-column: 2;
+          grid-row: 2;
+          flex: none !important;
+          justify-content: flex-start !important;
+          margin-left: 0 !important;
+          max-width: 100%;
+        }
+
+        .configuration-card-header__badge:first-child {
+          margin-left: 0;
+        }
+      }
+
+      .configuration-card-header .pgn__action-row.ml-auto,
+      .configuration-card-header .ml-auto.d-flex.pgn__action-row {
+        justify-content: flex-start;
+        margin-left: 0;
+        padding-inline-start: var(--gc-title-indent);
+        gap: var(--pgn-spacing-spacer-2, .5rem);
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+
+      // Pencil/trash glyphs were centered in ~44px icon buttons (~10px right of
+      // the title). Left-align the glyph; keep a ≥2.25rem touch target.
+      .configuration-card-header .pgn__action-row > .btn-icon:first-child,
+      .configuration-card-header .pgn__action-row > .pgn__icon-button:first-child,
+      .configuration-card-header .pgn__action-row > button.btn-icon:first-of-type {
+        width: auto;
+        min-width: 2.25rem;
+        padding: 0;
+        justify-content: flex-start;
+      }
+    }
+  }
+
+  // UI-61 (6): Unit breadcrumb OL (d-flex / flex-wrap).
+  body.tels-custom-authoring {
+    .course-unit nav.d-flex.align-center,
+    .course-unit-container nav.d-flex.align-center,
+    .sub-header-breadcrumbs nav.d-flex {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .course-unit nav ol.d-flex,
+    .course-unit-container nav ol.d-flex,
+    .sub-header-breadcrumbs ol.d-flex {
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+
+  // UI-61 (7): Course updates / libraries — nowrap buttons wrap ≤400px.
+  @media (width <= 400px) {
+    body.tels-custom-authoring {
+      .course-updates-new-wrapper .text-nowrap,
+      .course-updates-new-update-btn,
+      .custom-libraries-container .text-nowrap,
+      .custom-libraries-container .btn.text-nowrap {
+        white-space: normal;
+      }
+    }
+  }
+
+  // UI-61 (outline): item-card-header + status/actions wrap ≤400px (.d-flex).
+  @media (width <= 400px) {
+    body.tels-custom-authoring {
+      .course-outline-container .item-card-header {
+        flex-wrap: wrap;
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .course-outline-container .item-card-header > .pgn__hstack {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+
+      .course-outline-container .item-card-header > .ml-auto.d-flex,
+      .course-outline-container .item-card-header .ml-auto.d-flex {
+        flex-wrap: wrap;
+        flex-shrink: 1;
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .course-outline-container .item-card-header [role="status"],
+      .course-outline-container .item-card-header .badge {
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// UI-61: authoring mid-width / narrow overflow (help sidebar, unit tabs,
+// schedule image, libraries / taxonomies toolbars).
+// UI-60 add-on: home / libraries / taxonomies first-text alignment with the
+// app sidebar (box tops of .sidebar-container / .main-content stay equal).
+// ---------------------------------------------------------------------------
+.tels-custom-authoring {
+  // A: help sidebar content never overflows its column (stack also in @layer).
+  .help-sidebar,
+  .course-team-sidebar,
+  .help-sidebar-about,
+  .help-sidebar-about-descriptions,
+  .help-sidebar-other-links {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    position: relative; // contain absolute / .sr-only children
+  }
+
+  // UI-61 A (unlayered reinforce): page-level Layout 9/3 or 8/4 stacks ≤1200px.
+  // Direct child rows of the page container only — not nested form grids.
+  @media (width <= 1199.98px) {
+    .ca-main-content > .row:has(> .col-9, > .col-sm-9, > .col-md-9, > .col-lg-9, > .col-xl-9):has(> .col-3, > .col-sm-3, > .col-md-3, > .col-lg-3, > .col-xl-3),
+    .ca-main-content > .container > .row:has(> .col-9, > .col-sm-9, > .col-md-9, > .col-lg-9, > .col-xl-9):has(> .col-3, > .col-sm-3, > .col-md-3, > .col-lg-3, > .col-xl-3),
+    .ca-main-content > .container-fluid > .row:has(> .col-9, > .col-sm-9, > .col-md-9, > .col-lg-9, > .col-xl-9):has(> .col-3, > .col-sm-3, > .col-md-3, > .col-lg-3, > .col-xl-3),
+    .main-content > .page-content > .row:has(> .col-9, > .col-sm-9, > .col-md-9, > .col-lg-9, > .col-xl-9):has(> .col-3, > .col-sm-3, > .col-md-3, > .col-lg-3, > .col-xl-3),
+    .main-content > .page-content > .container > .row:has(> .col-9, > .col-sm-9, > .col-md-9, > .col-lg-9, > .col-xl-9):has(> .col-3, > .col-sm-3, > .col-md-3, > .col-lg-3, > .col-xl-3),
+    .main-content > .page-content > .container-fluid > .row:has(> .col-9, > .col-sm-9, > .col-md-9, > .col-lg-9, > .col-xl-9):has(> .col-3, > .col-sm-3, > .col-md-3, > .col-lg-3, > .col-xl-3),
+    .ca-main-content > .row:has(> .col-8, > .col-sm-8, > .col-md-8, > .col-lg-8, > .col-xl-8):has(> .col-4, > .col-sm-4, > .col-md-4, > .col-lg-4, > .col-xl-4),
+    .ca-main-content > .container > .row:has(> .col-8, > .col-sm-8, > .col-md-8, > .col-lg-8, > .col-xl-8):has(> .col-4, > .col-sm-4, > .col-md-4, > .col-lg-4, > .col-xl-4),
+    .ca-main-content > .container-fluid > .row:has(> .col-8, > .col-sm-8, > .col-md-8, > .col-lg-8, > .col-xl-8):has(> .col-4, > .col-sm-4, > .col-md-4, > .col-lg-4, > .col-xl-4),
+    .main-content > .page-content > .row:has(> .col-8, > .col-sm-8, > .col-md-8, > .col-lg-8, > .col-xl-8):has(> .col-4, > .col-sm-4, > .col-md-4, > .col-lg-4, > .col-xl-4),
+    .main-content > .page-content > .container > .row:has(> .col-8, > .col-sm-8, > .col-md-8, > .col-lg-8, > .col-xl-8):has(> .col-4, > .col-sm-4, > .col-md-4, > .col-lg-4, > .col-xl-4),
+    .main-content > .page-content > .container-fluid > .row:has(> .col-8, > .col-sm-8, > .col-md-8, > .col-lg-8, > .col-xl-8):has(> .col-4, > .col-sm-4, > .col-md-4, > .col-lg-4, > .col-xl-4) {
+      flex-wrap: wrap;
+
+      > [class*="col-"] {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+    }
+  }
+
+  @media (width <= 1199.98px) {
+    .course-unit-container .sidebar,
+    .course-outline-container .sidebar {
+      position: static;
+      max-width: 100%;
+      width: 100%;
+      margin-left: 0;
+      margin-top: var(--pgn-spacing-spacer-3, 1rem);
+
+      .pgn__hstack.overflow-hidden {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .resizable {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .sidebar-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+    }
+  }
+
+  // B: sequence navigation — page must not scroll sideways; tabs scroll in-box.
+  .sequence-navigation,
+  .sequence-container,
+  .course-unit-container .flex-fill {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .sequence-navigation-tabs-wrapper,
+  .sequence-navigation-tabs-container {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .sequence-navigation-tabs-container {
+    overflow-x: auto;
+    position: relative; // contain absolute / .sr-only children (674px → 405px main-content)
+  }
+
+  // C: Schedule & details course image preview (core width 23.4375rem / 375px).
+  .image-preview {
+    max-width: 100%;
+    width: auto;
+    box-sizing: border-box;
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  // D / UI-60: align main first text with app sidebar first label (~131px).
+  // Sidebar-container / main-content box tops stay equal; pad inside only.
+  .dashboard-wrapper {
+    // Home: first text was ~30px above the sidebar label (101 vs 131).
+    padding-top: calc(.8rem + 30px);
+  }
+
+  .custom-libraries-container {
+    // Libraries: first text was ~10px above the sidebar label (121 vs 131).
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+    padding-top: calc(1rem + 10px) !important;
+  }
+
+  .custom-taxonomy-list-page-container {
+    // Taxonomies: first text was ~18px above the sidebar label (113 vs 131).
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+    padding-top: calc(1rem + 18px) !important;
+  }
+
+  // E: libraries / taxonomies — contain overflow inside the main column.
+  .custom-libraries-container,
+  .custom-taxonomy-list-page-container {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    position: relative; // contain absolute / .sr-only children
+  }
+
+  .custom-libraries-container {
+    .libraries-tab-container,
+    .library-cards-grid {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .library-cards-grid {
+      // R3: keep auto-fill left-aligned (not auto-fit, which collapses tracks).
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+      gap: var(--pgn-spacing-spacer-3, 1rem);
+      justify-content: start;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .pgn__searchfield,
+    .pgn__searchfield-form {
+      max-width: 100%;
+      min-width: 0;
+    }
+  }
+
+  .custom-taxonomy-list-page-container {
+    .custom-taxonomy-list-page-header {
+      gap: var(--pgn-spacing-spacer-3, 1rem);
+    }
+
+    .custom-taxonomy-list-page-header-actions {
+      gap: var(--pgn-spacing-spacer-2, .5rem);
+    }
+
+    .custom-taxonomy-list-page-content,
+    .custom-taxonomy-list-page-content-container,
+    .pgn__data-table-wrapper,
+    .pgn__data-table-layout-main {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .pgn__data-table-wrapper,
+    .pgn__data-table-layout-main {
+      overflow-x: auto;
+      position: relative; // contain absolute / .sr-only children
+    }
+  }
+
+  // --- UI-61 continued: measured mid / narrow overflows (1–7) ---
+
+  // (1) Files page card grid: selectable cards were ~236px and spilled past
+  // main-content at 796–1163px. Grid + shrink rules also live in @layer paragon.
+  .files_and_uploads,
+  .files-table {
+    .pgn__data-table-wrapper,
+    .pgn__data-table-layout-main {
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      position: relative; // contain absolute / .sr-only children
+    }
+
+    .pgn__data-table-card-view,
+    .pgn__card-grid,
+    .pgn__card-grid__card-item {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .pgn__data-table__selectable-card,
+    .pgn__data-table__selectable-card.selection-left {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .pgn__data-table-card-view {
+      margin-left: 0;
+      max-width: 100%;
+    }
+
+    .pgn__card-grid__card-item {
+      padding-right: var(--pgn-spacing-spacer-2, .5rem);
+      padding-bottom: var(--pgn-spacing-spacer-3, 1rem);
+    }
+  }
+
+  // (2) Files Sort/filter + Actions row wraps (also @layer for .d-flex).
+  .files_and_uploads .pgn__data-table-actions-right,
+  .files-table .pgn__data-table-actions-right {
+    flex-wrap: wrap;
+    gap: var(--pgn-spacing-spacer-2, .5rem);
+    max-width: 100%;
+    min-width: 0;
+
+    .btn,
+    .pgn__bulk-actions,
+    .pgn__table-actions {
+      max-width: 100%;
+    }
+  }
+
+  // (3) Schedule & details — basic info list + timezone form labels.
+  .basic-section .basic-info-list,
+  .schedule-and-details .basic-info-list,
+  .custom-schedule-details .basic-info-list {
+    flex-wrap: wrap;
+    gap: var(--pgn-spacing-spacer-3, 1rem);
+    max-width: 100%;
+    min-width: 0;
+
+    > li {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      flex: 1 1 8rem;
+    }
+  }
+
+  // Nested "Course summary page" card used px-3 (~14–16px) on top of the
+  // outer Basic information card padding — drop that inset so it lines up
+  // with Organization / Course number / Course run. Let the LMS URL wrap.
+  .tels-course-details .basic-section > .pgn__card,
+  .basic-section > .pgn__card {
+    margin-inline: 0;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    .pgn__card-header,
+    .pgn__card-header.px-3,
+    .pgn__card-section,
+    .pgn__card-section.px-3,
+    .pgn__card-footer,
+    .pgn__card-footer.p-3 {
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+      padding-left: 0 !important;
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+      padding-right: 0 !important;
+    }
+
+    .pgn__card-header-content {
+      margin-top: 0;
+    }
+
+    a,
+    .pgn__hyperlink,
+    .lead.info-500 {
+      display: inline-block;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-all;
+      white-space: normal;
+    }
+  }
+
+  .schedule-and-details .pgn__form-label.d-flex.justify-content-between,
+  .custom-schedule-details .pgn__form-label.d-flex.justify-content-between,
+  .datepicker-custom .pgn__form-label.d-flex.justify-content-between {
+    flex-wrap: wrap;
+    gap: var(--pgn-spacing-spacer-1, .25rem);
+    max-width: 100%;
+    min-width: 0;
+
+    > span.h6,
+    > .h6 {
+      max-width: 100%;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+  }
+
+  // (4) Course team — sub-header + "New team member" actions.
+  .course-team {
+    .sub-header,
+    .course-team-custom-sub-header {
+      flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .sub-header-actions {
+      flex-shrink: 1;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      flex-wrap: wrap;
+
+      .btn {
+        white-space: normal;
+        max-width: 100%;
+      }
+    }
+  }
+
+  @media (width <= 400px) {
+    .sub-header-actions,
+    .course-team .sub-header-actions {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+
+  // (5) / UI-62: Group configurations — CSS grid so Truncate width stays stable.
+  // TitleButton uses Truncate.Deprecated lines={1}; flex-wrap on the header made
+  // title width depend on wrap state → endless re-measure loop at ~302–340px.
+  .group-configurations {
+    overflow-x: clip;
+    max-width: 100%;
+    min-width: 0;
+
+    .configuration-card,
+    .configuration-card-content {
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    // Desktop / ≥576px: title column minmax(0,1fr), actions auto (stable widths).
+    .configuration-card-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--pgn-spacing-spacer-2, .5rem);
+      align-items: center;
+      place-content: unset;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .configuration-card-header__button {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      text-align: left;
+      padding: 0;
+
+      &:hover,
+      &:focus,
+      &:active {
+        padding: 0;
+      }
+
+      // Title takes remaining space; badges stay auto — Truncate gets a fixed share.
+      .configuration-card-header__title {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 100%;
+        text-align: left;
+      }
+
+      .pgn__hstack {
+        flex: 0 0 auto;
+      }
+    }
+
+    .configuration-card-header__title,
+    .configuration-card-header__title div,
+    .configuration-card-header__title h3,
+    .configuration-card-header h3 {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .configuration-card-header .pgn__action-row,
+    .configuration-card-header .pgn__action-row.ml-auto {
+      flex: 0 0 auto;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      gap: var(--pgn-spacing-spacer-1, .25rem);
+      max-width: 100%;
+      min-width: 0;
+      margin-left: 0;
+    }
+
+    .configuration-card-content__experiment-stack {
+      flex-wrap: wrap;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    // ≤576px: single column — title button full width; actions on next grid row.
+    // Button uses CSS grid (icon | title; badge + actions under title column) —
+    // no flex-wrap, so Truncate width stays stable (UI-62).
+    @media (width <= 575.98px) {
+      .configuration-card-header {
+        --gc-icon-col: 1.5rem;
+        --gc-title-indent: calc(var(--gc-icon-col) + var(--pgn-spacing-spacer-1, .25rem));
+        grid-template-columns: minmax(0, 1fr);
+        align-items: flex-start;
+        row-gap: var(--pgn-spacing-spacer-2, .5rem);
+      }
+
+      .configuration-card-header__button {
+        display: grid;
+        grid-template-columns: var(--gc-icon-col) minmax(0, 1fr);
+        align-items: start;
+        justify-items: start;
+        column-gap: var(--pgn-spacing-spacer-1, .25rem);
+        row-gap: var(--pgn-spacing-spacer-1, .25rem);
+        flex-wrap: nowrap;
+        width: 100%;
+        min-width: 0;
+        text-align: left;
+
+        > .btn-icon-before,
+        > .pgn__icon,
+        > svg {
+          grid-column: 1;
+          grid-row: 1;
+          margin: 0;
+          margin-right: 0;
+          margin-bottom: 0;
+          width: var(--gc-icon-col);
+          height: var(--gc-icon-col);
+          align-self: start;
+        }
+
+        .configuration-card-header__title {
+          grid-column: 2;
+          grid-row: 1;
+          flex: none;
+          width: auto;
+          min-width: 0;
+          max-width: 100%;
+          text-align: left;
+
+          h3 {
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+          }
+        }
+
+        // Same left edge as title / ID (not under the arrow).
+        .pgn__hstack,
+        [data-testid="configuration-card-header-button-usage"] {
+          grid-column: 2;
+          grid-row: 2;
+          flex: none;
+          justify-content: flex-start;
+          margin-left: 0;
+          max-width: 100%;
+        }
+
+        .configuration-card-header__badge:first-child {
+          margin-left: 0;
+        }
+      }
+
+      .configuration-card-header .pgn__action-row,
+      .configuration-card-header .pgn__action-row.ml-auto {
+        justify-content: flex-start;
+        margin-left: 0;
+        padding-inline-start: var(--gc-title-indent);
+        gap: var(--pgn-spacing-spacer-2, .5rem);
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+
+      // Glyph left edge = title text (not centered in a wide icon button).
+      .configuration-card-header .pgn__action-row > .btn-icon:first-child,
+      .configuration-card-header .pgn__action-row > .pgn__icon-button:first-child,
+      .configuration-card-header .pgn__action-row > button.btn-icon:first-of-type {
+        width: auto;
+        min-width: 2.25rem;
+        padding: 0;
+        justify-content: flex-start;
+      }
+    }
+  }
+
+  // (6) Unit page breadcrumb OL.
+  .course-unit,
+  .course-unit-container {
+    nav.d-flex.align-center.mb-2\.5,
+    nav.d-flex.align-center,
+    .sub-header-breadcrumbs {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    nav ol.p-0.m-0.d-flex,
+    nav ol.d-flex.align-center.flex-wrap,
+    .sub-header-breadcrumbs ol {
+      min-width: 0;
+      max-width: 100%;
+
+      > li {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+
+        .btn,
+        .dropdown-toggle,
+        span {
+          max-width: 100%;
+          overflow-wrap: anywhere;
+          white-space: normal;
+        }
+      }
+    }
+  }
+
+  // (7) Course updates + libraries — shrink / wrap ≤400px.
+  @media (width <= 400px) {
+    .course-updates-new-wrapper,
+    .updates-container,
+    .updates-handouts-container,
+    .updates-section,
+    .custom-libraries-container {
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      overflow-x: hidden;
+      position: relative; // contain absolute / .sr-only children
+    }
+
+    .course-updates-new-wrapper .update-card,
+    .course-updates-new-wrapper .custom-card-style,
+    .updates-container .update-card,
+    .course-updates-tabs-row,
+    .course-updates-new-update-btn,
+    .custom-libraries-container .pgn__searchfield,
+    .custom-libraries-container .pgn__searchfield-form,
+    .custom-libraries-container .libraries-header-filters-container,
+    .custom-libraries-container .library-cards-grid {
+      max-width: 100%;
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .course-updates-new-update-btn,
+    .custom-libraries-container .btn {
+      white-space: normal;
+    }
+
+    .custom-libraries-container .library-cards-grid {
+      // min(18rem, 100%) → one full-width column on phones.
+      grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+      justify-content: start;
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+
+  // (outline) Course outline — item-card-header title + status/actions ≤400px.
+  // Status badge + settings/drag (~308px) overflowed main-content at 302–360px.
+  @media (width <= 400px) {
+    .course-outline-container .item-card-header {
+      flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
+      row-gap: var(--pgn-spacing-spacer-2, .5rem);
+    }
+
+    .course-outline-container .item-card-header > .pgn__hstack {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .course-outline-container .item-card-header > .ml-auto,
+    .course-outline-container .item-card-header > .ml-auto.d-flex {
+      flex-wrap: wrap;
+      flex-shrink: 1;
+      min-width: 0;
+      max-width: 100%;
+      gap: var(--pgn-spacing-spacer-1, .25rem);
+    }
+
+    .course-outline-container .item-card-header [role="status"],
+    .course-outline-container .item-card-header .badge {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+  }
+
+  // UI-04: breadcrumb tokens (library still ships #B0B7C3 / #22223B / #6B7280;
+  // brand dark sets current/title with !important).
+  .ca-breadcrumb {
+    color: var(--pgn-color-text-muted);
+  }
+
+  .ca-breadcrumb .ca-breadcrumb-divider {
+    color: var(--pgn-color-text-muted);
+  }
+
+  .ca-breadcrumb .ca-breadcrumb-current {
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+    color: var(--pgn-color-text-muted) !important;
+  }
+
+  .ca-breadcrumb-container .ca-title,
+  .ca-title {
+    // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+    color: var(--pgn-color-text-base) !important;
+  }
+
+  // Files pagination "Previous": #707070 on #F0EEED was 4.28:1; gray-700 is
+  // darker in light and lightens in dark.
+  .files_and_uploads,
+  .files-table {
+    .pagination .previous.page-link,
+    .pagination button.previous.page-link,
+    button.previous.page-link {
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+      color: var(--pgn-color-gray-700) !important;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Authoring responsive review (2026-11-28): layout boxes flex/wrap 300–3000px.
+// Prefer rem / clamp / minmax / max-width:100% / min-width:0 over fixed px.
+// ---------------------------------------------------------------------------
+.tels-custom-authoring {
+  .main-content {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  table {
+    max-width: 100%;
+  }
+
+  .pgn__data-table-wrapper,
+  .pgn__data-table-layout-main,
+  .table-responsive {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    position: relative; // contain absolute / .sr-only children
+  }
+
+  // -------------------------------------------------------------------------
+  // Truncate + flex siblings: give Truncate a stable width (same class of bug
+  // as UI-62). Prefer grid minmax(0,1fr) / flex: 1 1 0 + min-width: 0; siblings
+  // flex: 0 0 auto. Avoid flex-wrap that changes the truncated column's width.
+  // -------------------------------------------------------------------------
+
+  // Files gallery cards (CustomGalleryCard Truncate .picture-title).
+  .files_and_uploads .files-card-header,
+  .files-table .files-card-header,
+  .gallery-card .files-card-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--pgn-spacing-spacer-1, .25rem);
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .files_and_uploads .header-truncate,
+  .files-table .header-truncate,
+  .gallery-card .header-truncate {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .files_and_uploads .picture-title,
+  .files-table .picture-title,
+  .gallery-card .picture-title {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .files_and_uploads .files-action,
+  .files-table .files-action,
+  .gallery-card .files-action {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  // Editor title header (TitleHeader Truncate.Deprecated + edit IconButton).
+  .editor-container .pgn__modal-header h2.col,
+  .pgn__modal-header h2.h3.col,
+  .pgn__modal-header h2.col.pl-0 {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 0;
+  }
+
+  .editor-container .pgn__modal-header h2 .d-flex.flex-row,
+  .pgn__modal-header h2 .d-flex.flex-row.align-items-center {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+
+    > *:first-child {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .btn-icon,
+    .pgn__icon-button {
+      flex: 0 0 auto;
+    }
+  }
+
+  // Experiment group name Truncate inside configuration card content.
+  .configuration-card-content__experiment-stack > *:first-child,
+  .configuration-card-content .pgn__truncate {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  // QA-16: the !important in this block is needed (checked in the browser: the phone layout rules override Paragon/library rules as a set).
+  @media (width <= 575.98px) {
+    .sub-header .text-nowrap,
+    .sub-header-actions .text-nowrap,
+    .sub-header-actions .btn,
+    .pgn__action-row .btn.text-nowrap,
+    .course-card-buttons .btn,
+    .course-card-buttons button {
+      white-space: normal !important;
+    }
+
+    .pgn__action-row,
+    .sub-header,
+    .sub-header-actions,
+    .course-card-buttons,
+    .btn-group:not(.dropdown) {
+      flex-wrap: wrap;
+      max-width: 100%;
+      min-width: 0;
+      gap: var(--pgn-spacing-spacer-2, .5rem);
+    }
+
+    // Card headers stack title over actions (except UI-62 grid headers above).
+    .item-card-header,
+    .pgn__card-header,
+    .files-card-header {
+      row-gap: var(--pgn-spacing-spacer-2, .5rem);
+    }
+
+    // Form fields full width.
+    .form-control,
+    .pgn__form-control-decorator-group,
+    .pgn__form-control-decorator-group .form-control,
+    .pgn__form-group,
+    .form-group,
+    select.form-control,
+    textarea.form-control {
+      max-width: 100%;
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    // Tabs scroll inside their own strip.
+    // Course updates tabs are excluded: overflow-x + nowrap on
+    // .course-updates-tabs-row fought the phone column stack and made a
+    // ~40px dual-scrollbar box (UI-63). That page sizes to content instead.
+    .nav-tabs:not(.course-updates-tabs),
+    .pgn__tabs:not(.course-updates-tabs),
+    .sequence-navigation-tabs-container,
+    [role="tablist"]:not(.course-updates-tabs) {
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      position: relative; // contain absolute / .sr-only children
+    }
+
+    // Modals / dropdowns fit the screen.
+    .pgn__modal,
+    .modal-dialog,
+    .modal-content,
+    .dropdown-menu,
+    .pgn__menu {
+      max-width: calc(100vw - 2rem);
+    }
+
+    .dropdown-menu,
+    .pgn__menu {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    // Sidebars stack under content (help / unit info already stack ≤1200px).
+    .help-sidebar,
+    .course-team-sidebar,
+    .ca-sidebar,
+    .course-unit-container .sidebar,
+    .course-outline-container .sidebar {
+      max-width: 100%;
+      width: 100%;
+      min-width: 0;
+      margin-left: 0;
+    }
+
+    // Edge inset: course pages sit in .ca-main-layout (12px / .75rem side
+    // padding — see phone polish). Zero page-container side padding so the
+    // TitanEd white card L/R edges = .ca-mobile-nav L/R edges. Studio shells
+    // (libraries / taxonomies / home) keep spacer-3 — they are not in that layout.
+    .main-content,
+    .ca-main-content,
+    .page-content {
+      box-sizing: border-box;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .ca-main-content > .container,
+    .ca-main-content > .container-fluid,
+    .ca-main-content > .container-mw-xl,
+    .ca-main-content > .container.px-1,
+    .ca-main-content > .container.px-2,
+    .ca-main-content > .container.px-3,
+    .ca-main-content > .container.px-4,
+    .ca-main-content > .container.px-5,
+    .ca-main-content > .container-fluid.px-1,
+    .ca-main-content > .container-fluid.px-2,
+    .ca-main-content > .container-fluid.px-3,
+    .ca-main-content > .container-fluid.px-4,
+    .ca-main-content > .container-fluid.px-5,
+    .ca-main-content > .container-mw-xl.px-1,
+    .ca-main-content > .container-mw-xl.px-2,
+    .ca-main-content > .container-mw-xl.px-3,
+    .ca-main-content > .container-mw-xl.px-4,
+    .ca-main-content > .container-mw-xl.px-5,
+    .ca-main-content > .container.p-4,
+    .ca-main-content > .container-fluid.p-4,
+    .ca-main-content > .container-mw-xl.p-4 {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .main-content > .container,
+    .main-content > .container-fluid,
+    .main-content > .container-mw-xl,
+    .page-content > .container,
+    .page-content > .container-fluid,
+    .page-content > .container-mw-xl,
+    .main-content > .page-content > .container,
+    .main-content > .page-content > .container-fluid,
+    .main-content > .page-content > .container-mw-xl,
+    .main-content > .container.p-4,
+    .main-content > .container-fluid.p-4,
+    .main-content > .page-content > .container.p-4,
+    .main-content > .page-content > .container-fluid.p-4,
+    .custom-libraries-container,
+    .custom-taxonomy-list-page-container,
+    .dashboard-wrapper,
+    .my-courses-page {
+      padding-left: var(--pgn-spacing-spacer-3, 1rem) !important;
+      padding-right: var(--pgn-spacing-spacer-3, 1rem) !important;
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+
+    // Nested filter bars: no extra side inset (page container already matches dropdown).
+    .filters-container {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    // Page-level Layout row: drop Bootstrap row negative margins + col gutters
+    // so the white card / main column fills the content width.
+    .ca-main-content > .container > .row,
+    .ca-main-content > .container-fluid > .row,
+    .ca-main-content > .container-mw-xl > .row,
+    .main-content > .page-content > .container > .row,
+    .main-content > .page-content > .container-fluid > .row,
+    .main-content > .page-content > .container-mw-xl > .row,
+    .group-configurations > .row,
+    .group-configurations.container-fluid > .row,
+    .course-team > .row,
+    .schedule-and-details > .row,
+    .grading > .row,
+    .advanced-settings > .row,
+    .certificates > .row {
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      max-width: 100%;
+
+      > [class*="col-"] {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+    }
+
+    // TitanEd white card wrappers stay width 100% with 1rem inner padding.
+    .group-configurations .row > div:first-child,
+    .course-outline-container article,
+    .course-team article {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 1rem;
+    }
+
+    .configuration-card,
+    .pgn__card,
+    .gallery-card {
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .configuration-card {
+      padding: var(--pgn-spacing-spacer-3, 1rem);
+    }
+
+    // Filters / toolbars: each control full content width, stacked, .5rem gap.
+    // Text may sit left/center inside the control; the control itself is 100%.
+    .pgn__data-table-actions,
+    .pgn__data-table-actions-left,
+    .pgn__data-table-actions-right,
+    .pgn__table-actions,
+    .libraries-header-filters-container,
+    .custom-taxonomy-list-page-header,
+    .custom-taxonomy-list-page-header-actions,
+    .filters-container,
+    .filters-container > .d-flex,
+    .my-courses-search-field,
+    .courses-tab-container > .d-flex,
+    .courses-tab-container > .d-flex > .d-flex,
+    .course-updates-tabs-row {
+      display: flex !important;
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+      flex-direction: column !important;
+      flex-wrap: nowrap !important;
+      align-items: stretch !important;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      gap: var(--pgn-spacing-spacer-2, .5rem) !important;
+      box-sizing: border-box;
+    }
+
+    .pgn__data-table-actions .pgn__searchfield,
+    .pgn__data-table-actions .pgn__searchfield-form,
+    .pgn__data-table-actions .dropdown,
+    .pgn__data-table-actions .dropdown > .btn,
+    .pgn__data-table-actions .form-control,
+    .pgn__data-table-actions select,
+    .pgn__data-table-actions-right .btn,
+    .pgn__data-table-actions-right .dropdown,
+    .pgn__data-table-actions-right .dropdown > .btn,
+    .pgn__table-actions > *,
+    .pgn__table-actions .btn,
+    .pgn__table-actions .dropdown,
+    .pgn__table-actions .dropdown > .btn,
+    .libraries-header-filters-container .pgn__searchfield,
+    .libraries-header-filters-container .pgn__searchfield-form,
+    .libraries-header-filters-container .dropdown,
+    .libraries-header-filters-container .dropdown > .btn,
+    .libraries-header-filters-container > *,
+    .custom-taxonomy-list-page-header-actions > *,
+    .custom-taxonomy-list-page-header-actions .btn,
+    .custom-taxonomy-list-page-header-actions .dropdown,
+    .custom-taxonomy-list-page-header-actions .dropdown > .btn,
+    .filters-container .pgn__searchfield,
+    .filters-container .pgn__searchfield-form,
+    .filters-container .dropdown,
+    .filters-container .dropdown > .btn,
+    .filters-container .form-control,
+    .filters-container select,
+    .filters-container .btn,
+    .my-courses-search-field,
+    .my-courses-search-field .pgn__searchfield,
+    .my-courses-search-field .pgn__searchfield-form,
+    .courses-tab-container > .d-flex .pgn__searchfield,
+    .courses-tab-container > .d-flex .pgn__searchfield-form,
+    .courses-tab-container > .d-flex .dropdown,
+    .courses-tab-container > .d-flex .dropdown > .btn,
+    .courses-tab-container > .d-flex > .d-flex,
+    .courses-tab-container > .d-flex > .d-flex > *,
+    .course-updates-tabs-row > *,
+    .course-updates-new-update-btn,
+    .dashboard-wrapper .pgn__searchfield,
+    .dashboard-wrapper .pgn__searchfield-form {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      box-sizing: border-box;
+    }
+
+    .libraries-header-filters-container .dropdown {
+      margin-right: 0 !important;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// UI-61 phone polish (360px): course section select, unit actions, course team,
+// header row, breadcrumb ellipsis. TitanEd / .tels-custom-authoring only.
+// ---------------------------------------------------------------------------
+.tels-custom-authoring {
+  // (1) Course section dropdown (replaces left course menu on phones).
+  // Match page-title / content side padding; select is full width.
+  @media (width <= 768px) {
+    .ca-breadcrumb-bg {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .ca-breadcrumb-container {
+      padding-left: .75rem; // match .ca-main-layout phone inset
+      padding-right: .75rem;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .ca-mobile-nav {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      align-self: stretch;
+      box-sizing: border-box;
+      margin: 0;
+      // Horizontal inset comes from .ca-main-layout (.75rem); keep vertical only.
+      padding: var(--pgn-spacing-spacer-3, 1rem) 0;
+      border-bottom: 1px solid var(--border-color, var(--pgn-color-light-400));
+    }
+
+    .ca-mobile-nav-select {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    // ROOT CAUSE (UI-61): titaned-frontend-library sets
+    // `.ca-main-layout { align-items: flex-start }`. On phone/tablet the layout
+    // is `flex-direction: column`, so MAIN.ca-main-content shrinks to content
+    // width (~259px) while .ca-mobile-nav stays ~319px. Stretch both so main
+    // and the course dropdown share the same left/right edges.
+    .ca-main-layout {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      padding-left: .75rem; // 12px shared page margin
+      padding-right: .75rem;
+    }
+
+    .ca-main-content {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      align-self: stretch;
+      box-sizing: border-box;
+    }
+  }
+
+  // (6) Breadcrumb: one line; long course name ellipsizes (title below stays).
+  // Divider was measuring ~40px wide (slash left-aligned) with .5rem margins —
+  // force width/min-width/flex-basis auto so only .5rem gaps around '/'.
+  .ca-breadcrumb {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    max-width: 100%;
+    gap: 0;
+  }
+
+  .ca-breadcrumb .ca-breadcrumb-icon,
+  .ca-breadcrumb .ca-breadcrumb-link {
+    display: inline-flex;
+    align-items: center;
+    flex-grow: 0;
+    flex-shrink: 0;
+    flex-basis: auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ca-breadcrumb .ca-breadcrumb-divider {
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+    flex-basis: auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 .5rem !important;
+    padding: 0 !important;
+    text-align: center !important;
+  }
+
+  .ca-breadcrumb .ca-breadcrumb-current {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ca-breadcrumb .ca-breadcrumb-icon .custom-icon {
+    margin-inline-end: .25rem;
+  }
+
+  // (3) Unit page — action buttons wrap instead of a sideways scroll strip;
+  // sequence prev / "N of M" / next share one height.
+  @media (width <= 575.98px) {
+    .course-unit-container .header-navigations,
+    .course-unit .header-navigations,
+    .course-unit-container .sub-header-actions .header-navigations {
+      flex-shrink: 1;
+      max-width: 100%;
+      min-width: 0;
+      width: 100%;
+      margin-left: 0;
+      overflow-x: visible;
+    }
+
+    .course-unit-container .header-navigations .pgn__hstack,
+    .course-unit .header-navigations .pgn__hstack,
+    .course-unit-container .header-navigations .btn-group,
+    .course-unit .header-navigations .btn-group {
+      flex-wrap: wrap;
+      max-width: 100%;
+      min-width: 0;
+      width: 100%;
+      gap: var(--pgn-spacing-spacer-2, .5rem);
+      overflow-x: visible;
+    }
+
+    .course-unit-container .header-navigations .btn,
+    .course-unit .header-navigations .btn {
+      flex: 0 1 auto;
+      width: auto;
+      max-width: 100%;
+      white-space: normal;
+    }
+
+    .sequence-navigation {
+      align-items: stretch;
+
+      .sequence-navigation-prev-btn,
+      .sequence-navigation-next-btn,
+      .sequence-navigation-tabs-action-btn,
+      .btn.sequence-navigation-prev-btn,
+      .btn.sequence-navigation-next-btn {
+        min-height: 2.75rem;
+        height: auto;
+        padding-top: var(--pgn-spacing-spacer-2, .5rem);
+        padding-bottom: var(--pgn-spacing-spacer-2, .5rem);
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+
+  // (4) Course team — "New team member" left-aligned with the title.
+  // No TitanEd rule uses display:none / opacity:0 on .course-team-member;
+  // tall empty-looking col-9 was article { height: 100% } stretch beside the
+  // help column. If the DOM has no .course-team-member nodes, the list is empty.
+  .course-team {
+    article {
+      height: auto;
+      min-height: 0;
+    }
+
+    .members-container {
+      width: 100%;
+      min-width: 0;
+      opacity: 1;
+      visibility: visible;
+      max-height: none;
+      overflow: visible;
+    }
+
+    .course-team-member {
+      opacity: 1;
+      visibility: visible;
+      max-height: none;
+    }
+  }
+
+  @media (width <= 575.98px) {
+    .course-team {
+      .course-team-custom-sub-header {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        height: auto;
+        gap: var(--pgn-spacing-spacer-2, .5rem);
+        width: 100%;
+      }
+
+      .course-team-custom-sub-header > .border-bottom,
+      .course-team-custom-sub-header > div {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+      }
+
+      .course-team-custom-sub-header .sub-header {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+        justify-content: flex-start;
+      }
+
+      .course-team-custom-sub-header .sub-header-actions,
+      .course-team-custom-sub-header .pgn__action-row,
+      .pgn__action-row.sub-header-actions {
+        margin-left: 0;
+        margin-right: 0;
+        margin-top: 0;
+        padding-left: 0;
+        padding-right: 0;
+        width: 100%;
+        max-width: 100%;
+        justify-content: flex-start;
+      }
+
+      .course-team-member {
+        flex-wrap: wrap;
+        gap: var(--pgn-spacing-spacer-2, .5rem);
+        padding: var(--pgn-spacing-spacer-3, 1rem);
+
+        .member-hint {
+          width: 100% !important;
+          margin-right: 0 !important;
+        }
+
+        .member-actions {
+          width: 100%;
+          justify-content: flex-start;
+        }
+      }
+    }
+  }
+
+  // (5) Header — right group is a flex row with .25rem gap; every icon button
+  // is flex: 0 0 auto at 2.25rem so theme / avatar never overlap. If space is
+  // tight, hide username + more-menu label — never overlap. One row to 340px.
+  // QA-16: the !important in this block is needed (checked in the browser: the mobile header overrides the shared header library as a set).
+  @media (width <= 767.98px) {
+    .header-container .navbarContainer {
+      flex-wrap: nowrap !important;
+      align-items: center;
+      column-gap: .25rem;
+      row-gap: .25rem;
+      height: auto;
+      min-height: 4.5rem;
+      padding-right: .25rem;
+
+      > .d-flex:first-child {
+        flex: 0 0 auto;
+        min-width: 0;
+        gap: .25rem;
+      }
+
+      > .d-flex.ml-auto,
+      > .d-flex.justify-content-between,
+      > .order-lg-3 {
+        display: flex !important;
+        flex-direction: row;
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 100%;
+        justify-content: flex-end !important;
+        align-items: center;
+        flex-wrap: nowrap !important;
+        gap: .25rem !important;
+      }
+
+      .navbar-brand {
+        max-width: 4.5rem; // shrink so logo ↔ icon group keeps ≥.5rem gap
+        margin-right: .5rem;
+        margin-inline-end: .5rem;
+        padding-inline: 0;
+        flex-shrink: 1;
+        min-width: 0;
+      }
+
+      .navbar-brand img {
+        max-width: 4.5rem;
+        max-height: 2.25rem;
+        width: auto;
+        height: auto;
+      }
+
+      .navbar-buttons,
+      .tels-header-extras,
+      .usermenu-dropdown,
+      .usermenu-dropdown-mobile {
+        display: inline-flex !important;
+        flex-direction: row;
+        flex-wrap: nowrap !important;
+        align-items: center;
+        gap: .25rem !important;
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        min-width: 0;
+        margin: 0 !important;
+      }
+
+      .usermenu-dropdown-mobile.ml-2,
+      .usermenu-dropdown-mobile.ms-2 {
+        margin-left: 0 !important;
+        margin-inline-start: 0 !important;
+      }
+
+      .icon-curved-square,
+      .tels-header-extras > *,
+      .navbar-buttons > .btn-icon,
+      .navbar-buttons > .dropdown,
+      .usermenu-dropdown > .dropdown,
+      .usermenu-dropdown-mobile > .dropdown {
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+        margin: 0 !important;
+      }
+
+      .toggle-sidebar-icon .btn-icon,
+      .navbar-buttons .btn-icon,
+      .tels-header-extras .btn-icon,
+      .tels-theme-toggle.btn-icon,
+      .icon-curved-square .btn-icon,
+      .usermenu-dropdown-mobile .btn-icon,
+      .btn-icon {
+        flex: 0 0 2.25rem !important;
+        width: 2.25rem !important;
+        height: 2.25rem !important;
+        min-width: 2.25rem !important;
+        max-width: 2.25rem;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .icon-curved-square .btn-icon.btn-icon-primary {
+        margin-right: 0 !important;
+      }
+
+      // Prefer icons over labels when the right group is tight (~360–375px).
+      #user-dropdown-menu {
+        font-size: 0 !important;
+        line-height: 0;
+        padding: .25rem !important;
+        margin: 0 !important;
+        margin-inline: 0 !important;
+        flex: 0 0 auto !important;
+        max-width: none;
+        overflow: visible;
+
+        > img,
+        > .pgn__avatar {
+          font-size: 1rem;
+          line-height: normal;
+          width: 1.75rem !important;
+          height: 1.75rem !important;
+          max-width: 1.75rem;
+          max-height: 1.75rem;
+          margin: 0 !important;
+        }
+      }
+
+      .usermenu-dropdown .dropdown,
+      .usermenu-dropdown-mobile .dropdown,
+      .usermenu-dropdown .btn,
+      .usermenu-dropdown-mobile .btn,
+      #user-dropdown-menu.btn,
+      #user-dropdown-menu.dropdown-toggle {
+        margin: 0 !important;
+        margin-inline: 0 !important;
+      }
+
+      // More-menu trigger: icon only (hide any visible label text).
+      .navbar-buttons > .btn-icon {
+        font-size: 0 !important;
+
+        .btn-icon__icon,
+        .pgn__icon,
+        svg {
+          font-size: 1.25rem;
+        }
+      }
+    }
+  }
+
+  // Below 340px only: allow a second row, left-aligned under the logo row.
+  @media (width <= 339.98px) {
+    .header-container .navbarContainer {
+      flex-wrap: wrap !important;
+
+      > .d-flex.ml-auto,
+      > .d-flex.justify-content-between,
+      > .order-lg-3 {
+        flex: 1 1 100%;
+        width: 100%;
+        justify-content: flex-start !important;
+        padding-inline-start: 0;
+      }
+    }
+  }
+
+  // Generic phone rule: card / section bodies with left-aligned copy should not
+  // center lone action rows / toggles / badges. Empty states, upload dropzones,
+  // and pagers stay centered (excluded below).
+  @media (width <= 575.98px) {
+    .setting-items article,
+    .pgn__card > .pgn__card-section,
+    .pgn__card > .pgn__card-body,
+    .configuration-card,
+    .tels-course-details__card,
+    .updates-section {
+      > .d-flex.justify-content-center:not(.pgn__pagination),
+      > .justify-content-center:not(.pgn__pagination),
+      > .pgn__action-row.justify-content-center {
+        justify-content: flex-start !important;
+      }
+
+      > .btn.mx-auto,
+      > .pgn__action-row.mx-auto {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+    }
+
+    // Course updates: when the tabs row stacks, keep left edge with the text.
+    .course-updates-new-wrapper .align-items-center.d-flex {
+      align-items: flex-start;
+    }
+
+    // ----- UI-61 phone follow-up (360px verified) -----
+
+    // (3) Files gallery: one full-width card per row; kill Bootstrap row
+    // negative margins; checkbox inside the card (top-left), not its own line.
+    .files_and_uploads .pgn__data-table-card-view .pgn__card-grid > .row,
+    .files-table .pgn__data-table-card-view .pgn__card-grid > .row,
+    .files_and_uploads .pgn__card-grid > .row,
+    .files-table .pgn__card-grid > .row {
+      display: flex;
+      flex-wrap: wrap;
+      margin-left: 0;
+      margin-right: 0;
+      width: 100%;
+      max-width: 100%;
+      gap: var(--pgn-spacing-spacer-3, 1rem) 0;
+
+      > .pgn__card-grid__card-item,
+      > [class*="col-"] {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        box-sizing: border-box;
+      }
+    }
+
+    .files_and_uploads .ted-card,
+    .files-table .ted-card,
+    .gallery-card.ted-card {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .files_and_uploads .pgn__data-table__selectable-card.selection-left,
+    .files-table .pgn__data-table__selectable-card.selection-left,
+    .files_and_uploads .pgn__data-table__selectable-card,
+    .files-table .pgn__data-table__selectable-card {
+      position: relative;
+      flex-direction: row;
+      width: 100%;
+      max-width: 100%;
+
+      > .pgn__card,
+      > .gallery-card,
+      > .ted-card {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      > .pgn__data-table__controlled-select {
+        position: absolute;
+        top: .5rem;
+        left: .5rem;
+        z-index: 2;
+        padding: 0;
+        margin: 0;
+      }
+    }
+
+    // (4) Libraries: full-width cards aligned with search + buttons; search
+    // reaches the same right edge as the full-width buttons below it.
+    // SearchField ships `mr-4` (~1.5rem) — kill it on phones so width 100%
+    // matches the New library / filter buttons.
+    .custom-libraries-container {
+      .libraries-tab-container > .d-flex {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 100%;
+        gap: var(--pgn-spacing-spacer-2, .5rem);
+      }
+
+      .libraries-header-filters-container,
+      .libraries-header-filters-container > .d-flex,
+      .libraries-header-filters-container .d-flex {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        gap: var(--pgn-spacing-spacer-2, .5rem);
+      }
+
+      .libraries-header-filters-container .pgn__searchfield,
+      .libraries-header-filters-container .pgn__searchfield.mr-4,
+      .libraries-header-filters-container .pgn__searchfield-form,
+      .libraries-header-filters-container .pgn__searchfield_wrapper,
+      .libraries-header-filters-container .form-control,
+      .libraries-header-filters-container .dropdown,
+      .libraries-header-filters-container .dropdown > .btn,
+      .libraries-header-filters-container > .btn {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        margin-left: 0;
+        margin-right: 0;
+        box-sizing: border-box;
+      }
+
+      .library-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+        gap: var(--pgn-spacing-spacer-3, 1rem);
+        justify-content: start;
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .library-cards-grid > a,
+      .library-card-container {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        box-sizing: border-box;
+      }
+    }
+
+    // (Files phone): thumbnail fills the card; name/meta below; kebab top-right;
+    // checkbox already absolute top-left on the selectable card.
+    .files_and_uploads .gallery-card.ted-card,
+    .files-table .gallery-card.ted-card,
+    .gallery-card.ted-card {
+      .files-card-section {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+      }
+
+      .files-card-header {
+        order: 2;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
+        margin-top: var(--pgn-spacing-spacer-2, .5rem);
+      }
+
+      .files-card-header .header-truncate {
+        margin-left: 0;
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .files-card-header .files-action {
+        position: absolute;
+        top: .5rem;
+        right: .5rem;
+        z-index: 3;
+        margin: 0;
+      }
+
+      // Thumbnail row (sibling of .files-card-header).
+      .files-card-section > .row {
+        order: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        aspect-ratio: 16 / 9;
+        box-sizing: border-box;
+        overflow: hidden;
+
+        > .row,
+        > div {
+          width: 100%;
+          max-width: 100%;
+          height: 100%;
+          margin: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          aspect-ratio: 16 / 9;
+          box-sizing: border-box;
+        }
+
+        img,
+        .img-fluid,
+        .pgn__image {
+          width: 100%;
+          height: 100%;
+          max-width: 100%;
+          max-height: 100%;
+          object-fit: contain;
+          aspect-ratio: 16 / 9;
+          box-sizing: border-box;
+        }
+
+        // Empty / icon placeholder (inline 180×118 from CustomGalleryCard).
+        .border.rounded {
+          width: 100%;
+          height: 100%;
+          max-width: 100%;
+          max-height: 100%;
+          aspect-ratio: 16 / 9;
+          box-sizing: border-box;
+        }
+      }
+    }
+
+    // (5) Taxonomies: "All taxonomies" SelectMenu toggle full width (same as
+    // "Download template"), text may sit left/center inside the control.
+    .custom-taxonomy-list-page-header-actions {
+      .pgn__menu-select,
+      .taxonomy-orgs-filter-selector,
+      .pgn__menu-select > .btn,
+      .taxonomy-orgs-filter-selector > .btn,
+      .pgn__menu-select .btn.btn-tertiary,
+      .taxonomy-orgs-filter-selector .btn.btn-tertiary {
+        display: flex;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        justify-content: flex-start;
+        margin-left: 0;
+        margin-right: 0;
+      }
+    }
+  }
+}
+
+// Beat Paragon utilities for unit action strip + header nowrap + phone
+// content-width / filter stack / card-action glyph alignment at ≤576px.
+@layer paragon {
+  // QA-16: the !important in this block is needed (checked in the browser: the phone layout rules override Paragon/library rules as a set).
+  @media (width <= 575.98px) {
+    body.tels-custom-authoring {
+      .course-unit-container .header-navigations.ml-auto,
+      .course-unit-container .header-navigations.flex-shrink-0,
+      .course-unit .header-navigations.ml-auto,
+      .course-unit .header-navigations.flex-shrink-0 {
+        // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+        flex-shrink: 1 !important;
+        margin-left: 0 !important;
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .course-unit-container .header-navigations .pgn__hstack,
+      .course-unit-container .header-navigations .btn-group,
+      .course-unit .header-navigations .pgn__hstack,
+      .course-unit .header-navigations .btn-group {
+        flex-wrap: wrap !important;
+        overflow-x: visible !important;
+      }
+
+      // Course pages: layout already has .75rem side padding — zero container
+      // side padding so card edges = .ca-mobile-nav edges. Studio shells keep inset.
+      .ca-main-content > .container,
+      .ca-main-content > .container-fluid,
+      .ca-main-content > .container-mw-xl,
+      .ca-main-content > .container.px-4,
+      .ca-main-content > .container-fluid.px-4,
+      .ca-main-content > .container-mw-xl.px-4,
+      .ca-main-content > .container.p-4,
+      .ca-main-content > .container-fluid.p-4,
+      .ca-main-content > .container-mw-xl.p-4 {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+
+      .main-content > .page-content > .container,
+      .main-content > .page-content > .container-fluid,
+      .main-content > .page-content > .container-mw-xl,
+      .main-content > .page-content > .container.px-4,
+      .main-content > .page-content > .container-fluid.px-4,
+      .main-content > .page-content > .container.p-4,
+      .main-content > .page-content > .container-fluid.p-4 {
+        // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+        padding-left: var(--pgn-spacing-spacer-3, 1rem) !important;
+        // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+        padding-right: var(--pgn-spacing-spacer-3, 1rem) !important;
+      }
+
+      .ca-main-content > .container > .row,
+      .ca-main-content > .container-fluid > .row,
+      .ca-main-content > .container-mw-xl > .row,
+      .group-configurations > .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+
+        > [class*="col-"] {
+          padding-left: 0 !important;
+          padding-right: 0 !important;
+        }
+      }
+
+      .configuration-card-header .pgn__action-row > .btn-icon:first-child,
+      .configuration-card-header .pgn__action-row > .pgn__icon-button:first-child,
+      .configuration-card-header .pgn__action-row > button.btn-icon:first-of-type {
+        width: auto !important;
+        min-width: 2.25rem !important;
+        padding: 0 !important;
+        justify-content: flex-start !important;
+      }
+
+      .pgn__data-table-actions,
+      .pgn__data-table-actions-right,
+      .pgn__table-actions,
+      .libraries-header-filters-container,
+      .filters-container,
+      .filters-container > .d-flex,
+      .courses-tab-container > .d-flex {
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: var(--pgn-spacing-spacer-2, .5rem) !important;
+      }
+
+      .pgn__data-table-actions .dropdown > .btn,
+      .pgn__data-table-actions-right .btn,
+      .pgn__data-table-actions-right .dropdown > .btn,
+      .pgn__table-actions .btn,
+      .libraries-header-filters-container .dropdown > .btn,
+      .libraries-header-filters-container .pgn__searchfield,
+      .filters-container .pgn__searchfield,
+      .filters-container .btn,
+      .filters-container .dropdown > .btn,
+      .courses-tab-container > .d-flex .pgn__searchfield,
+      .courses-tab-container > .d-flex .dropdown > .btn {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+
+      .custom-taxonomy-list-page-header-actions .pgn__menu-select,
+      .custom-taxonomy-list-page-header-actions .taxonomy-orgs-filter-selector,
+      .custom-taxonomy-list-page-header-actions .pgn__menu-select > .btn,
+      .custom-taxonomy-list-page-header-actions .taxonomy-orgs-filter-selector > .btn {
+        width: 100% !important;
+        max-width: 100% !important;
+        display: flex !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+
+      .files_and_uploads .pgn__data-table__selectable-card,
+      .files-table .pgn__data-table__selectable-card {
+        position: relative !important;
+        flex-direction: row !important;
+
+        > .pgn__data-table__controlled-select {
+          position: absolute !important;
+          top: .5rem !important;
+          left: .5rem !important;
+          z-index: 2;
+          padding: 0 !important;
+        }
+      }
+
+      .files_and_uploads .ted-card,
+      .files-table .ted-card {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      .custom-libraries-container .library-cards-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)) !important;
+        justify-content: start !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+
+      .custom-libraries-container .library-cards-grid > a,
+      .custom-libraries-container .library-card-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+      }
+    }
+  }
+
+  // QA-16: the !important in this block is needed (checked in the browser: the mobile header overrides the shared header library as a set).
+  @media (width <= 767.98px) {
+    body.tels-custom-authoring .ca-main-layout {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      padding-left: .75rem !important;
+      padding-right: .75rem !important;
+      box-sizing: border-box !important;
+    }
+
+    body.tels-custom-authoring .ca-main-content {
+      width: 100% !important;
+      max-width: 100% !important;
+      align-self: stretch !important;
+      min-width: 0 !important;
+    }
+
+    body.tels-custom-authoring .header-container .navbarContainer {
+      flex-wrap: nowrap !important;
+    }
+
+    body.tels-custom-authoring .header-container .navbarContainer > .order-lg-3.d-flex,
+    body.tels-custom-authoring .header-container .navbarContainer > .d-flex.ml-auto,
+    body.tels-custom-authoring .header-container .navbarContainer > .d-flex.justify-content-between {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      gap: .25rem !important;
+      justify-content: flex-end !important;
+    }
+
+    body.tels-custom-authoring .header-container .navbarContainer {
+      .navbar-buttons,
+      .tels-header-extras,
+      .usermenu-dropdown,
+      .usermenu-dropdown-mobile {
+        display: inline-flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: .25rem !important;
+        flex: 0 0 auto !important;
+        flex-shrink: 0 !important;
+      }
+
+      .toggle-sidebar-icon .btn-icon,
+      .navbar-buttons .btn-icon,
+      .tels-header-extras .btn-icon,
+      .tels-theme-toggle.btn-icon,
+      .icon-curved-square .btn-icon,
+      .btn-icon {
+        flex: 0 0 2.25rem !important;
+        width: 2.25rem !important;
+        height: 2.25rem !important;
+        min-width: 2.25rem !important;
+        margin: 0 !important;
+      }
+
+      #user-dropdown-menu {
+        font-size: 0 !important;
+        margin: 0 !important;
+        flex: 0 0 auto !important;
+      }
+
+      .navbar-brand {
+        max-width: 4.5rem !important;
+        margin-right: .5rem !important;
+        margin-inline-end: .5rem !important;
+        flex-shrink: 1 !important;
+        min-width: 0 !important;
+      }
+
+      .navbar-brand img {
+        max-width: 4.5rem !important;
+        max-height: 2.25rem !important;
+      }
+    }
+  }
+
+  @media (width <= 339.98px) {
+    body.tels-custom-authoring .header-container .navbarContainer {
+      flex-wrap: wrap !important;
+    }
+
+    body.tels-custom-authoring .header-container .navbarContainer > .order-lg-3.d-flex,
+    body.tels-custom-authoring .header-container .navbarContainer > .d-flex.ml-auto {
+      flex-wrap: wrap !important;
+      justify-content: flex-start !important;
+      width: 100% !important;
+    }
+  }
+
+  // Libraries phone: beat Paragon `.mr-4` on SearchField (~1.5rem short of edge).
+  @media (width <= 575.98px) {
+    body.tels-custom-authoring .custom-libraries-container .pgn__searchfield.mr-4,
+    body.tels-custom-authoring .custom-libraries-container .libraries-header-filters-container .pgn__searchfield {
+      margin-right: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+  }
+
+  // Unit page actions: when the row wraps under the title (laptop ≤1439),
+  // left-align (ml-auto was keeping Unit Info / Add / Preview / View live
+  // right-aligned on its own row). Wide desktop keeps title left / actions right.
+  @media (width <= 1439.98px) {
+    body.tels-custom-authoring {
+      .course-unit-container .sub-header,
+      .course-unit .sub-header {
+        justify-content: flex-start;
+        gap: var(--pgn-spacing-spacer-2, .5rem);
+      }
+
+      .course-unit-container .sub-header-actions,
+      .course-unit-container .sub-header-actions.ml-auto,
+      .course-unit-container .sub-header-actions.flex-shrink-0,
+      .course-unit .sub-header-actions,
+      .course-unit .sub-header-actions.ml-auto,
+      .course-unit .sub-header-actions.flex-shrink-0,
+      .course-unit-container .header-navigations,
+      .course-unit-container .header-navigations.ml-auto,
+      .course-unit-container .header-navigations.flex-shrink-0,
+      .course-unit .header-navigations,
+      .course-unit .header-navigations.ml-auto,
+      .course-unit .header-navigations.flex-shrink-0 {
+        margin-left: 0;
+        margin-inline-start: 0;
+        margin-right: 0;
+        width: 100%;
+        max-width: 100%;
+        // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+        justify-content: flex-start !important;
+        gap: var(--pgn-spacing-spacer-2, .5rem);
+        flex-wrap: wrap;
+      }
+
+      .course-unit-container .header-navigations .pgn__hstack,
+      .course-unit .header-navigations .pgn__hstack,
+      .course-unit-container .header-navigations .btn-group,
+      .course-unit .header-navigations .btn-group {
+        justify-content: flex-start;
+        gap: var(--pgn-spacing-spacer-2, .5rem);
+        flex-wrap: wrap;
+      }
+    }
+  }
+
+  @media (width >= 1440px) {
+    body.tels-custom-authoring {
+      .course-unit-container .sub-header,
+      .course-unit .sub-header {
+        justify-content: space-between;
+        flex-wrap: nowrap;
+      }
+
+      .course-unit-container .sub-header-actions,
+      .course-unit .sub-header-actions,
+      .course-unit-container .header-navigations,
+      .course-unit .header-navigations {
+        margin-left: auto;
+        margin-inline-start: auto;
+        width: auto;
+        max-width: none;
+        justify-content: flex-end;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// UI-61 follow-up (screenshot pass): Schedule & details tablet page edges;
+// breadcrumb / unit / libraries / files covered above + @layer.
+// ---------------------------------------------------------------------------
+
+// Beat Paragon / titaned-frontend-library if they pin breadcrumb item widths
+// (measured: divider ~40px, icon ~105px vs ~85px content).
+@layer paragon {
+  body.tels-custom-authoring {
+    .ca-breadcrumb .ca-breadcrumb-icon,
+    .ca-breadcrumb .ca-breadcrumb-link {
+      display: inline-flex;
+      align-items: center;
+      flex-grow: 0;
+      flex-shrink: 0;
+      flex-basis: auto;
+      width: auto;
+      min-width: 0;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .ca-breadcrumb .ca-breadcrumb-divider {
+      flex-grow: 0 !important;
+      flex-shrink: 0 !important;
+      flex-basis: auto !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      margin: 0 .5rem !important;
+      padding: 0 !important;
+      text-align: center !important;
+    }
+  }
+}
+
+.tels-custom-authoring {
+  // Schedule & details at tablet single-column (≤991, incl. 768): page content
+  // had spacer-4 (~1.5rem) side padding while .ca-mobile-nav / dropdown sat on
+  // the .ca-main-layout inset — ~20px further right. Zero page padding so
+  // title / intro / pills / cards share the dropdown L/R edges (R3).
+  @media (width <= 991.98px) {
+    .tels-course-details {
+      // Beat CustomScheduleAndDetails.scss spacer-4 / phone spacer-3 inset.
+      padding-left: 0;
+      padding-right: 0;
+      padding-inline: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .tels-course-details__nav {
+      margin-inline: 0;
+      padding-inline: 0;
+      max-width: 100%;
+    }
+
+    .tels-course-details__header,
+    .tels-course-details__layout,
+    .tels-course-details__main,
+    .tels-course-details__aside,
+    .tels-course-details__card {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Screenshot follow-up (2026-11-30): course updates tabs / mobile nav dark /
+// outline actions align / update images. TitanEd / .tels-custom-authoring only.
+// ---------------------------------------------------------------------------
+.tels-custom-authoring {
+  // UI-63: Course updates tabs — no inner scrollbars; size to content; wrap;
+  // More... menu fits the viewport; no light box in dark mode.
+  .course-updates-tabs-row,
+  .course-updates-tabs-grow,
+  .course-updates-tabs-grow > div,
+  .course-updates-new-wrapper .nav-tabs,
+  .course-updates-tabs.nav-tabs,
+  .course-updates-tabs.pgn__tabs,
+  .course-updates-tabs[role="tablist"] {
+    overflow: visible !important;
+    overflow-x: visible !important;
+    overflow-y: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .course-updates-tabs-row,
+  .course-updates-tabs.nav-tabs,
+  .course-updates-tabs.pgn__tabs,
+  .course-updates-tabs[role="tablist"] {
+    flex-wrap: wrap !important;
+  }
+
+  .course-updates-new-wrapper .nav-tabs .nav-link,
+  .course-updates-tabs .nav-link {
+    background-color: var(--pgn-color-bg-base, var(--bg-surface));
+    color: var(--pgn-color-text-base);
+  }
+
+  .course-updates-new-wrapper .nav-tabs .nav-link.active,
+  .course-updates-new-wrapper .nav-tabs .nav-link:focus,
+  .course-updates-tabs .nav-link.active,
+  .course-updates-tabs .nav-link:focus {
+    background-color: var(--primary-light, var(--pgn-color-primary-light)) !important;
+    color: var(--pgn-color-text-base) !important;
+  }
+
+  // More... overflow menu: stay on screen; theme tokens (no white panel in dark).
+  .course-updates-tabs .dropdown-menu,
+  .course-updates-tabs .pgn__tab_more .dropdown-menu,
+  .course-updates-tabs-grow .dropdown-menu {
+    max-width: calc(100vw - 2rem);
+    max-height: min(70vh, 24rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    background-color: var(--pgn-color-popover-bg, var(--pgn-color-bg-base));
+    color: var(--pgn-color-text-base);
+    border-color: var(--border-color, var(--pgn-color-light-400));
+  }
+
+  .course-updates-tabs .dropdown-menu .dropdown-item,
+  .course-updates-tabs .pgn__tabs__dropdown-item {
+    color: var(--pgn-color-text-base);
+    white-space: normal;
+  }
+
+  .course-updates-tabs .pgn__tab_more .dropdown-toggle,
+  .course-updates-tabs .pgn__tab_more .nav-link {
+    background-color: var(--pgn-color-bg-base, var(--bg-surface));
+    color: var(--pgn-color-text-base);
+  }
+
+  @media (width <= 575.98px) {
+    .course-updates-tabs-row,
+    .course-updates-tabs-grow,
+    .course-updates-tabs-grow > div,
+    .course-updates-new-wrapper .nav-tabs,
+    .course-updates-tabs.nav-tabs,
+    .course-updates-tabs.pgn__tabs {
+      overflow: visible;
+      height: auto;
+      max-height: none;
+      background-color: transparent;
+    }
+
+    .course-updates-tabs.nav-tabs,
+    .course-updates-tabs.pgn__tabs,
+    .course-updates-tabs[role="tablist"] {
+      flex-wrap: wrap !important;
+      width: 100%;
+      max-width: 100%;
+      gap: .5rem;
+      row-gap: .5rem;
+    }
+
+    // More... overflow toggle on its own line: flush with tabs (no ~20px indent);
+    // padding-left matches Updates tab text start (.nav-link 1.5rem).
+    .course-updates-tabs .pgn__tab_more,
+    .course-updates-tabs .pgn__tab_more.nav-link,
+    .course-updates-new-wrapper .nav-tabs .pgn__tab_more,
+    .course-updates-new-wrapper .nav-tabs .pgn__tab_more.nav-link {
+      margin-left: 0;
+      margin-inline-start: 0;
+      padding-left: 1.5rem;
+      padding-inline-start: 1.5rem;
+    }
+
+    .course-updates-tabs .pgn__tab_more .dropdown,
+    .course-updates-tabs .pgn__tab_more .dropdown-toggle,
+    .course-updates-tabs .pgn__tab_more .nav-link,
+    .course-updates-new-wrapper .nav-tabs .pgn__tab_more .dropdown-toggle {
+      margin-left: 0;
+      margin-inline-start: 0;
+    }
+  }
+
+  // UI-64: Course section dropdown follows theme (no white select in dark).
+  .ca-mobile-nav-select {
+    background-color: var(--pgn-color-form-input-bg-base, var(--pgn-color-bg-base));
+    color: var(--pgn-color-text-base);
+    border: 1px solid var(--pgn-color-form-input-border, var(--border-color, var(--pgn-color-light-400)));
+    border-radius: var(--pgn-size-form-input-border-radius, .375rem);
+  }
+
+  .ca-mobile-nav-select:focus {
+    color: var(--pgn-color-text-base);
+    background-color: var(--pgn-color-form-input-bg-base, var(--pgn-color-bg-base));
+    border-color: var(--pgn-color-input-focus, var(--pgn-color-primary-base));
+    outline: 0;
+  }
+
+  .ca-mobile-nav-select option {
+    background-color: var(--pgn-color-bg-base);
+    color: var(--pgn-color-text-base);
+  }
+
+  // UI-111: titaned-frontend-library sets '.ca-mobile-nav-select { appearance: none }' outside any layer,
+  // which beats the '@layer paragon' base-select rule below. Opt this select back in.
+  @supports (appearance: base-select) {
+    .ca-mobile-nav-select {
+      appearance: base-select;
+    }
+
+    // It already draws its own background-image chevron: hide the second (base-select) icon.
+    .ca-mobile-nav-select::picker-icon {
+      display: none;
+    }
+
+    // The UI-64 '.ca-mobile-nav-select option' colours above are unlayered and hide the
+    // layered brand hover / checked colours: repeat them here for this select.
+    .ca-mobile-nav-select option:hover,
+    .ca-mobile-nav-select option:focus-visible {
+      background-color: var(--pgn-color-primary-100, var(--pgn-color-light-200));
+    }
+
+    .ca-mobile-nav-select option:checked {
+      background-color: var(--pgn-color-primary-base);
+      color: var(--pgn-color-btn-text-primary, var(--pgn-color-white));
+      font-weight: 600;
+    }
+  }
+
+  // UI-65: Course outline action buttons (Course info / Reindex / Add / View live)
+  // share the same right edge as Collapse all and the status bar (~25px short).
+  .course-outline-container {
+    .outline-status-bar {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .sub-header {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    // Drop the card-bleed margin/padding that inset the actions past the
+    // status bar / Collapse all right edge (was ~1rem+ short at 1440px).
+    .sub-header .sub-header-actions,
+    .sub-header .sub-header-actions.ml-auto,
+    .pgn__action-row.sub-header-actions {
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+      margin-left: 0 !important;
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
+      margin-right: 0 !important;
+      padding-right: 0;
+      padding-left: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+      justify-content: flex-end;
+    }
+
+    article > div > .pgn__action-row:has(#expand-collapse-all-button) {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      justify-content: flex-end;
+      padding-right: 0;
+      margin-right: 0;
+    }
+  }
+
+  // UI-66: Update images max-width 100%; broken imgs no layout jump.
+  // Missing src is content data — leave it; only constrain layout.
+  .course-update .card-content,
+  .course-update [data-testid="course-update-content"],
+  .updates-container .update-card,
+  .updates-section .course-update,
+  .course-updates-new-wrapper .update-card,
+  .course-updates-new-wrapper .custom-card-style {
+    img {
+      display: block;
+      max-width: 100% !important;
+      width: auto;
+      height: auto !important;
+      float: none !important;
+    }
+  }
+}
+
+@layer paragon {
+  /* ---------------------------------------------------------------- UI-111-authoring: customizable select
+   *
+   * Chrome/Edge 135+: the open option list uses brand colours. Firefox/Safari keep the
+   * native OS picker (cannot be styled). The closed control keeps its existing border,
+   * radius, padding, height and font — only appearance opts into base-select.
+   */
+  @supports (appearance: base-select) {
+    .tels-custom-authoring select {
+      appearance: base-select;
+      font-style: normal;
+    }
+
+    .tels-custom-authoring select::picker(select) {
+      appearance: base-select;
+      border: 1px solid var(--pgn-color-border, var(--pgn-color-light-400));
+      border-radius: .5rem;
+      background: var(--pgn-color-bg-base);
+      padding: .25rem;
+      box-shadow: var(--pgn-elevation-box-shadow-down-2);
+      max-height: 50vh;
+    }
+
+    .tels-custom-authoring select option {
+      padding: .5rem .75rem;
+      border-radius: .375rem;
+      color: var(--pgn-color-text-base);
+      font-style: normal;
+    }
+
+    .tels-custom-authoring select option:hover,
+    .tels-custom-authoring select option:focus-visible {
+      background: var(--pgn-color-primary-100, var(--pgn-color-light-200));
+    }
+
+    .tels-custom-authoring select option:checked {
+      background: var(--pgn-color-primary-base);
+      color: var(--pgn-color-btn-text-primary, var(--pgn-color-white));
+      font-weight: 600;
+    }
+
+    .tels-custom-authoring select option::checkmark {
+      display: none;
+    }
+
+    /* Paragon/Bootstrap paint the chevron via background-image — hide the UA picker-icon. */
+    .tels-custom-authoring select.form-control::picker-icon,
+    .tels-custom-authoring select.custom-select::picker-icon,
+    .tels-custom-authoring select.pgn__form-control::picker-icon {
+      display: none;
+    }
+
+    /* Selects without a background-image chevron keep one base-select icon, tinted. */
+    .tels-custom-authoring select:not(.form-control):not(.custom-select):not(.pgn__form-control)::picker-icon {
+      color: var(--pgn-color-text-base);
+    }
   }
 }

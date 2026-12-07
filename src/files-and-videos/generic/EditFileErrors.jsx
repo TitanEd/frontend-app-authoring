@@ -35,7 +35,7 @@ const EditFileErrors = ({
         </Alert.Heading>
         <ul className="p-0">
           {errorMessages.add.map(message => (
-            <li key={`add-error-${message}`} style={{ listStyle: 'none' }}>
+            <li key={`add-error-${message}`} className="edit-file-error-item">
               {intl.formatMessage(messages.errorAlertMessage, { message: translateError(intl, message) })}
             </li>
           ))}
@@ -48,7 +48,7 @@ const EditFileErrors = ({
       >
         <ul className="p-0">
           {errorMessages.delete.map(message => (
-            <li key={`delete-error-${message}`} style={{ listStyle: 'none' }}>
+            <li key={`delete-error-${message}`} className="edit-file-error-item">
               {intl.formatMessage(messages.errorAlertMessage, { message: translateError(intl, message) })}
             </li>
           ))}
@@ -61,17 +61,17 @@ const EditFileErrors = ({
       >
         <ul className="p-0">
           {errorMessages.lock?.map(message => (
-            <li key={`lock-error-${message}`} style={{ listStyle: 'none' }}>
+            <li key={`lock-error-${message}`} className="edit-file-error-item">
               {intl.formatMessage(messages.errorAlertMessage, { message: translateError(intl, message) })}
             </li>
           ))}
           {errorMessages.download.map(message => (
-            <li key={`download-error-${message}`} style={{ listStyle: 'none' }}>
+            <li key={`download-error-${message}`} className="edit-file-error-item">
               {intl.formatMessage(messages.errorAlertMessage, { message: translateError(intl, message) })}
             </li>
           ))}
           {errorMessages.thumbnail?.map(message => (
-            <li key={`add-thumbnail-error-${message}`} style={{ listStyle: 'none' }}>
+            <li key={`add-thumbnail-error-${message}`} className="edit-file-error-item">
               {intl.formatMessage(messages.errorAlertMessage, { message: translateError(intl, message) })}
             </li>
           ))}

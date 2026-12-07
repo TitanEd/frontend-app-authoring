@@ -6,6 +6,7 @@
 .mtg-page,
 .mtg-modal {
   --mtg-brand: var(--pgn-color-primary-base, #2B2399);
+  --mtg-brand-text: var(--pgn-color-primary-900);
   --mtg-surface: var(--pgn-color-bg-base, #FFFFFF);
   --mtg-soft: color-mix(in srgb, var(--mtg-brand) 9%, var(--mtg-surface));
   --mtg-line: var(--pgn-color-light-400, #E3E8F0);
@@ -13,7 +14,9 @@
   --mtg-muted: var(--pgn-color-text-muted, var(--pgn-color-gray-500, #64748B));
   --mtg-live: var(--pgn-color-danger-base, #C32D3A);
   --mtg-good: var(--pgn-color-success-base, #15803D);
-  --mtg-warning: #B45F06;
+  --mtg-warning: color-mix(in srgb, var(--pgn-color-warning-900) 55%, var(--pgn-color-gray-900));
+  --mtg-on-brand: var(--pgn-color-white);
+  --mtg-on-medal: var(--pgn-color-black);
 
   color: var(--mtg-text);
 }
@@ -39,9 +42,13 @@
 [data-theme="dark"] .mtg-page,
 [data-paragon-theme-variant="dark"] .mtg-modal,
 [data-theme="dark"] .mtg-modal {
-  --mtg-live: #FF8A93;
-  --mtg-good: #5FD38D;
-  --mtg-warning: #FFB866;
+  --mtg-brand-text: var(--pgn-color-primary-300);
+  --mtg-live: var(--pgn-color-danger-300);
+  --mtg-good: var(--pgn-color-success-300);
+  --mtg-warning: var(--pgn-color-warning-500);
+  // dark theme swaps the black/white tokens; this keeps text light on the brand colour
+  --mtg-on-brand: var(--pgn-color-black);
+  --mtg-on-medal: var(--pgn-color-white);
 }
 
 .mtg-container {
@@ -95,26 +102,26 @@
   padding: clamp(1.25rem, 3vw, 2rem);
   border-radius: 24px;
   background:
-    radial-gradient(60% 140% at 100% 0%, color-mix(in srgb, #FFFFFF 22%, transparent), transparent 60%),
-    linear-gradient(120deg, color-mix(in srgb, var(--mtg-brand) 60%, #05060F), var(--mtg-brand));
-  color: #FFFFFF;
+    radial-gradient(60% 140% at 100% 0%, color-mix(in srgb, var(--pgn-color-white) 22%, transparent), transparent 60%),
+    linear-gradient(120deg, color-mix(in srgb, var(--mtg-brand) 60%, var(--pgn-color-black)), var(--mtg-brand));
+  color: var(--mtg-on-brand);
 
   [dir="rtl"] & {
     background:
-      radial-gradient(60% 140% at 0% 0%, color-mix(in srgb, #FFFFFF 22%, transparent), transparent 60%),
-      linear-gradient(240deg, color-mix(in srgb, var(--mtg-brand) 60%, #05060F), var(--mtg-brand));
+      radial-gradient(60% 140% at 0% 0%, color-mix(in srgb, var(--pgn-color-white) 22%, transparent), transparent 60%),
+      linear-gradient(240deg, color-mix(in srgb, var(--mtg-brand) 60%, var(--pgn-color-black)), var(--mtg-brand));
   }
 
   h1 {
     margin: 0 0 .35rem;
     font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem);
-    color: #FFFFFF;
+    color: var(--mtg-on-brand);
   }
 
   p {
     margin: 0;
     font-size: 1.1rem;
-    color: rgb(255 255 255 / .9);
+    color: color-mix(in srgb, var(--pgn-color-white) 90%, transparent);
   }
 
   &__text {
@@ -132,9 +139,9 @@
   .btn-light,
   .btn-light:hover,
   .btn-light:focus {
-    border-color: #FFFFFF;
-    background: #FFFFFF;
-    color: #111827;
+    border-color: var(--pgn-color-white);
+    background: var(--pgn-color-white);
+    color: var(--pgn-color-gray-900);
   }
 }
 
@@ -149,12 +156,12 @@
     min-inline-size: 110px;
     padding: .65rem 1rem;
     border-radius: 16px;
-    background: rgb(255 255 255 / .12);
+    background: color-mix(in srgb, var(--pgn-color-white) 12%, transparent);
   }
 
   dt {
     font-weight: 400;
-    color: rgb(255 255 255 / .85);
+    color: color-mix(in srgb, var(--pgn-color-white) 85%, transparent);
   }
 
   dd {
@@ -173,7 +180,7 @@
   border-radius: 18px;
   background: var(--mtg-surface);
   color: var(--mtg-text);
-  box-shadow: 0 14px 30px rgb(5 6 15 / .25);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--pgn-color-black) 25%, transparent);
 
   &__label {
     display: inline-flex;
@@ -516,7 +523,7 @@
 
   &__row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
     gap: .75rem 1rem;
   }
 
@@ -548,7 +555,7 @@
 
   &__switches {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: .5rem 1rem;
   }
 
@@ -606,7 +613,7 @@
 
 .mtg-scope {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: .5rem;
 
   button {

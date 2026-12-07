@@ -10,6 +10,7 @@ import './CourseCard.scss';
 import { Repeat } from '@openedx/paragon/icons';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import customMessages from '../../customMessages';
+import fallbackImage from '../../assets/empty-course.svg';
 
 type CourseCardProps = {
   imageSrc?: string;
@@ -20,8 +21,6 @@ type CourseCardProps = {
   onReRun?: () => void;
   isReRunEnabled?: boolean;
 };
-
-const fallbackImage = 'https://www.generationsforpeace.org/wp-content/uploads/2018/03/empty.jpg';
 
 const CourseCard: React.FC<CourseCardProps> = ({
   imageSrc,

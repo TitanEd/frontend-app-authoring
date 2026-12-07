@@ -45,6 +45,7 @@ import { CourseAuthoringProvider, useCourseAuthoringContext } from './CourseAuth
 import { CourseImportProvider } from './import-page/CourseImportContext';
 import { CourseExportProvider } from './export-page/CourseExportContext';
 import CustomCreateNewCourseFormJsx from './studio-home/ps-course-form/CustomCreateNewCourseForm';
+import CustomCourseNotFound from './CustomCourseNotFound';
 import customMessages from './customMessages';
 
 // CustomCreateNewCourseForm is a JSX component whose propTypes don't match how it is used here.
@@ -447,6 +448,16 @@ const CustomCourseAuthoringRoutes = () => {
             element={
               <PageWrap>
                 <CustomCreateNewCourseForm handleOnClickCancel={() => window.history.back()} />
+              </PageWrap>
+            }
+          />
+          <Route
+            path="*"
+            element={
+              <PageWrap>
+                {withLayout(
+                  <CustomCourseNotFound />,
+                )}
               </PageWrap>
             }
           />

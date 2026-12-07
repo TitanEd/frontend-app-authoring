@@ -15,8 +15,12 @@
   max-width: 90rem;
   min-width: 0;
   margin-inline: auto;
-  padding: var(--pgn-spacing-spacer-4) var(--pgn-spacing-spacer-4) 0;
+  // Top 1rem: aligns title text with the sidebar's first item (~17px higher at 0).
+  padding: 1rem var(--pgn-spacing-spacer-4) 0;
   color: var(--pgn-color-body-base);
+  // At 302–420px, clipped/hidden descendants were wider than .main-content and
+  // forced sideways scroll (~375px in ~314px). Clip keeps the column stable.
+  overflow-x: clip;
 
   &__header {
     display: flex;
@@ -28,7 +32,9 @@
   }
 
   &__title {
-    margin: 0 0 var(--pgn-spacing-spacer-1);
+    margin-top: 0;
+    margin-bottom: var(--pgn-spacing-spacer-1);
+    margin-inline: 0;
     font-size: var(--pgn-typography-font-size-h3-base);
     font-weight: var(--pgn-typography-font-weight-bold);
     line-height: var(--pgn-typography-headings-line-height);
@@ -175,6 +181,7 @@
   // outweighs the stock rule, which loads later.
   .requirements-section .dropdown-prerequisite {
     .dropdown {
+      // QA-16: !important needed here (checked in the browser: without it a Paragon/library rule wins).
       background-color: transparent !important;
     }
 
@@ -196,7 +203,7 @@
   }
 
   .datepicker-custom-control-icon {
-    inset-inline-end: 1.188rem !important;
+    inset-inline-end: 1.188rem;
   }
 
   &__price {

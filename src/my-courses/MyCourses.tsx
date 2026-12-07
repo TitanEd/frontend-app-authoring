@@ -17,6 +17,7 @@ import messages from '@src/studio-home/tabs-section/messages';
 // import CourseFilter from './course-filter/CourseFilter';
 import { getConfig } from '@edx/frontend-platform';
 import { getAuthenticatedHttpClient } from '@edx/frontend-platform/auth';
+import { logError } from '@edx/frontend-platform/logging';
 import { debounce } from 'lodash';
 import { useMyCourses } from './hooks';
 import { getCourseDetail, getMyCoursesParams } from './data/selectors';
@@ -161,7 +162,7 @@ const MyCourses = () => {
         }
         return response.data;
       } catch (error) {
-        console.warn('Failed to fetch navigation items, using defaults:', error);
+        logError(error as Error);
         return {
           allow_course_reruns: false,
         };
@@ -171,7 +172,7 @@ const MyCourses = () => {
     fetchNavigationItems().then((data) => {
       setIsReRunEnabled(data?.allow_course_reruns || false);
     }).catch((error) => {
-      console.error('Error in fetchNavigationItems:', error);
+      logError(error);
       setIsReRunEnabled(false);
     });
   }, []);

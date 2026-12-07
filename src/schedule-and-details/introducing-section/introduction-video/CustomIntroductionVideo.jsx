@@ -51,6 +51,34 @@ const IntroductionVideo = ({
     enabledCopilot,
   } = useCopilot();
 
+  const youtubeEmbedUrl = isYouTubeUrl(introVideo) ? getYouTubeEmbedUrl(introVideo) : '';
+  const showDirectVideo = Boolean(introVideo) && isDirectVideoUrl(introVideo);
+
+  let preview = (
+    <div className="introduction-video-placeholder" role="status">
+      {intl.formatMessage(customMessages.noVideoPlaceholder)}
+    </div>
+  );
+  if (youtubeEmbedUrl) {
+    preview = (
+      <iframe
+        title={intl.formatMessage(messages.courseIntroductionVideoLabel)}
+        width="618"
+        height="350"
+        src={youtubeEmbedUrl}
+        frameBorder="0"
+        allowFullScreen
+      />
+    );
+  } else if (showDirectVideo) {
+    preview = (
+      <video controls>
+        <source src={introVideo} type="video/mp4" />
+        {intl.formatMessage(customMessages.videoNotSupported)}
+      </video>
+    );
+  }
+
   return (
     <Form.Group className="form-group-custom">
       <div className="mb-2">
@@ -60,13 +88,7 @@ const IntroductionVideo = ({
             <div className="aibutton">
               {aiLoading.introVideo ?
                 (
-                  <span
-                    style={{
-                      fontSize: '0.875rem',
-                      color: 'var(--primary)',
-                      animation: 'pulse 1.5s infinite',
-                    }}
-                  >
+                  <span className="intro-video-ai-loading">
                     {intl.formatMessage(customMessages.loading)}
                   </span>
                 ) :
@@ -85,36 +107,7 @@ const IntroductionVideo = ({
       <Card>
         <Card.Body className="embed-video-container">
           <div className="introduction-video">
-            {
-              /* <iframe
-              title={intl.formatMessage(messages.courseIntroductionVideoLabel)}
-              width="618"
-              height="350"
-              src={embedVideoUrl}
-              frameBorder="0"
-              allowFullScreen
-            /> */
-            }
-
-            {isYouTubeUrl(introVideo) && (
-              <iframe
-                title={intl.formatMessage(messages.courseIntroductionVideoLabel)}
-                width="618"
-                height="350"
-                src={getYouTubeEmbedUrl(introVideo)}
-                frameBorder="0"
-                allowFullScreen
-              />
-            )}
-
-            {isDirectVideoUrl(introVideo) && (
-              <video
-                controls
-              >
-                <source src={introVideo} type="video/mp4" />
-                {intl.formatMessage(customMessages.videoNotSupported)}
-              </video>
-            )}
+            {preview}
           </div>
         </Card.Body>
         <Card.Divider />
@@ -125,13 +118,15 @@ const IntroductionVideo = ({
             onChange={(e) => onChange(e.target.value, 'introVideo')}
             disabled={!isEditable}
           />
-          <Button
-            variant="outline-primary"
-            onClick={() => onChange('', 'introVideo')}
-            disabled={!introVideo || !isEditable}
-          >
-            {intl.formatMessage(customMessages.courseIntroductionVideoDelete)}
-          </Button>
+          {Boolean(introVideo) && (
+            <Button
+              variant="outline-primary"
+              onClick={() => onChange('', 'introVideo')}
+              disabled={!isEditable}
+            >
+              {intl.formatMessage(customMessages.courseIntroductionVideoDelete)}
+            </Button>
+          )}
         </Card.Footer>
       </Card>
       <Form.Control.Feedback>

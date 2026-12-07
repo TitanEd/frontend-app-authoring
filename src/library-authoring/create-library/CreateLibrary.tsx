@@ -181,20 +181,13 @@ export const CreateLibrary = ({
                 accept={DROPZONE_ACCEPT_TYPES}
                 onProcessUpload={handleFileUpload}
                 maxSize={5 * 1024 * 1024 * 1024} // 5GB
-                style={{ height: '300px' }}
+                className="create-library-archive-dropzone"
               />
             )}
 
             {/* Loading state - show spinner in DropZone-like container */}
             {restoreMutation.isPending && (
-              <div
-                className="border border-2 border-dashed border-light-400 d-flex align-items-center justify-content-center"
-                style={{
-                  height: '300px',
-                  borderRadius: '8px',
-                  backgroundColor: '#f8f9fa',
-                }}
-              >
+              <div className="border border-2 border-dashed border-light-400 d-flex align-items-center justify-content-center create-library-archive-loading">
                 <Spinner
                   animation="border"
                   screenReaderText={intl.formatMessage(messages.uploadingStatus)}
@@ -215,7 +208,7 @@ export const CreateLibrary = ({
                     </div>
                     <div className="d-flex flex-column gap-2 align-items-md-start">
                       <div className="d-flex align-items-md-center gap-2">
-                        <Icon src={Widgets} className="mr-2" style={{ width: '20px', height: '20px' }} />
+                        <Icon src={Widgets} className="mr-2 create-library-archive-meta-icon" />
                         <span className="x-small">
                           {intl.formatMessage(messages.archiveComponentsCount, {
                             countSections: restoreStatus.result.sections,
@@ -227,7 +220,7 @@ export const CreateLibrary = ({
                       </div>
                       {(restoreStatus.result.createdBy?.email && restoreStatus.result.createdOnServer) && (
                         <div className="d-flex align-items-md-center gap-2">
-                          <Icon src={PersonOutline} className="mr-2" style={{ width: '20px', height: '20px' }} />
+                          <Icon src={PersonOutline} className="mr-2 create-library-archive-meta-icon" />
                           <span className="x-small">
                             {intl.formatMessage(messages.archiveRestoredCreatedBy, {
                               createdBy: restoreStatus.result.createdBy?.email,
@@ -237,7 +230,7 @@ export const CreateLibrary = ({
                         </div>
                       )}
                       <div className="d-flex align-items-md-center gap-2">
-                        <Icon src={AccessTime} className="mr-2" style={{ width: '20px', height: '20px' }} />
+                        <Icon src={AccessTime} className="mr-2 create-library-archive-meta-icon" />
                         <span className="x-small">
                           {intl.formatMessage(messages.archiveBackupDate, {
                             date: new Date(restoreStatus.result.createdAt).toLocaleDateString(),

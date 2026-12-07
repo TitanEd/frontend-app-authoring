@@ -70,5 +70,9 @@
 }
 
 .h3Adjust {
-  margin-left: -1.5rem;
+  margin-left: 0;
+
+  @media (width >= 768px) {
+    margin-left: -1.5rem;
+  }
 }

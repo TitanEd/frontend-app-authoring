@@ -68,6 +68,16 @@ body {
         margin-left: 4px;
     }
 
+    .ps-form-ai-loading {
+        font-size: .875rem;
+        color: var(--primary);
+        animation: pulse 1.5s infinite;
+    }
+
+    .ps-form-upload-photo-icon {
+        font-size: 2rem;
+    }
+
     .pgn__vstack.pgn__stack-gap--1 {
         gap: 2.3rem;
     }
@@ -474,7 +484,12 @@ body {
 
             .btn-outline-primary {
                 white-space: nowrap;
-                min-width: fit-content;
+                min-width: 0;
+                max-width: 100%;
+
+                @media (width <= 575.98px) {
+                    white-space: normal;
+                }
             }
         }
     }
@@ -576,9 +591,12 @@ body {
 
             .schedule-date-item-container {
                 display: flex;
+                flex-wrap: wrap;
                 align-items: baseline;
                 justify-content: space-between;
                 gap: 1.5rem;
+                max-width: 100%;
+                min-width: 0;
                 border-bottom: none !important;
                 padding-bottom: .625rem;
                 margin-bottom: .375rem;
@@ -604,9 +622,9 @@ body {
                 }
 
                 .time-field {
-                    flex: 1;
-                    max-width: 200px;
-                    white-space: nowrap;
+                    flex: 1 1 8rem;
+                    max-width: 100%;
+                    min-width: 0;
 
                     .form-control {
                         width: 100%;
@@ -617,6 +635,12 @@ body {
                         white-space: nowrap;
                         overflow: hidden;
                         text-overflow: ellipsis;
+
+                        @media (width <= 575.98px) {
+                            white-space: normal;
+                            overflow: visible;
+                            text-overflow: unset;
+                        }
                     }
 
                     .timezone-text {
@@ -1087,18 +1111,28 @@ body {
 }
 
 .ps-courseform-footer-bar {
-    // position: fixed;
-    // bottom: 135px;
-    // left: 0;
-    // background: #e0e0e0;
-    background: var(--bg-surface);
-    padding: 20px 40px;
-    display: flex;
-    justify-content: space-between;
-    // border-top: 1px solid #e0e0e0;
-    margin-top: 2rem;
-    margin-left: -1.65rem;
-    margin-right: -1.75rem
+  // position: fixed;
+  // bottom: 135px;
+  // left: 0;
+  // background: #e0e0e0;
+  background: var(--bg-surface);
+  padding: var(--pgn-spacing-spacer-4, 1.25rem) var(--pgn-spacing-spacer-5, 2.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--pgn-spacing-spacer-3, 1rem);
+  // border-top: 1px solid #e0e0e0;
+  margin-top: 2rem;
+  margin-left: -1.65rem;
+  margin-right: -1.75rem;
+  max-width: none;
+  box-sizing: border-box;
+
+  @media (width <= 575.98px) {
+    margin-left: 0;
+    margin-right: 0;
+    padding: var(--pgn-spacing-spacer-3, .75rem) var(--pgn-spacing-spacer-3, .75rem);
+  }
 }
 
 .footer-cancel {
