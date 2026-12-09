@@ -279,3 +279,26 @@ body:has(> .tels-announcements) .app-container {
   min-height: 0;
   max-height: none;
 }
+
+// The banner takes space above the shell, but .main-content / .sidebar-container keep a fixed
+// calc(100vh - header) height, so the bottom of the page was cut off (no space under the last card).
+// While a banner is shown they take the height the shell gives them instead, and scroll inside it
+// (same fix as frontend-app-admin-console, TSD-135).
+body:has(> .tels-announcements) .main-content,
+body:has(> .tels-announcements) .sidebar-container {
+  height: auto;
+  min-height: 0;
+}
+
+
+// Scrollbars follow the page theme (light and dark): thin, token-coloured thumb on a
+// transparent track, so tables and panels never show the browser's white scrollbar.
+// Same rule in every MFE's TitanEd layout file. scrollbar-color is inherited from :root.
+:root {
+  scrollbar-color: var(--pgn-color-gray-300) transparent;
+}
+
+:root *,
+:root {
+  scrollbar-width: thin;
+}

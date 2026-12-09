@@ -25,6 +25,7 @@
  */
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import DOMPurify from 'dompurify';
 
 import { getConfig } from '@edx/frontend-platform';
 import { defineMessages, useIntl } from '@edx/frontend-platform/i18n';
@@ -232,10 +233,15 @@ const Announcements = () => {
     items.map((item) => (
       <div key={item.id} className={`tels-announcement tels-announcement--${item.severity}`} role="status">
         <div className="tels-announcement__text">
-          {item.title && <strong>{item.title}</strong>}
+          {item.title && (
+            <>
+              <strong>{item.title}</strong>
+              {' '}
+            </>
+          )}
           {/* The message is cleaned of unsafe HTML by the LMS (alerts.views.announcement_payload). */}
           {/* eslint-disable-next-line react/no-danger */}
-          <span dangerouslySetInnerHTML={{ __html: item.message }} />
+          <span dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(item.message || '') }} />
         </div>
         {item.dismissible && (
           <button
