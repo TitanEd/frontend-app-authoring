@@ -3,12 +3,12 @@ import { defineMessages } from '@edx/frontend-platform/i18n';
 const messages = defineMessages({
   intro: {
     id: 'tels.authoring.feedback.banner.intro',
-    defaultMessage: "You're using the new Studio (Beta).",
+    defaultMessage: 'You\'re using the new Studio (Beta).',
     description: 'Feedback banner intro',
   },
   refining: {
     id: 'tels.authoring.feedback.banner.refining',
-    defaultMessage: "We're refining the experience.",
+    defaultMessage: 'We\'re refining the experience.',
     description: 'Feedback banner refining sentence (desktop)',
   },
   your: {

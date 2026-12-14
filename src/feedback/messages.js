@@ -68,7 +68,7 @@ const messages = defineMessages({
   },
   mainQuestion: {
     id: 'tels.authoring.feedback.question.main',
-    defaultMessage: "How's your experience with the new Studio?",
+    defaultMessage: 'How\'s your experience with the new Studio?',
     description: 'Main feedback question',
   },
   typeThisPage: {
