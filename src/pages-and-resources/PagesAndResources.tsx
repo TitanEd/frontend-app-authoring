@@ -14,6 +14,7 @@ import getPageHeadTitle from '@src/generic/utils';
 import { AdditionalCoursePluginSlot } from '@src/plugin-slots/AdditionalCoursePluginSlot';
 import { AdditionalCourseContentPluginSlot } from '@src/plugin-slots/AdditionalCourseContentPluginSlot';
 import { useCourseAuthoringContext } from '@src/CourseAuthoringContext';
+import useCopilotPageChange from '@src/generic/useCopilotPageChange';
 import { DeprecatedReduxState } from '@src/store';
 import { useCourseUserPermissions } from '@src/authz/hooks';
 import { getPagesAndResourcesPermissions } from '@src/authz/permissionHelpers';
@@ -42,6 +43,8 @@ const PagesAndResources = () => {
   useEffect(() => {
     dispatch(fetchCourseApps(courseId));
   }, [courseId]);
+  // TELS Copilot switches apps through the page's own request; the list follows without a reload.
+  useCopilotPageChange('tels:course-apps-changed', () => dispatch(fetchCourseApps(courseId)));
 
   const courseAppIds = useSelector((state: DeprecatedReduxState) => state.pagesAndResources.courseAppIds);
   const loadingStatus = useSelector(getLoadingStatus);

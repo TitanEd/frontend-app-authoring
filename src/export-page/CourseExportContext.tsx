@@ -10,6 +10,7 @@ import Cookies from 'universal-cookie';
 import { getConfig } from '@edx/frontend-platform';
 
 import { useCourseAuthoringContext } from '@src/CourseAuthoringContext';
+import useCopilotPageChange from '@src/generic/useCopilotPageChange';
 
 import { useIntl } from '@edx/frontend-platform/i18n';
 import { useExportStatus, useInvalidateExportStatus, useStartCourseExporting } from './data/apiHooks';
@@ -113,6 +114,16 @@ export const CourseExportProvider = ({ children }: CourseExportProviderProps) =>
     setExportCookie(momentDate);
     setSuccessDate(momentDate);
   };
+
+  // TELS Copilot starts the export with the page's own request; the page then follows it as if Start was pressed.
+  useCopilotPageChange('tels:export-started', () => {
+    reset();
+    invalidateExportStatus();
+    setExportTriggered(true);
+    const momentDate = moment().valueOf();
+    setExportCookie(momentDate);
+    setSuccessDate(momentDate);
+  });
 
   const context = useMemo<CourseExportContextData>(() => ({
     currentStage,

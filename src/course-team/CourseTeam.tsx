@@ -21,6 +21,7 @@ import AddTeamMember from './add-team-member/AddTeamMember';
 import CourseTeamMember from './course-team-member/CourseTeamMember';
 import InfoModal from './info-modal/InfoModal';
 import { useCourseTeam } from './hooks';
+import { useCourseTeamChangesFromCopilot } from './useCourseTeamChangesFromCopilot';
 
 const CourseTeam = () => {
   const intl = useIntl();
@@ -52,6 +53,8 @@ const CourseTeam = () => {
     handleDeleteUserSubmit,
     handleChangeRoleUserSubmit,
   } = useCourseTeam();
+  // TELS Copilot changes the team through the page's own request; the list follows without a reload.
+  useCourseTeamChangesFromCopilot(courseId);
 
   document.title = getPageHeadTitle(courseName, intl.formatMessage(messages.headingTitle));
 

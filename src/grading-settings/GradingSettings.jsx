@@ -34,6 +34,7 @@ import GradingScale from './grading-scale/GradingScale';
 import GradingSidebar from './grading-sidebar';
 import { useConvertGradeCutoffs, useUpdateGradingData } from './hooks';
 import messages from './messages';
+import { useGradingChangesFromCopilot } from './useGradingChangesFromCopilot';
 
 const GradingSettings = () => {
   const intl = useIntl();
@@ -87,6 +88,7 @@ const GradingSettings = () => {
     handleAddAssignment,
     handleRemoveAssignment,
   } = useUpdateGradingData(courseGradingDetails, setOverrideInternetConnectionAlert, setShowSuccessAlert);
+  useGradingChangesFromCopilot(courseId, resetDataRef);
 
   const {
     gradeLetters,

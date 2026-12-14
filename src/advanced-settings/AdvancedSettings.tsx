@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet';
 import {
   Container,
@@ -24,13 +25,19 @@ import SubHeader from '@src/generic/sub-header/SubHeader';
 import AlertMessage from '@src/generic/alert-message';
 import getPageHeadTitle from '@src/generic/utils';
 import Placeholder from '@src/editors/Placeholder';
+import useCopilotPageChange from '@src/generic/useCopilotPageChange';
 
 import SettingCard from './setting-card/SettingCard';
 import SettingsSidebar from './settings-sidebar/SettingsSidebar';
 import validateAdvancedSettingsData from './utils';
 import messages from './messages';
 import ModalError from './modal-error/ModalError';
-import { useCourseAdvancedSettings, useProctoringExamErrors, useUpdateCourseAdvancedSettings } from './data/apiHooks';
+import {
+  advancedSettingsQueryKeys,
+  useCourseAdvancedSettings,
+  useProctoringExamErrors,
+  useUpdateCourseAdvancedSettings,
+} from './data/apiHooks';
 
 const AdvancedSettings = () => {
   const intl = useIntl();
@@ -65,6 +72,11 @@ const AdvancedSettings = () => {
   } = useProctoringExamErrors(courseId);
 
   const updateMutation = useUpdateCourseAdvancedSettings(courseId);
+  // TELS Copilot changes listed settings through the page's own request; the cards follow without a reload.
+  const queryClient = useQueryClient();
+  useCopilotPageChange('tels:advanced-settings-changed', () => (
+    queryClient.invalidateQueries({ queryKey: advancedSettingsQueryKeys.courseAdvancedSettings(courseId) })
+  ));
 
   const {
     isPending: isQueryPending,

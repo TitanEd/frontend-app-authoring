@@ -47,6 +47,7 @@ import CustomPageCard from './CustomPageCard';
 import messages from './messages';
 import CustomPagesProvider from './CustomPagesProvider';
 import EditModal from './EditModal';
+import useCopilotPageChange from '@src/generic/useCopilotPageChange';
 
 const CustomPages = () => {
   const intl = useIntl();
@@ -65,6 +66,8 @@ const CustomPages = () => {
   useEffect(() => {
     dispatch(fetchCustomPages(courseId));
   }, [courseId]);
+  // TELS Copilot adds pages through the page's own requests; the list follows without a reload.
+  useCopilotPageChange('tels:course-apps-changed', () => dispatch(fetchCustomPages(courseId)));
 
   const customPagesIds = useSelector((state: DeprecatedReduxState) => state.customPages.customPagesIds);
   const addPageStatus = useSelector((state: DeprecatedReduxState) => state.customPages.addingStatus);

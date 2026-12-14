@@ -15,6 +15,7 @@ import {
   fetchCourseHandoutsQuery,
   fetchCourseUpdatesQuery,
 } from './data/thunk';
+import { useUpdatesChangesFromCopilot } from './useUpdatesChangesFromCopilot';
 
 const useCourseUpdates = ({ courseId }) => {
   const dispatch = useDispatch();
@@ -88,6 +89,9 @@ const useCourseUpdates = ({ courseId }) => {
     setCurrentUpdate(initialUpdate);
     closeDeleteModal();
   };
+
+  // TELS Copilot posts updates through the page's own requests; the list follows without a reload.
+  useUpdatesChangesFromCopilot(courseId);
 
   useEffect(() => {
     dispatch(fetchCourseUpdatesQuery(courseId));

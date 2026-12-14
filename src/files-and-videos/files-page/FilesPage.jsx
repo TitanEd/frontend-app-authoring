@@ -23,6 +23,7 @@ import FilesPageProvider from './FilesPageProvider';
 import Loading from '@src/generic/Loading';
 import messages from './messages';
 import './FilesPage.scss';
+import useCopilotPageChange from '@src/generic/useCopilotPageChange';
 
 const FilesPage = () => {
   const intl = useIntl();
@@ -45,6 +46,8 @@ const FilesPage = () => {
   useEffect(() => {
     dispatch(fetchAssets(courseId));
   }, [courseId]);
+  // TELS Copilot locks files through the page's own request; the table follows without a reload.
+  useCopilotPageChange('tels:files-changed', () => dispatch(fetchAssets(courseId)));
 
   if (isLoadingPermissions) {
     return <Loading />;

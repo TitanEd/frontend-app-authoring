@@ -28,6 +28,8 @@ import {
   setUnitOrderListQuery,
 } from './data/thunk';
 import { deleteSection, deleteSubsection, deleteUnit } from './data/slice';
+import { useOutlineChangesFromCopilot } from './useOutlineChangesFromCopilot';
+import useCopilotTagChanges from '@src/generic/useCopilotTagChanges';
 
 export type CourseOutlineContextData = {
   handleAddAndOpenUnit: ReturnType<typeof useCreateCourseBlock>;
@@ -104,6 +106,8 @@ export const CourseOutlineProvider = ({ children }: CourseOutlineProviderProps) 
   useEffect(() => {
     dispatch(fetchCourseOutlineIndexQuery(courseId));
   }, [courseId]);
+  useOutlineChangesFromCopilot(courseId);
+  useCopilotTagChanges();
 
   useEffect(() => {
     setSections(sectionsList);

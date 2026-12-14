@@ -18,6 +18,7 @@ import { useIframe } from '@src/generic/hooks/context/hooks';
 import { COURSE_BLOCK_NAMES, iframeMessageTypes } from '@src/constants';
 
 import { messageTypes } from './constants';
+import { useUnitChangesFromCopilot } from './useUnitChangesFromCopilot';
 import {
   createNewCourseXBlock,
   deleteUnitItemQuery,
@@ -47,6 +48,7 @@ import {
   updateMovedXBlockParams,
   updateQueryPendingStatus,
 } from './data/slice';
+import useCopilotTagChanges from '@src/generic/useCopilotTagChanges';
 
 export const useCourseUnit = ({
   courseId,
@@ -200,6 +202,8 @@ export const useCourseUnit = ({
   }, [courseId, sequenceId]);
 
   useEventListener('message', receiveMessage);
+  useUnitChangesFromCopilot(blockId, sequenceId);
+  useCopilotTagChanges();
 
   useEffect(() => {
     if (savingStatus === RequestStatus.SUCCESSFUL) {

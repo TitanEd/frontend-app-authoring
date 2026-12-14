@@ -4,6 +4,7 @@ import { useIntl } from '@edx/frontend-platform/i18n';
 
 import { RequestStatus } from '../../data/constants';
 import getPageHeadTitle from '../../generic/utils';
+import useCopilotPageChange from '../../generic/useCopilotPageChange';
 import {
   getComponentMode,
   getLoadingStatus,
@@ -44,6 +45,9 @@ const useCertificates = ({ courseId }) => {
   useEffect(() => {
     dispatch(fetchCertificates(courseId));
   }, [courseId]);
+
+  // TELS Copilot saves the certificate through the page's own requests; the page follows without a reload.
+  useCopilotPageChange('tels:certificates-changed', () => dispatch(fetchCertificates(courseId)));
 
   return {
     componentMode,

@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { useCourseAuthoringContext } from '@src/CourseAuthoringContext';
 import { getMessageFromAxiosError } from '@src/generic/saving-error-alert/utils';
+import useCopilotPageChange from '@src/generic/useCopilotPageChange';
 import {
   useCreateContentGroup,
   useCreateExperimentConfiguration,
@@ -8,6 +10,7 @@ import {
   useDeleteExperimentConfiguration,
   useEditContentGroup,
   useEditExperimentConfiguration,
+  groupConfigurationsQueryKeys,
   useGetGroupConfigurations,
 } from './data/apiHooks';
 import { AvailableGroup, OnErrorCallbackFunc } from './types';
@@ -20,6 +23,11 @@ export const useGroupConfigurations = () => {
     isPending: isPendingGroupConfigurations,
     failureReason: groupConfigurationsError,
   } = useGetGroupConfigurations(courseId);
+  // TELS Copilot saves configurations through the page's own request; the page follows without a reload.
+  const queryClient = useQueryClient();
+  useCopilotPageChange('tels:group-configurations-changed', () => (
+    queryClient.invalidateQueries({ queryKey: groupConfigurationsQueryKeys.groupConfigurations(courseId) })
+  ));
 
   const handleMutationError: OnErrorCallbackFunc = (error) => (
     setMutationErrorMessage(getMessageFromAxiosError(error))

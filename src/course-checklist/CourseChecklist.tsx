@@ -1,6 +1,7 @@
 import { getConfig } from '@edx/frontend-platform';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import { Helmet } from 'react-helmet';
+import { useQueryClient } from '@tanstack/react-query';
 import { Container, Stack } from '@openedx/paragon';
 import { PluginSlot } from '@openedx/frontend-plugin-framework';
 import { useCourseAuthoringContext } from '@src/CourseAuthoringContext';
@@ -14,11 +15,24 @@ import ChecklistSection from './ChecklistSection';
 import ConnectionErrorAlert from '../generic/ConnectionErrorAlert';
 import Loading from '@src/generic/Loading';
 import PermissionDeniedAlert from '@src/generic/PermissionDeniedAlert';
-import { useCourseBestPractices, useCourseLaunch } from './data/apiHooks';
+import useCopilotPageChange from '@src/generic/useCopilotPageChange';
+import { courseChecklistQueryKeys, useCourseBestPractices, useCourseLaunch } from './data/apiHooks';
 
 const CourseChecklist = () => {
   const intl = useIntl();
   const { courseId, courseDetails } = useCourseAuthoringContext();
+  // TELS Copilot fixes checklist items on this page (dates, grading, updates, certificate…); the checklist follows.
+  const queryClient = useQueryClient();
+  useCopilotPageChange(
+    [
+      'tels:course-details-changed',
+      'tels:grading-changed',
+      'tels:course-updates-changed',
+      'tels:certificates-changed',
+      'tels:course-team-changed',
+    ],
+    () => queryClient.invalidateQueries({ queryKey: courseChecklistQueryKeys.all }),
+  );
   const enableQuality = getConfig().ENABLE_CHECKLIST_QUALITY === 'true';
 
   const {
