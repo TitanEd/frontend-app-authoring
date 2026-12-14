@@ -56,12 +56,15 @@ import BasicSection from './schedule-and-details/basic-section';
 import CreditSection from './schedule-and-details/credit-section';
 import DetailsSection from './schedule-and-details/details-section';
 import IntroducingSection from './schedule-and-details/introducing-section';
+import introducingMessages from './schedule-and-details/introducing-section/messages';
+import CourseUploadImage from './generic/course-upload-image';
 import PacingSection from './schedule-and-details/pacing-section';
 import ScheduleSection from './schedule-and-details/schedule-section';
-import LearningOutcomesSection from './schedule-and-details/learning-outcomes-section';
+import CustomLearningOutcomes from './schedule-and-details/learning-outcomes-section/CustomLearningOutcomes';
 import InstructorsSection from './schedule-and-details/instructors-section';
 import RequirementsSection from './schedule-and-details/requirements-section';
 import LicenseSection from './schedule-and-details/license-section';
+import { useDetailsChangesFromCopilot } from './schedule-and-details/useDetailsChangesFromCopilot';
 import ScheduleSidebar from './schedule-and-details/schedule-sidebar';
 import { isValidIntroVideo } from './schedule-and-details/introducing-section/introduction-video/youtube';
 import stockMessages from './schedule-and-details/messages';
@@ -427,6 +430,16 @@ const CustomScheduleAndDetails = ({ courseId }) => {
     handleValuesChange(value, fieldName);
   }, [editedValues, courseDetails, handleValuesChange]);
 
+  // TELS Copilot saves through Studio and says what changed: the page follows without a reload.
+  const forgetHtmlBaseline = useCallback((field) => {
+    delete htmlBaselinesRef.current[field];
+  }, []);
+  const copilotEditorsVersion = useDetailsChangesFromCopilot({
+    courseId,
+    setField: handleValuesChange,
+    forgetBaseline: forgetHtmlBaseline,
+  });
+
   // ---- price (Ecommerce feature only) ----
   const showPricing = Boolean(siteFeatures.ecommerce);
   const [priceInfo, setPriceInfo] = useState(null); // null: loading, false: failed
@@ -553,7 +566,8 @@ const CustomScheduleAndDetails = ({ courseId }) => {
       ['details-schedule', messages.navSchedule, true],
       ['details-language', messages.navDetails, Boolean(aboutPageEditable)],
       ['details-introducing', messages.navIntroducing, true],
-      ['details-outcomes', messages.navOutcomes, Boolean(enableExtendedCourseDetails)],
+      // Outcomes are shown on the course page, so they are always offered (not only with extended details).
+      ['details-outcomes', messages.navOutcomes, true],
       ['details-instructors', messages.navInstructors, Boolean(enableExtendedCourseDetails)],
       ['details-requirements', messages.navRequirements, showRequirementsSection],
       ['details-pricing', messages.navPricing, showPricing],
@@ -698,6 +712,25 @@ const CustomScheduleAndDetails = ({ courseId }) => {
 
   const showErrors = triedToSave && hasErrors;
 
+  // The course page shows the banner at its top; the stock section offers it only with extended details, so it
+  // is added otherwise, right under the course card image (the course creation form asks for both together).
+  const bannerField = enableExtendedCourseDetails ?
+    null :
+    (
+      <div className="tels-course-details__banner" data-testid="tels-banner-image">
+        <CourseUploadImage
+          label={intl.formatMessage(introducingMessages.courseBannerImageLabel)}
+          identifierFieldText={intl.formatMessage(introducingMessages.courseBannerImageInsertText)}
+          customHelpText={intl.formatMessage(messages.bannerImageHelp)}
+          assetImagePath={bannerImageAssetPath}
+          assetImageField="bannerImageAssetPath"
+          imageNameField="bannerImageName"
+          disabled={!canEditDetails}
+          onChange={onFieldChange}
+        />
+      </div>
+    );
+
   return (
     <div className="tels-course-details">
       <header className="tels-course-details__header">
@@ -816,6 +849,7 @@ const CustomScheduleAndDetails = ({ courseId }) => {
           )}
           <DetailsCard id="details-introducing">
             <IntroducingSection
+              key={`introducing-${copilotEditorsVersion}`}
               title={title}
               overview={initialOverview}
               duration={duration}
@@ -832,27 +866,26 @@ const CustomScheduleAndDetails = ({ courseId }) => {
               shortDescriptionEditable={shortDescriptionEditable}
               enableExtendedCourseDetails={enableExtendedCourseDetails}
               videoThumbnailImageAssetPath={videoThumbnailImageAssetPath}
+              afterCourseImage={bannerField}
+              isEditable={canEditDetails}
+              onChange={onFieldChange}
+            />
+          </DetailsCard>
+          <DetailsCard id="details-outcomes">
+            <CustomLearningOutcomes
+              learningInfo={learningInfo}
               isEditable={canEditDetails}
               onChange={onFieldChange}
             />
           </DetailsCard>
           {enableExtendedCourseDetails && (
-            <>
-              <DetailsCard id="details-outcomes">
-                <LearningOutcomesSection
-                  learningInfo={learningInfo}
-                  isEditable={canEditDetails}
-                  onChange={onFieldChange}
-                />
-              </DetailsCard>
-              <DetailsCard id="details-instructors">
-                <InstructorsSection
-                  instructors={instructorInfo?.instructors}
-                  isEditable={canEditDetails}
-                  onChange={onFieldChange}
-                />
-              </DetailsCard>
-            </>
+            <DetailsCard id="details-instructors">
+              <InstructorsSection
+                instructors={instructorInfo?.instructors}
+                isEditable={canEditDetails}
+                onChange={onFieldChange}
+              />
+            </DetailsCard>
           )}
           {showRequirementsSection && (
             <DetailsCard id="details-requirements">

@@ -39,7 +39,13 @@ import LicenseIcons from '../../schedule-and-details/license-section/license-ico
 import licenseMessages from '../../schedule-and-details/license-section/messages';
 import detailsMessages from '../../schedule-and-details/customDetailsMessages';
 import certificateMessages from '../../schedule-and-details/schedule-section/certificate-display-row/messages';
-import { formatImageValidationError, imageValidationMessages, validateImageFile } from '../../utils/imageValidation';
+import {
+  BANNER_IMAGE_LIMITS,
+  CARD_IMAGE_LIMITS,
+  formatImageValidationError,
+  imageValidationMessages,
+  validateImageFile,
+} from '../../utils/imageValidation';
 import {
   CERTIFICATE_BEHAVIOR,
   PACING,
@@ -310,7 +316,16 @@ const CustomCreateNewCourseForm = ({ handleOnClickCancel }) => {
     }
     let message = '';
     try {
-      const result = await validateImageFile(file, ALLOWED_IMAGE_TYPES);
+      const limits = field === 'bannerImage' ? BANNER_IMAGE_LIMITS : CARD_IMAGE_LIMITS;
+      const result = await validateImageFile(
+        file,
+        ALLOWED_IMAGE_TYPES,
+        limits.minWidth,
+        limits.minHeight,
+        limits.maxWidth,
+        limits.maxHeight,
+        limits.minAspectRatio,
+      );
       if (!result.isValid) {
         message = formatImageValidationError(intl, result.error);
       }

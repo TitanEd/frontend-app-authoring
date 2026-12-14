@@ -1,0 +1,164 @@
+// Learning outcomes on Schedule & details: numbered statements that grow with their text (light, dark, RTL).
+.tels-outcomes {
+  --tels-outcomes-accent: var(--pgn-color-primary-base);
+  --tels-outcomes-line: var(--pgn-color-light-400);
+
+  &__title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .75rem;
+
+    .lead {
+      margin-bottom: 0;
+    }
+  }
+
+  &__count {
+    flex: none;
+    padding: .125rem .75rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tels-outcomes-accent) 12%, transparent);
+    color: var(--tels-outcomes-accent);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  &__list {
+    display: grid;
+    gap: .75rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: .75rem;
+    padding: .625rem;
+    border: 1px solid var(--tels-outcomes-line);
+    border-radius: .75rem;
+    background: var(--pgn-color-bg-base, transparent);
+    transition: border-color .15s ease, box-shadow .15s ease;
+
+    &:focus-within {
+      border-color: var(--tels-outcomes-accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--tels-outcomes-accent) 18%, transparent);
+    }
+  }
+
+  &__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    margin-top: .3125rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tels-outcomes-accent) 12%, transparent);
+    color: var(--tels-outcomes-accent);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  // The field sits inside the item's frame: no border or ring of its own.
+  .form-control.tels-outcomes__text {
+    // stylelint-disable-next-line property-no-unknown -- grows the box with its text (script fallback in the component)
+    field-sizing: content;
+    min-height: 2.625rem;
+    padding: .5rem .25rem;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    font-size: 1rem;
+    line-height: 1.6;
+    resize: none;
+
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    &:disabled {
+      background: transparent;
+    }
+  }
+
+  .btn-icon.tels-outcomes__remove {
+    margin-top: .125rem;
+    color: var(--pgn-color-gray-500);
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+      background: color-mix(in srgb, var(--pgn-color-danger-base) 10%, transparent);
+      color: var(--pgn-color-danger-base);
+    }
+  }
+
+  &__empty {
+    display: grid;
+    justify-items: center;
+    gap: .25rem;
+    margin-top: 1.25rem;
+    padding: 1.5rem 1.25rem;
+    border: 1px dashed var(--tels-outcomes-line);
+    border-radius: .75rem;
+    text-align: center;
+  }
+
+  &__empty-icon.pgn__icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: .25rem;
+    color: var(--tels-outcomes-accent);
+  }
+
+  &__empty-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  &__empty-help {
+    max-width: 36rem;
+    margin: 0;
+    color: var(--pgn-color-gray-700);
+    font-size: 1rem;
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1rem;
+    margin-top: 1rem;
+  }
+
+  &__hint {
+    color: var(--pgn-color-gray-700);
+    font-size: 1rem;
+  }
+
+  @media (width < 576px) {
+    &__item {
+      gap: .5rem;
+      padding: .5rem;
+    }
+
+    &__number {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+
+    &__footer .btn {
+      width: 100%;
+    }
+  }
+}

@@ -16,6 +16,12 @@ const messages = defineMessages({
   navDetails: { id: 'tels.details.nav.details', defaultMessage: 'Language' },
   navIntroducing: { id: 'tels.details.nav.introducing', defaultMessage: 'Course page' },
   navOutcomes: { id: 'tels.details.nav.outcomes', defaultMessage: 'Learning outcomes' },
+  bannerImageHelp: {
+    id: 'tels.details.banner-image.help',
+    defaultMessage:
+      'Shown behind the course title at the top of the course page. JPEG or PNG, best at 1920×640 pixels (3:1); from 1200×400 to 3840×2160 pixels, at least twice as wide as tall, under 5 MB. Keep the main subject in the middle: the sides are cropped on phones. Without a banner, the page uses a soft version of the course card image.',
+    description: 'Help text of the course banner image field on Schedule & details',
+  },
   navInstructors: { id: 'tels.details.nav.instructors', defaultMessage: 'Instructors' },
   navRequirements: { id: 'tels.details.nav.requirements', defaultMessage: 'Requirements' },
   navPricing: { id: 'tels.details.nav.pricing', defaultMessage: 'Pricing' },

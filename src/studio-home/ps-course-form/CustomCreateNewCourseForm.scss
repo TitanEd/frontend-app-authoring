@@ -224,6 +224,11 @@
     border-radius: var(--pgn-size-border-radius-lg);
   }
 
+  // The banner is a wide picture: show all of it (its real shape) in the same box as the card.
+  &__image-box--bannerImage img {
+    object-fit: contain;
+  }
+
   &__image-placeholder.pgn__icon {
     width: var(--pgn-spacing-spacer-5);
     height: var(--pgn-spacing-spacer-5);

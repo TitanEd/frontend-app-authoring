@@ -30,6 +30,7 @@ const IntroducingSection = ({
   shortDescriptionEditable,
   enableExtendedCourseDetails,
   videoThumbnailImageAssetPath,
+  afterCourseImage,
   isEditable = true,
   onChange,
 }) => {
@@ -143,6 +144,7 @@ const IntroducingSection = ({
           />
         </>
       )}
+      {afterCourseImage}
       {enableExtendedCourseDetails && (
         <>
           <CourseUploadImage
@@ -184,9 +186,12 @@ IntroducingSection.defaultProps = {
   bannerImageAssetPath: '',
   videoThumbnailImageAssetPath: '',
   overview: '',
+  afterCourseImage: null,
 };
 
 IntroducingSection.propTypes = {
+  // Shown right after the course card image (TELS: the banner image field, before the introduction video).
+  afterCourseImage: PropTypes.node,
   title: PropTypes.string,
   subtitle: PropTypes.string,
   duration: PropTypes.string,

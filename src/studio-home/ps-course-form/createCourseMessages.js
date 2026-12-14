@@ -247,7 +247,8 @@ const messages = defineMessages({
   },
   bannerImageHelp: {
     id: 'course-authoring.create-course.field.banner-image.help',
-    defaultMessage: 'Shown at the top of the course page. JPEG or PNG, 300×300 to 1024×1024 pixels, under 5 MB.',
+    defaultMessage:
+      'Shown across the top of the course page. JPEG or PNG, best at 1920×640 pixels (3:1); from 1200×400 to 3840×2160 pixels, at least twice as wide as tall, under 5 MB.',
     description: 'Help text of the banner image field',
   },
   cardImagePreviewAlt: {
