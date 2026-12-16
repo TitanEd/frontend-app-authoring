@@ -202,7 +202,7 @@ export const useCourseUnit = ({
   }, [courseId, sequenceId]);
 
   useEventListener('message', receiveMessage);
-  useUnitChangesFromCopilot(blockId, sequenceId);
+  useUnitChangesFromCopilot(blockId, sequenceId, () => sendMessageToIframe(messageTypes.refreshXBlock, null));
   useCopilotTagChanges();
 
   useEffect(() => {

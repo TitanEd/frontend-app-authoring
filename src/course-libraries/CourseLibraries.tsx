@@ -38,7 +38,9 @@ import SubHeader from '@src/generic/sub-header/SubHeader';
 import Loading from '@src/generic/Loading';
 import PermissionDeniedAlert from '@src/generic/PermissionDeniedAlert';
 import messages from './messages';
-import { useEntityLinksSummaryByDownstreamContext } from './data/apiHooks';
+import { useQueryClient } from '@tanstack/react-query';
+import useCopilotPageChange from '@src/generic/useCopilotPageChange';
+import { invalidateLinksQuery, useEntityLinksSummaryByDownstreamContext } from './data/apiHooks';
 import type { PublishableEntityLinkSummary } from './data/api';
 import ReviewTabContent from './ReviewTabContent';
 import { OutOfSyncAlert } from './OutOfSyncAlert';
@@ -113,6 +115,9 @@ const LibraryCard = ({ linkSummary }: LibraryCardProps) => {
 export const CourseLibraries = () => {
   const intl = useIntl();
   const { courseId, courseDetails } = useCourseAuthoringContext();
+  const queryClient = useQueryClient();
+  // TELS Copilot: linked content it adds or updates shows here at once.
+  useCopilotPageChange('tels:outline-changed', () => invalidateLinksQuery(queryClient, courseId));
   const [searchParams] = useSearchParams();
   const [tabKey, setTabKey] = useState<CourseLibraryTabs>(
     () => searchParams.get('tab') as CourseLibraryTabs,

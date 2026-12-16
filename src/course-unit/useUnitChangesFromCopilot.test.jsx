@@ -36,6 +36,15 @@ describe('useUnitChangesFromCopilot', () => {
     expect(announce(['unit-1']).refreshed).toBe(false);
   });
 
+  it('redraws the components frame after the data, so new components show', async () => {
+    const refreshFrame = jest.fn();
+    renderHook(() => useUnitChangesFromCopilot('unit-1', 'seq-1', refreshFrame));
+    await act(async () => { announce(['unit-1']); });
+    expect(refreshFrame).toHaveBeenCalledTimes(1);
+    await act(async () => { announce(['unit-9']); });
+    expect(refreshFrame).toHaveBeenCalledTimes(1);
+  });
+
   it('ignores changes of other items and survives a failed reload', async () => {
     renderHook(() => useUnitChangesFromCopilot('unit-1', 'seq-1'));
     await act(async () => { expect(announce(['unit-9']).refreshed).toBe(false); });

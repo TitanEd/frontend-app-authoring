@@ -6,6 +6,7 @@ import {
   useParams,
 } from 'react-router-dom';
 
+import useCopilotLibraryChanges from '@src/generic/useCopilotLibraryChanges';
 import LibraryAuthoringPage from './LibraryAuthoringPage';
 import { LibraryBackupPage } from './backup-restore';
 import LibraryCollectionPage from './collections/LibraryCollectionPage';
@@ -29,6 +30,8 @@ const LibraryLayoutWrapper: React.FC<React.PropsWithChildren> = ({ children }) =
     collectionId,
     containerId,
   } = useParams();
+  // TELS Copilot: show the Copilot's changes to this library at once.
+  useCopilotLibraryChanges(libraryId);
 
   if (libraryId === undefined) {
     // istanbul ignore next - This shouldn't be possible; it's just here to satisfy the type checker.

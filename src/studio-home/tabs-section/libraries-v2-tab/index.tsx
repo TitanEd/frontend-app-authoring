@@ -21,6 +21,7 @@ import type { ContentLibrary, LibrariesV2Response } from '@src/library-authoring
 
 import { CardItem } from '../../card-item';
 import messages from '../messages';
+import useCopilotLibraryChanges from '@src/generic/useCopilotLibraryChanges';
 import LibrariesV2Filters from './libraries-v2-filters';
 
 interface CardListProps {
@@ -102,6 +103,8 @@ const LibrariesV2List: React.FC<Props> = ({
   showCreateLibrary = false,
 }) => {
   const intl = useIntl();
+  // TELS Copilot: a library it creates or changes shows in the list at once.
+  useCopilotLibraryChanges();
 
   const [currentPage, setCurrentPage] = useState(1);
   const [filterParams, setFilterParams] = useState({});
