@@ -33,7 +33,7 @@ const CourseCard: React.FC<CourseCardProps> = ({
 }) => {
   const intl = useIntl();
   return (
-    <Card style={{ width: '19rem' }} className="course-card">
+    <Card className="course-card">
       <Card.ImageCap
         src={imageSrc === null ? fallbackImage : imageSrc}
         srcAlt={intl.formatMessage(customMessages.courseCoverAlt)}
