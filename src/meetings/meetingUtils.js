@@ -167,7 +167,7 @@ export const icsFor = (item, { joinLabel = 'Join', courseLabel = 'Course' } = {}
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//TELS//My Meetings//EN',
+    'PRODID:-//TitanEd Orbit//My Meetings//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
