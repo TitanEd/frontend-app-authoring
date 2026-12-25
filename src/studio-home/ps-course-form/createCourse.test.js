@@ -3,6 +3,7 @@ import {
   buildCreateCoursePayload,
   descriptionToOverview,
   formatCurrency,
+  formatPrice,
   getInitialValues,
   isValidPrice,
   parseYoutubeId,
@@ -46,7 +47,17 @@ describe('create course data layer', () => {
   it('shows the currency code with its symbol', () => {
     expect(formatCurrency({ currency: 'usd', symbol: '$' })).toBe('USD $');
     expect(formatCurrency({ currency: 'inr', symbol: '' })).toBe('INR');
+    expect(formatCurrency({ currency: 'inr', symbol: 'Rs.\u00a0' })).toBe('INR Rs.');
+    expect(formatCurrency({ currency: 'inr', symbol: 'INR\u00a0' })).toBe('INR');
     expect(formatCurrency({})).toBe('');
+  });
+
+  it('writes a price as the course cards do', () => {
+    expect(formatPrice({ currency: 'usd', symbol: '$' }, '1499')).toBe('$1,499');
+    expect(formatPrice({ currency: 'inr', symbol: '₹' }, '149900')).toBe('₹1,49,900');
+    expect(formatPrice({ currency: 'inr', symbol: 'Rs.\u00a0' }, ' 499 ')).toBe('Rs.\u00a0499');
+    expect(formatPrice({ currency: 'cad', symbol: '' }, '20')).toBe('CAD 20');
+    expect(formatPrice({}, '20')).toBe('20');
   });
 
   it('accepts whole prices of at least 1', () => {
