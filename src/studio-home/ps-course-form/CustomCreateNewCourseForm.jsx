@@ -57,6 +57,7 @@ import {
   fetchPrerequisiteOptions,
   fetchSiteCurrency,
   formatCurrency,
+  formatPrice,
   isValidPrice,
   getInitialValues,
   getRequestErrorMessage,
@@ -300,10 +301,7 @@ const CustomCreateNewCourseForm = ({ handleOnClickCancel }) => {
     if (!isValidPrice(values.price)) {
       return intl.formatMessage(messages.paid);
     }
-    const price = String(values.price).trim();
-    return intl.formatMessage(messages.previewPrice, {
-      price: `${currencyLabel}${siteCurrency.symbol ? '' : ' '}${price}`.trim(),
-    });
+    return intl.formatMessage(messages.previewPrice, { price: formatPrice(siteCurrency, values.price) });
   };
 
   const handleImageChange = async (field, event) => {

@@ -111,8 +111,19 @@ export const isValidPrice = (price) => {
   return /^\d+$/.test(text) && Number(text) >= 1;
 };
 
-/** The site's currency as shown next to a price: "USD $". Empty until it is known. */
-export const formatCurrency = ({ currency, symbol } = {}) => `${(currency || '').toUpperCase()} ${symbol || ''}`.trim();
+/** The site's currency as shown next to a price field: "INR ₹", or "INR" where the code is the sign. */
+export const formatCurrency = ({ currency, symbol } = {}) => {
+  const code = (currency || '').toUpperCase();
+  const sign = (symbol || '').trim();
+  return sign === code ? code : `${code} ${sign}`.trim();
+};
+
+/** A price as the course cards show it: "$1,499", "₹1,49,900" (Indian rupees are grouped in lakhs). */
+export const formatPrice = ({ currency, symbol } = {}, price = '') => {
+  const code = (currency || '').toUpperCase();
+  const amount = Number(price).toLocaleString(code === 'INR' ? 'en-IN' : 'en-US');
+  return `${symbol || (code && `${code} `)}${amount}`;
+};
 
 /** Body of the create-course request. Images are not part of it (see the file comment). */
 export const buildCreateCoursePayload = (values) => {

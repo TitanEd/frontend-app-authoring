@@ -70,6 +70,7 @@ import { isValidIntroVideo } from './schedule-and-details/introducing-section/in
 import stockMessages from './schedule-and-details/messages';
 import messages from './schedule-and-details/customDetailsMessages';
 import { useSiteFeatures } from './useSiteFeatures';
+import { formatCurrency } from './studio-home/ps-course-form/createCourse';
 import { DEFAULT_EMPTY_WYSIWYG_VALUE } from './constants';
 import './CustomScheduleAndDetails.scss';
 
@@ -265,9 +266,7 @@ const PricingCard = ({
           {paid && (
             <Form.Group className="mb-0 mt-3 tels-course-details__price" isInvalid={showError && !validPrice(value)}>
               <Form.Label>
-                {intl.formatMessage(messages.price, {
-                  currency: `${(info.currency || '').toUpperCase()} ${info.symbol || ''}`.trim(),
-                })}
+                {intl.formatMessage(messages.price, { currency: formatCurrency(info) })}
               </Form.Label>
               <Form.Control
                 type="number"
