@@ -332,6 +332,16 @@ const messages = defineMessages({
     defaultMessage: 'Creating course…',
     description: 'Primary button while the course is being created',
   },
+  previousSection: {
+    id: 'course-authoring.create-course.section.previous',
+    defaultMessage: 'Back',
+    description: 'Button that opens the section of the form before this one',
+  },
+  nextSection: {
+    id: 'course-authoring.create-course.section.next',
+    defaultMessage: 'Next: {section}',
+    description: 'Button that opens the next section of the form, for example "Next: Schedule"',
+  },
   fixErrors: {
     id: 'course-authoring.create-course.action.fix-errors',
     defaultMessage: '{count, plural, one {# field needs your attention} other {# fields need your attention}}',

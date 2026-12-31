@@ -75,6 +75,7 @@ import ScheduleSidebar from './schedule-and-details/schedule-sidebar';
 import { isValidIntroVideo } from './schedule-and-details/introducing-section/introduction-video/youtube';
 import stockMessages from './schedule-and-details/messages';
 import messages from './schedule-and-details/customDetailsMessages';
+import { scrollColumnTo } from './utils/scrollColumn';
 import { useSiteFeatures } from './useSiteFeatures';
 import { formatCurrency } from './studio-home/ps-course-form/createCourse';
 import { DEFAULT_EMPTY_WYSIWYG_VALUE } from './constants';
@@ -93,21 +94,6 @@ const saveCourseDetails = (courseId, details) =>
     ...details,
     ...Object.fromEntries(DATE_FIELDS.filter((name) => details[name] === '').map((name) => [name, null])),
   });
-
-// The page scrolls inside the shell's content column (.main-content). An #anchor jump or
-// scrollIntoView() would also scroll <html>, whose `overflow: hidden` only hides its scroll bar:
-// the header went off the top and a blank strip showed at the bottom. Only the column scrolls.
-const scrollBehavior = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
-
-const scrollColumnTo = (element, offset = 0, behavior = scrollBehavior()) => {
-  const column = element.closest('.main-content');
-  if (!column) {
-    element.scrollIntoView({ behavior, block: 'start' });
-    return;
-  }
-  const top = element.getBoundingClientRect().top - column.getBoundingClientRect().top + column.scrollTop - offset;
-  column.scrollTo({ top: Math.max(0, top), behavior });
-};
 
 // Space kept between the pinned section bar and a card it jumps to.
 const JUMP_GAP = 16;

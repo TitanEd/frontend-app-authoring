@@ -1,3 +1,5 @@
+@use "../../generic/section-bar/section-bar" as *;
+
 // "Create new course" page (CustomCreateNewCourseForm.jsx).
 // Paragon design tokens only, so the light, dark and admin themes all apply.
 // Layout uses logical properties, so it mirrors in right-to-left languages.
@@ -63,6 +65,52 @@
     margin-bottom: var(--pgn-spacing-spacer-1);
     white-space: pre-line;
     overflow-wrap: anywhere;
+  }
+
+  // Tabs: the sections of the form, pinned at the top of the content column.
+  &__tabs {
+    @include section-bar;
+  }
+
+  // Heavier than the theme's button rules.
+  @at-root .tels-create-course .tels-create-course__tabs button.tels-create-course__tab {
+    @include section-bar-item;
+
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--pgn-spacing-spacer-2);
+  }
+
+  // Number of fields of a tab that need a correction
+  &__tab-errors {
+    min-width: 1.5em;
+    padding-inline: var(--pgn-spacing-spacer-1);
+    border-radius: 999px;
+    background-color: var(--pgn-color-danger-base);
+    color: var(--pgn-color-badge-text-danger);
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  // Focused by "Back" and "Next" (for screen readers), not drawn for the mouse.
+  &__panel:focus:not(:focus-visible) {
+    outline: 0;
+  }
+
+  &__pager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--pgn-spacing-spacer-3);
+
+    .btn:last-child:not(:first-child),
+    .btn:only-child:has(.btn-icon-after) {
+      margin-inline-start: auto;
+    }
+
+    [dir="rtl"] & .pgn__icon {
+      transform: scaleX(-1);
+    }
   }
 
   // Form on the left, preview column on the right (below the form on smaller screens)
@@ -141,6 +189,8 @@
 
   .form-control {
     max-width: 100%;
+    // A field that gets the focus is not covered by the pinned tabs or the action bar.
+    scroll-margin-block: calc(var(--tels-cc-tabs-height, 3.5rem) + var(--pgn-spacing-spacer-5));
   }
 
   textarea.form-control {
@@ -344,7 +394,20 @@
 
     &__aside {
       position: sticky;
-      top: var(--pgn-spacing-spacer-4);
+      top: calc(var(--tels-cc-tabs-height, 3.5rem) + var(--pgn-spacing-spacer-3));
+    }
+  }
+
+  // On phones and small tablets the tabs are one row that scrolls sideways, as wide as the cards.
+  // Heavier than the phone rule for tab lists (styles-overrides.scss), which unpins them.
+  @media (width < 768px) {
+    @at-root .tels-create-course .tels-create-course__form .tels-create-course__tabs[role="tablist"] {
+      position: sticky;
+      flex-wrap: nowrap;
+      margin-inline: 0;
+      padding-inline: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
   }
 

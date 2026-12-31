@@ -1,3 +1,5 @@
+@use "./generic/section-bar/section-bar" as *;
+
 // Course → Schedule & Details (CustomScheduleAndDetails.jsx), in the look of the "Create new
 // course" form: cards on the page background, a section bar; the save prompt of the other settings pages.
 // Paragon design tokens only, so the light, dark and admin themes all apply; logical
@@ -55,42 +57,12 @@
   // Section bar: jumps to a card and stays pinned at the top of the content column, on the
   // page background, so every section is one click away.
   &__nav {
-    position: sticky;
-    top: 0;
-    z-index: 6;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--pgn-spacing-spacer-2);
-    margin: 0 calc(var(--pgn-spacing-spacer-4) * -1) var(--pgn-spacing-spacer-3);
-    padding: var(--pgn-spacing-spacer-2) var(--pgn-spacing-spacer-4);
-    background-color: var(--bg-body, var(--pgn-color-light-200));
+    @include section-bar;
   }
 
   // Heavier than the theme's `.tels-custom-authoring a:not(.btn)` link colour.
   @at-root .tels-course-details .tels-course-details__nav a.tels-course-details__nav-link {
-    padding: var(--pgn-spacing-spacer-1) var(--pgn-spacing-spacer-3);
-    border: var(--tels-cd-border);
-    border-radius: 999px;
-    background-color: var(--pgn-color-bg-base);
-    color: var(--pgn-color-body-base);
-    font-size: var(--pgn-typography-font-size-sm);
-    font-weight: var(--pgn-typography-font-weight-bold);
-    text-decoration: none;
-
-    &:hover,
-    &:focus-visible {
-      border-color: var(--pgn-color-primary-base);
-      color: var(--pgn-color-primary-base);
-      text-decoration: none;
-    }
-
-    &.is-active,
-    &.is-active:hover,
-    &.is-active:focus-visible {
-      border-color: var(--pgn-color-primary-base);
-      background-color: var(--pgn-color-primary-base);
-      color: var(--pgn-color-white);
-    }
+    @include section-bar-item;
   }
 
   &__layout {

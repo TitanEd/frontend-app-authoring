@@ -6,6 +6,7 @@ import {
   useState,
 } from 'react';
 import PropTypes from 'prop-types';
+import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import DatePicker from 'react-datepicker';
 import { getConfig } from '@edx/frontend-platform';
@@ -23,6 +24,8 @@ import {
   StatefulButton,
 } from '@openedx/paragon';
 import {
+  ArrowBack,
+  ArrowForward,
   Error as ErrorIcon,
   Photo,
   WarningFilled,
@@ -30,6 +33,7 @@ import {
 
 import { TIME_FORMAT } from '../../constants';
 import { getUserTimezoneLabel } from '../../utils/customDateUtils';
+import { scrollColumnTo } from '../../utils/scrollColumn';
 import { videoTranscriptLanguages } from '../../editors/data/constants/video';
 import { LICENSE_TYPE } from '../../schedule-and-details/license-section/constants';
 import { useLicenseDetails } from '../../schedule-and-details/license-section/hooks';
@@ -65,6 +69,7 @@ import {
   toUtcDateTime,
   validateCourseForm,
 } from './createCourse';
+import SectionTabs, { panelId, tabId } from './SectionTabs';
 import formMessages from './messages';
 import pageMessages from './createCourseMessages';
 import './CustomCreateNewCourseForm.scss';
@@ -76,7 +81,28 @@ const messages = { ...formMessages, ...pageMessages };
 
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png'];
 const IMAGE_FIELDS = ['cardImage', 'bannerImage'];
+// Space kept between the pinned tabs and the fields under them.
+const TABS_GAP = 16;
 const fieldId = (field) => `create-course-${field}`;
+
+// The tabs of the form, and the fields of each one that can need a correction.
+const SECTIONS = [
+  {
+    id: 'basics',
+    label: messages.basicsTitle,
+    fields: ['title', 'shortDescription', 'organization', 'courseNumber', 'courseRun'],
+  },
+  {
+    id: 'schedule',
+    label: messages.schedule,
+    fields: ['startDate', 'endDate', 'enrollmentStartDate', 'enrollmentEndDate', 'certificateAvailableDate'],
+  },
+  { id: 'presentation', label: messages.presentationTitle, fields: ['introVideo', ...IMAGE_FIELDS] },
+  { id: 'details', label: messages.detailsTitle, fields: [] },
+  { id: 'requirements', label: messages.requirements, fields: ['entranceExamMinimumScorePct'] },
+  { id: 'pricing', label: messages.pricing, fields: ['price'] },
+  { id: 'license', label: detailsMessages.navLicense, fields: [] },
+];
 
 /** A labelled form field with its help text and its validation message. */
 const Field = ({
@@ -172,18 +198,38 @@ TimeInput.propTypes = {
   onBlur: PropTypes.func.isRequired,
 };
 
-/** One titled group of fields. */
-const FormCard = ({ title, help, children }) => (
-  <Card className="tels-create-course__card">
-    <Card.Section>
-      <h3 className="tels-create-course__card-title">{title}</h3>
-      {help && <p className="tels-create-course__card-help">{help}</p>}
-      <Stack gap={4} className="tels-create-course__fields">{children}</Stack>
-    </Card.Section>
-  </Card>
+/**
+ * One titled group of fields: the panel of a tab. The panels of the other tabs stay in the page, hidden, so what was
+ * typed is kept and TELS Copilot can fill every field.
+ */
+const FormCard = ({
+  section,
+  activeSection,
+  title,
+  help,
+  children,
+}) => (
+  <div
+    id={panelId(section)}
+    role="tabpanel"
+    aria-labelledby={tabId(section)}
+    tabIndex={-1}
+    hidden={section !== activeSection}
+    className="tels-create-course__panel"
+  >
+    <Card className="tels-create-course__card">
+      <Card.Section>
+        <h3 className="tels-create-course__card-title">{title}</h3>
+        {help && <p className="tels-create-course__card-help">{help}</p>}
+        <Stack gap={4} className="tels-create-course__fields">{children}</Stack>
+      </Card.Section>
+    </Card>
+  </div>
 );
 
 FormCard.propTypes = {
+  section: PropTypes.string.isRequired,
+  activeSection: PropTypes.string.isRequired,
   title: PropTypes.node.isRequired,
   help: PropTypes.node,
   children: PropTypes.node.isRequired,
@@ -211,7 +257,10 @@ const CustomCreateNewCourseForm = ({ handleOnClickCancel }) => {
   const [canTypeOrganization, setCanTypeOrganization] = useState(true);
   const [prerequisites, setPrerequisites] = useState(null);
   const [siteCurrency, setSiteCurrency] = useState({});
+  const [activeSection, setActiveSection] = useState(SECTIONS[0].id);
   const alertRef = useRef(null);
+  const tabsRef = useRef(null);
+  const layoutRef = useRef(null);
   const imagesRef = useRef(images);
   imagesRef.current = images;
 
@@ -279,6 +328,39 @@ const CustomCreateNewCourseForm = ({ handleOnClickCancel }) => {
     return error && (submitAttempted || touched[field]) ? intl.formatMessage(error.message, error.values) : null;
   };
   const invalidCount = Object.keys(allErrors).length;
+
+  // Selling courses is a feature a site may not have (useSiteFeatures.js).
+  const sections = SECTIONS
+    .filter(({ id }) => id !== 'pricing' || sellsCourses)
+    .map(({ id, label, fields }) => ({
+      id,
+      label: intl.formatMessage(label),
+      errorCount: fields.filter((field) => imageErrors[field] || errorOf(field)).length,
+    }));
+  const sectionIndex = sections.findIndex(({ id }) => id === activeSection);
+  const previousSection = sections[sectionIndex - 1];
+  const nextSection = sections[sectionIndex + 1];
+
+  /** Opens a tab and, when the page was scrolled down, goes to the start of its fields. */
+  const openSection = (id) => {
+    flushSync(() => setActiveSection(id));
+    if (layoutRef.current.getBoundingClientRect().top < tabsRef.current.getBoundingClientRect().bottom) {
+      scrollColumnTo(layoutRef.current, tabsRef.current.offsetHeight + TABS_GAP, 'auto');
+    }
+  };
+  const stepTo = (id) => {
+    openSection(id);
+    document.getElementById(panelId(id)).focus({ preventScroll: true });
+  };
+
+  // The preview column sits under the pinned tabs, whatever height they wrap to.
+  useEffect(() => {
+    const tabs = tabsRef.current;
+    const page = tabs.closest('.tels-create-course');
+    const resize = new ResizeObserver(() => page.style.setProperty('--tels-cc-tabs-height', `${tabs.offsetHeight}px`));
+    resize.observe(tabs);
+    return () => resize.disconnect();
+  }, []);
 
   const languageOptions = useMemo(
     () => Object.entries(videoTranscriptLanguages).filter(([code]) => code !== 'placeholder'),
@@ -367,6 +449,7 @@ const CustomCreateNewCourseForm = ({ handleOnClickCancel }) => {
 
     const firstInvalid = Object.keys(allErrors)[0];
     if (firstInvalid) {
+      openSection(SECTIONS.find(({ fields }) => fields.includes(firstInvalid)).id);
       document.getElementById(fieldId(firstInvalid))?.focus();
       return;
     }
@@ -541,7 +624,15 @@ const CustomCreateNewCourseForm = ({ handleOnClickCancel }) => {
       </div>
 
       <Form noValidate onSubmit={handleSubmit} className="tels-create-course__form">
-        <div className="tels-create-course__layout">
+        <SectionTabs
+          ref={tabsRef}
+          label={intl.formatMessage(detailsMessages.navLabel)}
+          sections={sections}
+          active={activeSection}
+          onSelect={openSection}
+        />
+
+        <div className="tels-create-course__layout" ref={layoutRef}>
           <fieldset className="tels-create-course__main" disabled={isLocked}>
             <p className="tels-create-course__legend">
               {intl.formatMessage(messages.requiredLegend, {
@@ -550,6 +641,8 @@ const CustomCreateNewCourseForm = ({ handleOnClickCancel }) => {
             </p>
 
             <FormCard
+              section="basics"
+              activeSection={activeSection}
               title={intl.formatMessage(messages.basicsTitle)}
               help={intl.formatMessage(messages.basicsHelp)}
             >
@@ -700,6 +793,8 @@ const CustomCreateNewCourseForm = ({ handleOnClickCancel }) => {
             </FormCard>
 
             <FormCard
+              section="schedule"
+              activeSection={activeSection}
               title={intl.formatMessage(messages.schedule)}
               help={intl.formatMessage(messages.scheduleHelp, { timezone: getUserTimezoneLabel() })}
             >
@@ -778,6 +873,8 @@ const CustomCreateNewCourseForm = ({ handleOnClickCancel }) => {
             </FormCard>
 
             <FormCard
+              section="presentation"
+              activeSection={activeSection}
               title={intl.formatMessage(messages.presentationTitle)}
               help={intl.formatMessage(messages.presentationHelp)}
             >
@@ -816,6 +913,8 @@ const CustomCreateNewCourseForm = ({ handleOnClickCancel }) => {
             </FormCard>
 
             <FormCard
+              section="details"
+              activeSection={activeSection}
               title={intl.formatMessage(messages.detailsTitle)}
               help={intl.formatMessage(messages.detailsHelp)}
             >
@@ -861,6 +960,8 @@ const CustomCreateNewCourseForm = ({ handleOnClickCancel }) => {
             </FormCard>
 
             <FormCard
+              section="requirements"
+              activeSection={activeSection}
               title={intl.formatMessage(messages.requirements)}
               help={intl.formatMessage(messages.requirementsHelp)}
             >
@@ -912,14 +1013,17 @@ const CustomCreateNewCourseForm = ({ handleOnClickCancel }) => {
               </div>
             </FormCard>
 
-            {/* Selling courses is a feature a site may not have (useSiteFeatures.js). */}
-            {siteFeatures.ecommerce && (
+            {sellsCourses && (
               <FormCard
+                section="pricing"
+                activeSection={activeSection}
                 title={intl.formatMessage(messages.pricing)}
                 help={intl.formatMessage(messages.pricingHelp)}
               >
                 <Form.Group className="mb-0">
-                  <Form.Label id="create-course-pricing-label">{intl.formatMessage(messages.pricingModel)}</Form.Label>
+                  <Form.Label id="create-course-pricing-label">
+                    {intl.formatMessage(messages.pricingModel)}
+                  </Form.Label>
                   <Form.RadioSet
                     name="pricingModel"
                     aria-labelledby="create-course-pricing-label"
@@ -963,6 +1067,8 @@ const CustomCreateNewCourseForm = ({ handleOnClickCancel }) => {
             )}
 
             <FormCard
+              section="license"
+              activeSection={activeSection}
               title={intl.formatMessage(messages.courseContentLicense)}
               help={intl.formatMessage(messages.licenseHelp)}
             >
@@ -977,6 +1083,27 @@ const CustomCreateNewCourseForm = ({ handleOnClickCancel }) => {
                 <LicenseIcons licenseType={licenseType} licenseDetails={licenseDetails} licenseURL={licenseURL} />
               </div>
             </FormCard>
+
+            <div className="tels-create-course__pager">
+              {previousSection && (
+                <Button
+                  variant="outline-primary"
+                  iconBefore={ArrowBack}
+                  onClick={() => stepTo(previousSection.id)}
+                >
+                  {intl.formatMessage(messages.previousSection)}
+                </Button>
+              )}
+              {nextSection && (
+                <Button
+                  variant="outline-primary"
+                  iconAfter={ArrowForward}
+                  onClick={() => stepTo(nextSection.id)}
+                >
+                  {intl.formatMessage(messages.nextSection, { section: nextSection.label })}
+                </Button>
+              )}
+            </div>
           </fieldset>
 
           <aside className="tels-create-course__aside">

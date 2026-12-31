@@ -1,0 +1,39 @@
+// The bar of a page's sections: Schedule & Details (jumps to a card) and "Create new course" (switches tabs).
+
+@mixin section-bar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pgn-spacing-spacer-2);
+  margin: 0 calc(var(--pgn-spacing-spacer-4) * -1) var(--pgn-spacing-spacer-3);
+  padding: var(--pgn-spacing-spacer-2) var(--pgn-spacing-spacer-4);
+  background-color: var(--bg-body, var(--pgn-color-light-200));
+}
+
+@mixin section-bar-item {
+  padding: var(--pgn-spacing-spacer-1) var(--pgn-spacing-spacer-3);
+  border: var(--pgn-size-border-width) solid var(--pgn-color-light-400);
+  border-radius: 999px;
+  background-color: var(--pgn-color-bg-base);
+  color: var(--pgn-color-body-base);
+  font-size: var(--pgn-typography-font-size-sm);
+  font-weight: var(--pgn-typography-font-weight-bold);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--pgn-color-primary-base);
+    color: var(--pgn-color-primary-base);
+    text-decoration: none;
+  }
+
+  &.is-active,
+  &.is-active:hover,
+  &.is-active:focus-visible {
+    border-color: var(--pgn-color-primary-base);
+    background-color: var(--pgn-color-primary-base);
+    color: var(--pgn-color-white);
+  }
+}
