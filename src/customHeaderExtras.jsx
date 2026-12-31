@@ -290,9 +290,20 @@ const cookieDomain = () => {
   }
 };
 
+// Removes every copy of a cookie this page can reach. A site whose address is below another site's
+// (school.example.com, example.com) also gets that site's cookie, and the older copy is read first.
+const forgetCookie = (name) => {
+  const labels = window.location.hostname.split('.');
+  const domains = labels.map((_, index) => `; domain=${labels.slice(index).join('.')}`);
+  ['', ...domains].forEach((domain) => {
+    document.cookie = `${name}=; path=/; max-age=0${domain}`;
+  });
+};
+
 const writeCookie = (variant) => {
   const expires = new Date(Date.now() + THEME_COOKIE_DAYS * 24 * 60 * 60 * 1000).toUTCString();
   THEME_KEYS.forEach((key) => {
+    forgetCookie(key);
     document.cookie = `${key}=${variant}; domain=${cookieDomain()}; path=/; expires=${expires}; SameSite=Lax`;
   });
 };
