@@ -30,6 +30,7 @@ const IntroducingSection = ({
   shortDescriptionEditable,
   enableExtendedCourseDetails,
   videoThumbnailImageAssetPath,
+  afterShortDescription,
   afterCourseImage,
   isEditable = true,
   onChange,
@@ -110,6 +111,7 @@ const IntroducingSection = ({
           </Form.Control.Feedback>
         </Form.Group>
       )}
+      {afterShortDescription}
       {aboutPageEditable && (
         <>
           <Form.Group className="form-group-custom">
@@ -186,10 +188,13 @@ IntroducingSection.defaultProps = {
   bannerImageAssetPath: '',
   videoThumbnailImageAssetPath: '',
   overview: '',
+  afterShortDescription: null,
   afterCourseImage: null,
 };
 
 IntroducingSection.propTypes = {
+  // Shown right after the short description (TELS: the course duration field).
+  afterShortDescription: PropTypes.node,
   // Shown right after the course card image (TELS: the banner image field, before the introduction video).
   afterCourseImage: PropTypes.node,
   title: PropTypes.string,

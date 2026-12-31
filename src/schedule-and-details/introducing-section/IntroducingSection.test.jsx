@@ -78,6 +78,16 @@ describe('<IntroducingSection />', () => {
     expect(getByText(messages.courseAboutSidebarLabel.defaultMessage)).toBeInTheDocument();
   });
 
+  it('shows the extra fields under the short description and the course image', () => {
+    const { getByText } = render(
+      <RootWrapper {...props} afterShortDescription={<p>duration field</p>} afterCourseImage={<p>banner field</p>} />,
+    );
+    const durationField = getByText('duration field');
+    const overviewLabel = getByText(messages.courseOverviewLabel.defaultMessage);
+    expect(durationField.compareDocumentPosition(overviewLabel)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(getByText('banner field')).toBeInTheDocument();
+  });
+
   it('should hide components if aboutPageEditable is false', () => {
     const initialProps = { ...props, aboutPageEditable: false };
     const { queryAllByText } = render(<RootWrapper {...initialProps} />);

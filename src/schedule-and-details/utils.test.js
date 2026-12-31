@@ -1,5 +1,5 @@
 import { CERTIFICATE_DISPLAY_BEHAVIOR } from './schedule-section/certificate-display-row';
-import { validateScheduleAndDetails } from './utils';
+import { validateScheduleAndDetails, withPlainCertificateBehavior } from './utils';
 
 const intl = { formatMessage: (message) => message };
 
@@ -290,5 +290,26 @@ describe('validateScheduleAndDetails', () => {
 
       expect(hasExamMinimumScoreError).toBeTruthy();
     });
+  });
+});
+
+describe('withPlainCertificateBehavior', () => {
+  const behaviorOf = (details) => withPlainCertificateBehavior(details).certificatesDisplayBehavior;
+
+  it('turns the text Studio writes into the value Studio understands', () => {
+    expect(behaviorOf({ certificatesDisplayBehavior: 'CertificatesDisplayBehaviors.EARLY_NO_INFO' }))
+      .toBe(CERTIFICATE_DISPLAY_BEHAVIOR.earlyNoInfo);
+    expect(behaviorOf({ certificatesDisplayBehavior: 'CertificatesDisplayBehaviors.END_WITH_DATE' }))
+      .toBe(CERTIFICATE_DISPLAY_BEHAVIOR.endWithDate);
+  });
+
+  it('leaves plain and missing values as they are', () => {
+    expect(behaviorOf({ certificatesDisplayBehavior: 'end' })).toBe(CERTIFICATE_DISPLAY_BEHAVIOR.end);
+    expect(behaviorOf({ certificatesDisplayBehavior: null })).toBeNull();
+  });
+
+  it('corrects the answer for a self-paced course', () => {
+    expect(behaviorOf({ certificatesDisplayBehavior: 'CertificatesDisplayBehaviors.END', selfPaced: true }))
+      .toBe(CERTIFICATE_DISPLAY_BEHAVIOR.earlyNoInfo);
   });
 });

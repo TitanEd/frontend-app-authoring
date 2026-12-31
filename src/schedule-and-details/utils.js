@@ -83,4 +83,22 @@ const updateWithDefaultValues = (values) => {
   return values;
 };
 
-export { updateWithDefaultValues, validateScheduleAndDetails };
+/**
+ * Course details with a plain certificate behaviour ('end', 'end_with_date', 'early_no_info').
+ *
+ * Studio writes the value as "CertificatesDisplayBehaviors.EARLY_NO_INFO" and does not understand that text when it
+ * comes back: the course would lose its setting with the next save. A self-paced course always gives certificates
+ * right after passing, but Studio's answer to a save says "end" for it.
+ */
+const withPlainCertificateBehavior = (details) => {
+  const { certificatesDisplayBehavior: behavior, selfPaced } = details || {};
+  if (selfPaced) {
+    return { ...details, certificatesDisplayBehavior: CERTIFICATE_DISPLAY_BEHAVIOR.earlyNoInfo };
+  }
+  if (typeof behavior !== 'string' || !behavior.includes('.')) {
+    return details;
+  }
+  return { ...details, certificatesDisplayBehavior: behavior.split('.').pop().toLowerCase() };
+};
+
+export { updateWithDefaultValues, validateScheduleAndDetails, withPlainCertificateBehavior };

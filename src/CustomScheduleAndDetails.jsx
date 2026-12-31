@@ -8,6 +8,10 @@
  * bar, the save prompt of the other settings pages), one save request with clear feedback, and the Pricing
  * card, which only exists on a site that has the Ecommerce feature.
  *
+ * Of the platform's "extended course details" (ENABLE_EXTENDED_COURSE_DETAILS) the page offers what the course page
+ * shows: banner and duration (always) and instructors (with the setting). The other ones (a second title, subtitle,
+ * description and video thumbnail) are left out: learners would never see them. Their stored values are kept.
+ *
  * Rendered through the plugin slot `schedule_and_details_plugin_slot` (env.config.jsx); the
  * stock page around it loads the course details and settings into the store.
  */
@@ -20,6 +24,7 @@ import React, {
 } from 'react';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
+import { isEqual } from 'lodash';
 import {
   Button,
   Form,
@@ -57,6 +62,7 @@ import CreditSection from './schedule-and-details/credit-section';
 import DetailsSection from './schedule-and-details/details-section';
 import IntroducingSection from './schedule-and-details/introducing-section';
 import introducingMessages from './schedule-and-details/introducing-section/messages';
+import extendedMessages from './schedule-and-details/introducing-section/extended-course-details/messages';
 import CourseUploadImage from './generic/course-upload-image';
 import PacingSection from './schedule-and-details/pacing-section';
 import ScheduleSection from './schedule-and-details/schedule-section';
@@ -169,12 +175,9 @@ const fieldValuesEqual = (current, next, fieldName) => {
     return String(current) === String(next);
   }
   if (Array.isArray(current) || Array.isArray(next)) {
-    return JSON.stringify(current || []) === JSON.stringify(next || []);
+    return isEqual(current || [], next || []);
   }
-  if ((current && typeof current === 'object') || (next && typeof next === 'object')) {
-    return JSON.stringify(current ?? null) === JSON.stringify(next ?? null);
-  }
-  return current === next;
+  return isEqual(current, next);
 };
 
 /**
@@ -555,6 +558,8 @@ const CustomScheduleAndDetails = ({ courseId }) => {
   }, [isDirty]);
 
   const showCreditSection = Boolean(creditEligibilityEnabled && isCreditCourse);
+  // The instructors are missing when they could not be read completely (see data/api.js).
+  const showInstructors = Boolean(enableExtendedCourseDetails && courseDetails?.instructorInfo);
   const showRequirementsSection = Boolean(aboutPageEditable || isPrerequisiteCoursesEnabled || isEntranceExamsEnabled);
 
   const sections = useMemo(() =>
@@ -567,14 +572,14 @@ const CustomScheduleAndDetails = ({ courseId }) => {
       ['details-introducing', messages.navIntroducing, true],
       // Outcomes are shown on the course page, so they are always offered (not only with extended details).
       ['details-outcomes', messages.navOutcomes, true],
-      ['details-instructors', messages.navInstructors, Boolean(enableExtendedCourseDetails)],
+      ['details-instructors', messages.navInstructors, showInstructors],
       ['details-requirements', messages.navRequirements, showRequirementsSection],
       ['details-pricing', messages.navPricing, showPricing],
       ['details-license', messages.navLicense, Boolean(licensingEnabled)],
     ].filter(([, , shown]) => shown), [
     showCreditSection,
     aboutPageEditable,
-    enableExtendedCourseDetails,
+    showInstructors,
     showRequirementsSection,
     showPricing,
     licensingEnabled,
@@ -680,17 +685,14 @@ const CustomScheduleAndDetails = ({ courseId }) => {
     org,
     courseId: courseNumber,
     run,
-    title,
     effort,
     endDate,
     license,
     language,
-    subtitle,
     duration,
     selfPaced,
     startDate,
     introVideo,
-    description,
     learningInfo,
     enrollmentEnd,
     instructorInfo,
@@ -703,7 +705,6 @@ const CustomScheduleAndDetails = ({ courseId }) => {
     certificateAvailableDate,
     entranceExamMinimumScorePct,
     certificatesDisplayBehavior,
-    videoThumbnailImageAssetPath,
   } = editedValues;
   // The two editors keep their own text: giving them the edited value again on every key
   // press would move the cursor (as upstream).
@@ -711,24 +712,37 @@ const CustomScheduleAndDetails = ({ courseId }) => {
 
   const showErrors = triedToSave && hasErrors;
 
-  // The course page shows the banner at its top; the stock section offers it only with extended details, so it
-  // is added otherwise, right under the course card image (the course creation form asks for both together).
-  const bannerField = enableExtendedCourseDetails ?
-    null :
-    (
-      <div className="tels-course-details__banner" data-testid="tels-banner-image">
-        <CourseUploadImage
-          label={intl.formatMessage(introducingMessages.courseBannerImageLabel)}
-          identifierFieldText={intl.formatMessage(introducingMessages.courseBannerImageInsertText)}
-          customHelpText={intl.formatMessage(messages.bannerImageHelp)}
-          assetImagePath={bannerImageAssetPath}
-          assetImageField="bannerImageAssetPath"
-          imageNameField="bannerImageName"
-          disabled={!canEditDetails}
-          onChange={onFieldChange}
-        />
-      </div>
-    );
+  // The course page shows the duration in its header and in the enrolment panel.
+  const durationField = (
+    <Form.Group className="form-group-custom" controlId="tels-course-duration">
+      <Form.Label>{intl.formatMessage(extendedMessages.extendedDurationLabel)}</Form.Label>
+      <Form.Control
+        value={duration || ''}
+        name="duration"
+        maxLength={50}
+        disabled={!canEditDetails}
+        onChange={(event) => onFieldChange(event.target.value, 'duration')}
+      />
+      <Form.Control.Feedback>{intl.formatMessage(extendedMessages.extendedDurationHelpText)}</Form.Control.Feedback>
+    </Form.Group>
+  );
+
+  // The course page shows the banner at its top. It stands right under the course card image: the course creation
+  // form asks for both together.
+  const bannerField = (
+    <div className="tels-course-details__banner" data-testid="tels-banner-image">
+      <CourseUploadImage
+        label={intl.formatMessage(introducingMessages.courseBannerImageLabel)}
+        identifierFieldText={intl.formatMessage(introducingMessages.courseBannerImageInsertText)}
+        customHelpText={intl.formatMessage(messages.bannerImageHelp)}
+        assetImagePath={bannerImageAssetPath}
+        assetImageField="bannerImageAssetPath"
+        imageNameField="bannerImageName"
+        disabled={!canEditDetails}
+        onChange={onFieldChange}
+      />
+    </div>
+  );
 
   return (
     <div className="tels-course-details">
@@ -849,12 +863,8 @@ const CustomScheduleAndDetails = ({ courseId }) => {
           <DetailsCard id="details-introducing">
             <IntroducingSection
               key={`introducing-${copilotEditorsVersion}`}
-              title={title}
               overview={initialOverview}
-              duration={duration}
-              subtitle={subtitle}
               introVideo={introVideo}
-              description={description}
               aboutSidebarHtml={initialAboutSidebarHtml}
               shortDescription={shortDescription}
               aboutPageEditable={aboutPageEditable}
@@ -863,8 +873,8 @@ const CustomScheduleAndDetails = ({ courseId }) => {
               courseImageAssetPath={courseImageAssetPath}
               bannerImageAssetPath={bannerImageAssetPath}
               shortDescriptionEditable={shortDescriptionEditable}
-              enableExtendedCourseDetails={enableExtendedCourseDetails}
-              videoThumbnailImageAssetPath={videoThumbnailImageAssetPath}
+              enableExtendedCourseDetails={false}
+              afterShortDescription={durationField}
               afterCourseImage={bannerField}
               isEditable={canEditDetails}
               onChange={onFieldChange}
@@ -877,7 +887,7 @@ const CustomScheduleAndDetails = ({ courseId }) => {
               onChange={onFieldChange}
             />
           </DetailsCard>
-          {enableExtendedCourseDetails && (
+          {showInstructors && (
             <DetailsCard id="details-instructors">
               <InstructorsSection
                 instructors={instructorInfo?.instructors}
